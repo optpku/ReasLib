@@ -11,11 +11,10 @@ public import Mathlib.CategoryTheory.Adjunction.Additive
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coextension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SameSiteTensorExtension
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 
 /-!
 # Change of rings on a ringed site

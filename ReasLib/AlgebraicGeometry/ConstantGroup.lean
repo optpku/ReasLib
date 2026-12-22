@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.Topology.LocallyConstant.Algebra
-public import ReasLib.AlgebraicGeometry.Scheme.Coproduct
+public import Mathlib.AlgebraicGeometry.Limits
 
 /-!
 # Constant schemes attached to groups

@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Pro.Sequential.Homology.Value
-public import ReasLib.CategoryTheory.Pro.Sequential.Zero
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.Diagram
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.CategoryTheory.Pro.Value
+public import ReasLib.CategoryTheory.InverseSystem.EventualZero
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

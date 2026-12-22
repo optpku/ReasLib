@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace.LocallyClosed
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Smooth
 public import ReasLib.CategoryTheory.Subobject.Invariant
 

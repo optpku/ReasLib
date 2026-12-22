@@ -7,9 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Homotopy
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
 public import ReasLib.Algebra.Category.DifferentialGraded.Representable
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Enriched representable functors

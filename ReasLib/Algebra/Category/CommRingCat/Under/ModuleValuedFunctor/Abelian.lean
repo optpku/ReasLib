@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Category
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 
 /-!
 # Componentwise equality of module-valued functor morphisms

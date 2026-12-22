@@ -6,9 +6,33 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.NormalSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Dual
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
+public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Over.Composition
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricAlgebra.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetric
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Construction
+public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
+public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity
+public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Symmetric.Lift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
+public import Mathlib.CategoryTheory.GradedObject.Braiding
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.CategoryTheory.GradedObject.Total.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Quasicoherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal.AssociatedGraded
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.RingTheory.Ideal.AssociatedGraded.Conormal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
 
 /-!

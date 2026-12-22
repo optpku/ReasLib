@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
 public import Mathlib.Tactic.CrossRefAttribute
 

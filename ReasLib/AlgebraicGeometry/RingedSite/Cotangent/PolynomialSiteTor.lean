@@ -8,7 +8,10 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.LeftDerived
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.CategoryTheory.Abelian.LeftDerived
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Projective
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSite.Cotangent.PolynomialSiteVanishing
 

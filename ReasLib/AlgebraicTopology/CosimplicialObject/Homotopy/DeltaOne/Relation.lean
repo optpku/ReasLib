@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.DeltaOne.Functoriality
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.DeltaOne.Componentwise
 public import ReasLib.CategoryTheory.HomRel.Functor
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.Tactic.CrossRefAttribute

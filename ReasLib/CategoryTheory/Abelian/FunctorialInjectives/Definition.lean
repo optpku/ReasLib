@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.NatTrans.Arrow
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
 @[expose] public section
 

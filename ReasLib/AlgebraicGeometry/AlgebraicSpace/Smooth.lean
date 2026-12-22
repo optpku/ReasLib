@@ -13,7 +13,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Basic
 public import Mathlib.Data.List.TFAE
 

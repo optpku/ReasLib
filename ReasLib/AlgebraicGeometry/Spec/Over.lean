@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.Spec
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.RingTheory.RingHomProperties
-public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Over
+public import ReasLib.AlgebraicGeometry.RingedSpace.Definition
 public import ReasLib.RingTheory.RingHom.Local.Properties
 
 /-!

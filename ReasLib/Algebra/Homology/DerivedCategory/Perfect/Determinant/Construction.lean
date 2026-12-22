@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Determinant
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.RingTheory.PicardGroup.Invertible
 public import ReasLib.Algebra.Homology.CochainComplex.TwoTerm
 public import Mathlib.RingTheory.Finiteness.Prod
 

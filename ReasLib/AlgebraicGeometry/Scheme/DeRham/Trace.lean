@@ -7,9 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.FormComparison
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.TraceRule
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeZero
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DeterminantComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.CanonicalPullback
+public import ReasLib.LinearAlgebra.Determinant.Projective
+public import ReasLib.Algebra.Module.RelativeDualizing.BaseChange
+public import ReasLib.Algebra.Module.RelativeDualizing.Product
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
+public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
 
 /-!
 # Ringed-space squares for the de Rham trace

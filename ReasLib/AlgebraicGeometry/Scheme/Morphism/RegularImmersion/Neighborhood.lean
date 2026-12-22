@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Conormal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Noetherian
 
 /-!

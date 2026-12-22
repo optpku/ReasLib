@@ -6,13 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.ProperSupport
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Pushforward
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine.Qcqs
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.Support
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.FiberComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiFinite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 /-!

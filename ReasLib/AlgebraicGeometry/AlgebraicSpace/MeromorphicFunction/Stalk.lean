@@ -7,8 +7,18 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.Ring.Colimits
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtalePoint
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.MeromorphicFunction
+public import Mathlib.CategoryTheory.Sites.Point.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasCharts
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.Algebra.Category.Ring.Sheaf.Localization
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
 
 /-!
 # Stalks of meromorphic functions on algebraic spaces

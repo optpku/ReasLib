@@ -6,9 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Saturation
-import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Pullback
-import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Valuation
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Point
+public import ReasLib.Topology.CompactOpen.Neighborhood
+import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Structure
+import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
 
 /-!
 # Invariant open neighborhoods in groupoid schemes

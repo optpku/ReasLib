@@ -8,9 +8,12 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import ReasLib.LinearAlgebra.BilinearForm.AdjointCoker
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import ReasLib.LinearAlgebra.BilinearForm.IntegralLattice
-public import ReasLib.LinearAlgebra.Matrix.NegativeSemidefinite
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 
 /-!
 # Torsion subgroups as modules over residue rings

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.Filtration.Stupid.Functor
+public import ReasLib.Algebra.Homology.CochainComplex.Filtration.Stupid
 public import ReasLib.CategoryTheory.Filtration.Complex.NegStage
 
 /-!

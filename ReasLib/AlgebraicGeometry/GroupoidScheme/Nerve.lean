@@ -11,7 +11,8 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Rev
 public import Mathlib.AlgebraicTopology.SimplicialObject.Coskeletal
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import ReasLib.AlgebraicGeometry.GroupoidScheme
-public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteInstances
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.Finite
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Degreewise
 
 /-!

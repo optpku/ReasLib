@@ -9,13 +9,32 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.Data.List.TFAE
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.TorIndependence
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
+public import Mathlib.Algebra.Category.Ring.FilteredColimits
+public import Mathlib.Algebra.Category.Ring.Colimits
+public import Mathlib.CategoryTheory.Sites.Point.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasCharts
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
 /-!
 # Étale test diagrams for Tor independence

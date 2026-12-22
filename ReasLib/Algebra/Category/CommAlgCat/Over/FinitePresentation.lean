@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.Ring.FinitePresentation
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.ObjectProperty.Over.FinitelyPresentable
+public import ReasLib.CategoryTheory.ObjectProperty.Over.Basic
 
 /-!
 # Finitely presented commutative algebras over a target

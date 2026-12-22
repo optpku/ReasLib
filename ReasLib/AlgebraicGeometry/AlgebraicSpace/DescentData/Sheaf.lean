@@ -13,9 +13,15 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Yoneda
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SmallSheaf.Coproduct
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.DescentData.Effectivity
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fppf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SmallSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Coproduct
+public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Sheafification
 
 /-!

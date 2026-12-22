@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Stages.Triangle
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Finite.Objects
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Finite.Construction
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Finite.Index
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Triangle
 
 /-!

@@ -6,9 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.QuasiIso
+public import Mathlib.Algebra.Homology.QuasiIso
+public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
-public import ReasLib.CategoryTheory.Localization.Lifting.Computation
 
 /-!
 # The derived Berthelot-Ogus eta functor

@@ -11,9 +11,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
-public import ReasLib.RingTheory.Catenary.Field
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.RingTheory.Catenary.Universally
 public import ReasLib.Topology.Specialization.Dimension
 
 /-!

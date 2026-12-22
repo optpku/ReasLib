@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.DoldKan.ProjectionHomotopy
-public import ReasLib.AlgebraicTopology.DoldKan.DegenerateComplex.Projection
+public import ReasLib.AlgebraicTopology.DoldKan.DegenerateSubobject
+public import ReasLib.AlgebraicTopology.DoldKan.QInftyImage
 public import ReasLib.Algebra.Homology.Homotopy.Contractible
 public import ReasLib.Algebra.Homology.Homotopy.Whisker
 

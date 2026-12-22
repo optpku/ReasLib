@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Strict.Abelian.CoimageImage
+public import ReasLib.CategoryTheory.Filtration.KernelCokernel
+public import ReasLib.CategoryTheory.Filtration.Strict.Abelian.Basic
 public import Mathlib.CategoryTheory.Abelian.CommSq
 
 /-!

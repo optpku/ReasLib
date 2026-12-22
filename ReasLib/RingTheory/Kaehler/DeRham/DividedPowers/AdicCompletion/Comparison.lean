@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.AdicCompletion
-public import ReasLib.RingTheory.AdicCompletion.Quotient.Ideal
+public import ReasLib.RingTheory.AdicCompletion.Congruence
 public import ReasLib.RingTheory.AdicCompletion.PrincipalMaps
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 

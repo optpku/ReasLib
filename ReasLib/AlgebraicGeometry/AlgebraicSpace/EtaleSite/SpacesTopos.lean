@@ -16,8 +16,9 @@ public import ReasLib.CategoryTheory.Adjunction.LeftExact
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Topos.Morphism
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 
 /-!
 # Morphisms of étale topoi of algebraic spaces

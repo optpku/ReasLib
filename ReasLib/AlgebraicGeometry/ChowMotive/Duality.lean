@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import ReasLib.AlgebraicGeometry.ChowMotive
 public import ReasLib.AlgebraicGeometry.Correspondence.GradedCategory
 public import ReasLib.AlgebraicGeometry.Correspondence.GraphEvaluation
-public import ReasLib.AlgebraicGeometry.Correspondence.Transpose
 public import ReasLib.CategoryTheory.Idempotents.Karoubi.Monoidal
 
 /-!

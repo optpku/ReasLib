@@ -9,7 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 

@@ -6,8 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty
-public import ReasLib.AlgebraicGeometry.Scheme.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
 public import ReasLib.RingTheory.Seminormal
 
 /-!

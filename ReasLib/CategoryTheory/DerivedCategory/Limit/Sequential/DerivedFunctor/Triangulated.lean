@@ -7,9 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.DerivedFunctor.Grothendieck
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.KInjective.Global
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.DerivedFunctor
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
+public import ReasLib.CategoryTheory.Functor.FullyFaithful.Target
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 

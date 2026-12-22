@@ -6,8 +6,20 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.HomComplex.Derived.Over
-import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
+public import Mathlib.Algebra.Homology.DerivedCategory.Linear
+public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
+public import Mathlib.CategoryTheory.Localization.Prod
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor.HomComplex
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded
+public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Comparison
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Comparison
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
+public import ReasLib.Algebra.Homology.CochainComplex.KInjective.FunctorialResolution
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
 
 /-!
 # Carrier-polymorphic canonical `RHom`

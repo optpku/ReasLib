@@ -11,8 +11,11 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 public import ReasLib.RepresentationTheory.Homological.ContCohomology.DiscreteCochains
 public import Mathlib.RepresentationTheory.Rep.Iso
 public import Mathlib.Topology.Algebra.Group.Basic
-public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Cohomology
-public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Injective
+public import ReasLib.Algebra.Homology.DerivedCategory.Ext.Adjunction
+public import ReasLib.Algebra.Category.ModuleCat.Injective.Baer.Transfinite
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Adjunction
+public import ReasLib.CategoryTheory.Action.ModuleCat.Cofree.Adjunction
+public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.ChangeOfScalars
 public import ReasLib.RingTheory.Finiteness.Projective
 
 /-!

@@ -7,16 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.CentralSimple.SimpleModule.Existence
-public import ReasLib.Algebra.Module.Matrix.Simple
+public import Mathlib.LinearAlgebra.Matrix.Module
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
 
 /-! # Uniqueness of simple modules
 
-This file establishes that any two simple left modules over a simple Artinian ring are
-isomorphic.  The standard matrix-module simplicity fact is owned separately by
-`ReasLib.Algebra.Module.Matrix.Simple`.
+Any two simple left modules over a simple Artinian ring are isomorphic.
+The proof identifies both modules with the same simple submodule of the ring.
 -/
 
 universe u v w w'

@@ -13,7 +13,10 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 public import Mathlib.CategoryTheory.Localization.Construction
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation.Yoneda
+import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Over
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
 import Mathlib.Tactic.CrossRefAttribute

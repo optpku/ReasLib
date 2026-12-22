@@ -14,7 +14,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.Z
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.FactorialCache
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
-public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.NegOneToNegThreeQuarters
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.NegThreeQuartersToNegHalf
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.NegHalfToZero
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.ZeroToHalf
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.HalfToThreeQuarters
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.ThreeQuartersToSevenEighths
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.SevenEighthsToOne
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Data.Int.PowerCache
 public import ReasLib.Data.Tree.Lookup

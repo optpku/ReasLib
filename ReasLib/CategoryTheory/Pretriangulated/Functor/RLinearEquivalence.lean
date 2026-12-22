@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Adjunction.Linear
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 public import Mathlib.CategoryTheory.Triangulated.Functor
 public import Mathlib.Tactic.CrossRefAttribute

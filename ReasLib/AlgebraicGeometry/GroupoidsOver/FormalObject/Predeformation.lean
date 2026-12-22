@@ -7,8 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Category.ULift
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Projection
+public import Mathlib.CategoryTheory.FiberedCategory.HomLift
+public import Mathlib.CategoryTheory.Functor.OfSequence
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
+public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Scheme
 public import ReasLib.AlgebraicGeometry.FormalSpace.AdicDiagram
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 

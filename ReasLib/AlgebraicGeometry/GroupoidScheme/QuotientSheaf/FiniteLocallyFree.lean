@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.AffineOpen
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.QuotientSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Representability

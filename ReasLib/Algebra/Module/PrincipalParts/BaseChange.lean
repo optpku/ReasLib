@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Module.PrincipalParts.Basic
-public import ReasLib.Algebra.Module.DifferentialOperator.Restrict
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Tactic.CrossRefAttribute
 

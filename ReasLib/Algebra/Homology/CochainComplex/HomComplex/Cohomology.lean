@@ -6,8 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Precomposition
-public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Postcomposition
+public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
@@ -24,7 +23,6 @@ category is linear over every chosen enrichment ring and natural in both complex
 -/
 
 open CategoryTheory ComplexShape HomotopyCategory
-open CategoryTheory.CochainComplex
 
 noncomputable section
 

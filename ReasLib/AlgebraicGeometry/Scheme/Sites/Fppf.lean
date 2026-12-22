@@ -8,8 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AffineOver.Pretopology
 public import Mathlib.CategoryTheory.Sites.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf.Refinement
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf.Stability
 
 /-!
 # The big affine fppf site

@@ -10,7 +10,9 @@ public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Data.Finite.Defs
 public import ReasLib.RingTheory.Topology.Adic.Complete
 public import ReasLib.RingTheory.Topology.CountablyIndexed
-public import ReasLib.RingTheory.Topology.WeakIdealCompletion.Properties
+public import ReasLib.RingTheory.Topology.WeakIdealCompletion
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import Mathlib.RingTheory.Noetherian.Defs
 
 /-!
 # Adic rings with a finitely generated ideal of definition

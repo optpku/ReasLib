@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.FieldTheory.KummerPolynomial
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Basic
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Ramification
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import ReasLib.Algebra.Category.CommAlgCat.IndEtale.Objects
-public import ReasLib.RingTheory.RingHom.IndEtale.Composition
 
 /-!
 # Transport of algebras along a base ring equivalence

@@ -9,9 +9,24 @@ module
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.Pullback
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.KInjectiveModel
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Equivalence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CellReplacement.Functorial
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition
+public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback
 
 /-! # Represented-scheme pullback and topology-change comparison

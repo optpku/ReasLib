@@ -9,7 +9,9 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite
+public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 import Mathlib.Tactic.CrossRefAttribute
 

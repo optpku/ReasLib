@@ -8,7 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
-public import ReasLib.AlgebraicGeometry.Scheme.DescentData
+public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import ReasLib.AlgebraicGeometry.SimplicialScheme.CechNerve
 public import ReasLib.AlgebraicTopology.Cech.Nerve.LowDegree
 public import ReasLib.AlgebraicTopology.SimplicialObject.CartesianOver

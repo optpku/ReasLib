@@ -8,8 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Restriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fpqc
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.BaseChange
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

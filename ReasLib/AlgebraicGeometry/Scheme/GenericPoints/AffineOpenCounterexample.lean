@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.AffineOpen
+public import Mathlib.AlgebraicGeometry.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
 
 /-!

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.CentralSimple.SimpleModule.SimpleModule
+public import ReasLib.Algebra.CentralSimple.SimpleModule.DirectSum
+public import ReasLib.Algebra.CentralSimple.SimpleModule.DoubleCentralizer
 public import ReasLib.Algebra.CentralSimple.TensorProduct
 public import Mathlib.Algebra.BrauerGroup.Defs
 public import Mathlib.Tactic.CrossRefAttribute

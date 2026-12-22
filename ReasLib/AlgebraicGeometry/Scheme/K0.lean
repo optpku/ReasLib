@@ -8,7 +8,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Triangulated
+public import Mathlib.CategoryTheory.Triangulated.Subcategory
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup.Property
 public import ReasLib.CategoryTheory.Pretriangulated.K0.GrothendieckGroup
 

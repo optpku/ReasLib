@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Syntomic.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Stability
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import ReasLib.CategoryTheory.Sites.Family.Covering
 
 /-!

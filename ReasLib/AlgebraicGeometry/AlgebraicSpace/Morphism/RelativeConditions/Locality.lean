@@ -11,9 +11,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.Data.List.TFAE
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RelativeConditions
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.VeryReasonable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
 /-!
 # Local tests for relative property (β), decent, reasonable, and very reasonable morphisms

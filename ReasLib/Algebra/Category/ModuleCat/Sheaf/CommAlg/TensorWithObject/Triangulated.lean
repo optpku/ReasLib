@@ -8,14 +8,15 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Triangulated
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.CommAlg.TensorWithObject
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.CommAlg.Biproduct
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
 public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Comparison
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Shift.Category
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Shift.GradedHom
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Triangulated
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
 
 /-!
 # Triangulated tensoring over an algebra sheaf

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
-public import ReasLib.CategoryTheory.Functor.Derived.Localization
+public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
+public import Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived
 
 /-!
 # Derived Adjunctions with a Descended Right Adjoint

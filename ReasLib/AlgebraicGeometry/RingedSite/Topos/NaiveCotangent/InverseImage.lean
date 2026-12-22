@@ -6,10 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Pullback.Complex
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.ModuleObstruction
+public import Mathlib.Algebra.Homology.HomotopyCategory
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import Mathlib.Algebra.Category.Ring.Limits
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.ExistenceObstruction
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Functoriality
-public import ReasLib.CategoryTheory.Sites.Topos.InternalCommRing
 public import Mathlib.Algebra.Category.Ring.Colimits
 
 /-!
@@ -25,7 +34,6 @@ These are auxiliary constructions for the inverse-image comparison.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape
-open RingedSite.ToposHom.Thickening
 open SheafOfModules.RingedSite
 noncomputable section
 set_option backward.privateInPublic true

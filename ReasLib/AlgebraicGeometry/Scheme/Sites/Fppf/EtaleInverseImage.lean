@@ -6,11 +6,29 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import Mathlib.AlgebraicGeometry.Sites.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Standard
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Derived
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.EtaleCohomology
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Injective
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Small
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.CategoryTheory.Functor.FullyFaithful.Target
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.Algebra.Category.Grp.Limits
 import Mathlib.Tactic.CrossRefAttribute

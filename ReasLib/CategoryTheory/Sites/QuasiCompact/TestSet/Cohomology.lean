@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-public import ReasLib.CategoryTheory.Sites.QuasiCompact.Sheaf.Representable
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import Mathlib.Topology.Sheaves.LocallySurjective
+public import ReasLib.CategoryTheory.Sites.QuasiCompact.Sheaf
+public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable
 public import ReasLib.CategoryTheory.Sites.QuasiCompact.TestSet
 import Mathlib.Tactic.CrossRefAttribute
 

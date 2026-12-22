@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 public import Mathlib.Algebra.Homology.Single
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.PontryaginDual.Pairing
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.PontryaginDual.Right
 public import ReasLib.Algebra.Homology.DifferentialGradedModule.TensorProduct
 
 /-!

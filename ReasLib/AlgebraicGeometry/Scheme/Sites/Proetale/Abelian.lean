@@ -8,7 +8,10 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.SmallToBig
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 
 /-!
 # Abelian inverse image along pro-étale relocalization

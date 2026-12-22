@@ -11,8 +11,21 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
 public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.AtPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.Algebra.Category.Grp.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 
 /-!
 # Local criteria for smooth morphisms

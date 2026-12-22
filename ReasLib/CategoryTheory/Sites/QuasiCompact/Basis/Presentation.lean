@@ -8,7 +8,10 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
 public import ReasLib.CategoryTheory.Presentation.Finite
-public import ReasLib.CategoryTheory.Sites.EnoughObjects.Presentation
+public import ReasLib.CategoryTheory.Sites.EnoughObjects
+public import Mathlib.CategoryTheory.Sites.Limits
+public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable
+import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Cover
 public import ReasLib.CategoryTheory.Sites.QuasiCompact.Basis
 import Mathlib.Tactic.CrossRefAttribute
 

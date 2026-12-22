@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Germ.Category
+public import ReasLib.AlgebraicGeometry.Scheme.Germ
 
 /-!
 # Stalk maps for representatives of scheme germ morphisms

@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution
-public import ReasLib.Algebra.Homology.HomologicalComplex.MonoEpi
 public import ReasLib.Algebra.Homology.HomologicalComplex.QuasiIso.MonoEpi
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Monotonicity
 public import Mathlib.Tactic.CrossRefAttribute

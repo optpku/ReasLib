@@ -10,9 +10,9 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import ReasLib.CategoryTheory.Abelian.StructureTransport
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Adjunction
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.Localization
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.InverseImage.Isomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Module
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero.LowerShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.ExtensionByZero
 
 /-!
 # Transport between isomorphic compactifications

@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-!
 # Morphisms from scheme-valued points

@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.OpenImmersion
 
 /-!

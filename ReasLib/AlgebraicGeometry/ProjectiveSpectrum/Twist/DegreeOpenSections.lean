@@ -8,7 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpenFactorization
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Presentation
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GradedSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.RingTheory.GradedAlgebra.Veronese.Basic
 
 /-!

@@ -9,7 +9,8 @@ module
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.DegreeZero.Functor
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.Pro.Sequential
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.CategoryTheory.Pro.Sequential.Presentation
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

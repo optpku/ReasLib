@@ -6,10 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Predicate
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Map
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Map.Preadditive
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import ReasLib.CategoryTheory.Filtration.Strict
 public import ReasLib.CategoryTheory.Filtration.ZeroMorphisms
-public import ReasLib.CategoryTheory.GradedObject.Preadditive
+public import ReasLib.CategoryTheory.GradedObject.Instances
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

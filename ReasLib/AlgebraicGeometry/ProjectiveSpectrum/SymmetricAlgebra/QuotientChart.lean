@@ -7,8 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.SymmetricAlgebra.Augmentation
-public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Algebra
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Affine
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.LinearAlgebra.TensorAlgebra.Grading
 
 /-!

@@ -11,8 +11,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import ReasLib.RingTheory.Depth
-public import ReasLib.RingTheory.KrullDimension.MvPowerSeries
-public import ReasLib.RingTheory.MvPowerSeries.Noetherian
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.RingTheory.PowerSeries.Ideal
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

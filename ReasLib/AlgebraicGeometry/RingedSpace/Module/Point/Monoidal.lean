@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Indiscrete.Monoidal
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point
 import Mathlib.Tactic.CrossRefAttribute
 

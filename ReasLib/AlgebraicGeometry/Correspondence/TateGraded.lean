@@ -7,9 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Correspondence.Chow
-public import ReasLib.AlgebraicGeometry.Correspondence.Graded
-public import ReasLib.AlgebraicGeometry.Correspondence.Graph
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Finite
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Graph
 
 /-!
 # Degrees for Tate-graded correspondences

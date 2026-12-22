@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Map
 public import ReasLib.LinearAlgebra.TensorPower.Symmetric.UFin
 
 /-!

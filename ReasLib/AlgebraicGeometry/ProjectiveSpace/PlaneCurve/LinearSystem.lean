@@ -9,8 +9,11 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ClosedPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.RiemannRochSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Weil
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ClosedPoint
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Effective
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.FunctionField
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.PlaneCurve.CanonicalDivisor
 
 /-!

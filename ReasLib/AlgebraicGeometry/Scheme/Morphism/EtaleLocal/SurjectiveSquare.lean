@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Limits
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal
 
 /-!
 # Étale locality in surjective squares

@@ -7,8 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalSectionMul
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Comparison
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SectionAction
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Quasicoherent
 
 /-!

@@ -7,8 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.Grp.ULiftIntModule
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport.Compactification
+public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.CategoryTheory.Adjunction.Mates

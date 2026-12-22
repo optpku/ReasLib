@@ -8,9 +8,10 @@ module
 
 public import ReasLib.RingTheory.DividedPowers.Derivation
 public import ReasLib.RingTheory.DividedPowers.Extension
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.ChainAlgebra
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.BaseChange
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Commutative.Category
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
 public import Mathlib.RingTheory.TensorProduct.Basic
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Chain
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

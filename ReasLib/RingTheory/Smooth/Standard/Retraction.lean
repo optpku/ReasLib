@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Smooth.StandardSmooth
-public import ReasLib.RingTheory.Smooth.Retraction
+public import Mathlib.RingTheory.Smooth.Basic
+public import Mathlib.RingTheory.RingHom.Smooth
+public import ReasLib.RingTheory.Algebra.Retraction.Localization
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
+public import ReasLib.RingTheory.Extension.Cotangent.FreeGenerators
 import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Retraction
 
 /-!

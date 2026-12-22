@@ -9,7 +9,6 @@ module
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Whiskering
-public import ReasLib.CategoryTheory.Adjunction.KanExtension
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 public import ReasLib.CategoryTheory.Sites.Simplicial.SheafSystem
 public import ReasLib.CategoryTheory.Sites.Grothendieck.SimplicialTopos

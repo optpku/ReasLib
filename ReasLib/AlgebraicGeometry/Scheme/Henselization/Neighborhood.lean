@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Map
+public import ReasLib.AlgebraicGeometry.Scheme.Henselization
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.CategoryTheory.Functor.PresheafFiber
 public import Mathlib.CategoryTheory.Sites.Point.Category
 
 /-!

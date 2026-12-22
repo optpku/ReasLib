@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Resize
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Resize.Universal
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CostructuredArrow
 
 /-!

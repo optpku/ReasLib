@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Cartier
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.AlgebraicGeometry.Scheme
+public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
 public import ReasLib.Topology.Sheaves.Glue
 

@@ -9,7 +9,7 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.CocontinuousPushforward
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 
 /-!

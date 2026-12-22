@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Symmetric
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
 
 /-!
 # Closed cochain complexes of modules

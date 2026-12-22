@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Limits.Sequential
-public import ReasLib.CategoryTheory.Limits.Countable
 public import Mathlib.CategoryTheory.Limits.Presentation
 
 @[expose] public section

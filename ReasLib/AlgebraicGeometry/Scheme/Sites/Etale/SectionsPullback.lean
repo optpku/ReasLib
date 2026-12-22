@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImage
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous

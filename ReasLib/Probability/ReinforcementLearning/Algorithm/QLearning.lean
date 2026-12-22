@@ -7,7 +7,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 import ReasLib.Probability.ReinforcementLearning.Defs
-import ReasLib.Probability.ReinforcementLearning.MeasureTheory.MeasurableSpace.Constructions
+import ReasLib.MeasureTheory.MeasurableSpace.Prod
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner

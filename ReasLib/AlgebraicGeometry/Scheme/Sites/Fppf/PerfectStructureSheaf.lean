@@ -11,7 +11,13 @@ public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import ReasLib.Algebra.CharP.Frobenius
 public import ReasLib.AlgebraicGeometry.Scheme.Characteristic.Prime
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 

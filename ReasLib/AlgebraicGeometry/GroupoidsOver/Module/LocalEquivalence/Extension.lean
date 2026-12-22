@@ -6,7 +6,34 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Stackification
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import Mathlib.CategoryTheory.FiberedCategory.Fibered
+public import ReasLib.CategoryTheory.Fibered.InheritedPrecoverage.Basic
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Fibered.InheritedTopology
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Sites.SpecialCocontinuous
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Stackification.SmallCover
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
 public import Mathlib.Algebra.Module.Submodule.Defs

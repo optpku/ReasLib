@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.Embedding.DownNat
+public import ReasLib.Algebra.Homology.Embedding.Monoidal
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 import Mathlib.Tactic.CrossRefAttribute
 

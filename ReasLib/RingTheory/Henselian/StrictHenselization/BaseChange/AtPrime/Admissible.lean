@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.AtPrime.QuasiFinite
+public import ReasLib.RingTheory.Henselian.StrictHenselization
+public import ReasLib.RingTheory.Localization.AtPrime.LocalTarget
+public import ReasLib.RingTheory.RingHom.Local.Residue
+public import ReasLib.RingTheory.Henselian.Finite
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
+public import ReasLib.RingTheory.QuasiFinite.Localization
+public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 public import ReasLib.RingTheory.RingHom.FiniteType.IndQuasiFinite
 
 @[expose] public section

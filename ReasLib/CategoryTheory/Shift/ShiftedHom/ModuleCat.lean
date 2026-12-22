@@ -9,7 +9,6 @@ module
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Whiskering
-public import ReasLib.CategoryTheory.Linear.Opposite
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Equiv
 public import Mathlib.Tactic.CrossRefAttribute
 

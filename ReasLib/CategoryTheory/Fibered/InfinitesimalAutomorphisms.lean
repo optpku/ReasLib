@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
+public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
 
 /-!

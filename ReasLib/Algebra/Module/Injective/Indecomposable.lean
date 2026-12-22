@@ -8,7 +8,11 @@ module
 
 public import ReasLib.Algebra.Module.Injective.Hull
 public import ReasLib.CategoryTheory.Limits.BinaryBiproduct.Indecomposable
-public import ReasLib.RingTheory.Algebra.IsEpi.Injective
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Category.Ring.Epi
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
+public import Mathlib.Algebra.Category.ModuleCat.Injective
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import Mathlib.RingTheory.LocalRing.Basic

@@ -6,7 +6,23 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompletedDualResolution
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompletedTensorDerived
+public import ReasLib.RepresentationTheory.CompletedGroupRing.Continuous
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientSections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Geometric
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSections
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.Algebra.Homology.Embedding.Functor
+public import ReasLib.FieldTheory.Finite.ProfiniteGalois
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactResidualHomology
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactLeftComposition
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteDualStalkComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.Tactic
 

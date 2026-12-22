@@ -9,7 +9,6 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Colimit.Point
 public import ReasLib.CategoryTheory.Functor.Derived.Model
 import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 import Mathlib.Tactic.CrossRefAttribute

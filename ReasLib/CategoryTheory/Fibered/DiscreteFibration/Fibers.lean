@@ -8,7 +8,8 @@ module
 
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Basic
-public import ReasLib.CategoryTheory.Fibered.InGroupoids
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
 public import Mathlib.CategoryTheory.Discrete.Basic
 
 /-!

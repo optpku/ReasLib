@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.InGroupoids
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
 
 /-!
 # Small base category for fibred-in-groupoids counterexamples

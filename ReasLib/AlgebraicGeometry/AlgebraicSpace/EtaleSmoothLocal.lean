@@ -9,13 +9,17 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.MorphismProperty.Local
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtalePrecoverage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocalAtTarget.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import Mathlib.CategoryTheory.Sites.JointlySurjective
+public import Mathlib.CategoryTheory.Sites.MorphismProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
 
 /-!
 # Étale-smooth locality on source-and-target

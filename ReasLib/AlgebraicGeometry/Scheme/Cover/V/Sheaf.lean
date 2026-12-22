@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.Refinement
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.AffineFamily.Refinement
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.SheafCondition
 
 /-!

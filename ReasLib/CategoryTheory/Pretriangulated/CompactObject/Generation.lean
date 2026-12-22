@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.Closure
+public import ReasLib.CategoryTheory.Preadditive.CompactObject
+public import ReasLib.CategoryTheory.Idempotents.Countable
+public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+public import Mathlib.CategoryTheory.Triangulated.Subcategory
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Compact
 public import Mathlib.CategoryTheory.Triangulated.Generators
 public import Mathlib.Tactic.CrossRefAttribute

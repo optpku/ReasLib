@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
-public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Change
 public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Tensor
 public import ReasLib.Algebra.Homology.HomologicalComplex.Restriction
 public import ReasLib.CategoryTheory.InverseSystem.Sequential

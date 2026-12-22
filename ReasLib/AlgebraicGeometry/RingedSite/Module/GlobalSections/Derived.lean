@@ -10,8 +10,7 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Additive
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Basic
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 import Mathlib.Tactic.CrossRefAttribute

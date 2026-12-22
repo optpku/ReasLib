@@ -10,7 +10,10 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Presentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 
 /-!
 # Atlas restriction data for relative spectra

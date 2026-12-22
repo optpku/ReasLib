@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
 public import ReasLib.Algebra.Homology.HomologicalComplex.DoubleComplex.Row
 public import Mathlib.Algebra.Homology.HomologicalBicomplex
 public import Mathlib.CategoryTheory.Abelian.Injective.Extend

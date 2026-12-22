@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Affine.Spec
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Restriction
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Scheme.TwoAffineOpenCover
 
 /-!

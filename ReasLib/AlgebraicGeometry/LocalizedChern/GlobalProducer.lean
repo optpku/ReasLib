@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.GlobalEtaComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.GlobalRankLocus
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.CellSheafification
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Ideal.Eta
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.LocalizedChern.ClosedCover.Constructed
 public import ReasLib.AlgebraicGeometry.LocalizedChern.DerivedEnvelopeCaps
 public import ReasLib.AlgebraicGeometry.LocalizedChern.Situation

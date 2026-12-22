@@ -15,7 +15,16 @@ public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.Noetherian.Basic
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
-public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Model
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FiniteProjective
+public import ReasLib.CategoryTheory.Iso.Explicit
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import ReasLib.CategoryTheory.Functor.FullyFaithful.Source
+import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Derived

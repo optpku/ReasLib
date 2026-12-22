@@ -10,7 +10,8 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
-public import ReasLib.RingTheory.FittingIdeal
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import ReasLib.RingTheory.FittingIdeal.Basic
 
 /-!
 # Fitting ideal sheaves of scheme modules

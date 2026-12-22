@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocal.Descent
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AtWorstNodal.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AtWorstNodal
 
 /-!
 # At-worst-nodal morphisms of algebraic spaces

@@ -8,7 +8,12 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.CompleteIntersection.Basic
-public import ReasLib.RingTheory.Ideal.KoszulRegular
+public import ReasLib.RingTheory.Ideal.LocalGeneration
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import ReasLib.RingTheory.Sequence.Koszul.Family
 
 @[expose] public section
 

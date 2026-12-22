@@ -11,10 +11,6 @@ public import ReasLib.Algebra.CentralSimple.SimpleModule.DirectSum
 public import ReasLib.Algebra.CentralSimple.SimpleModule.DoubleCentralizer
 public import ReasLib.Algebra.CentralSimple.SimpleModule.Existence
 public import ReasLib.Algebra.CentralSimple.Basic
-public import ReasLib.Algebra.CentralSimple.SimpleModule.DirectSum
-public import ReasLib.Algebra.CentralSimple.SimpleModule.DoubleCentralizer
-public import ReasLib.Algebra.CentralSimple.SimpleModule.Existence
-public import ReasLib.Algebra.CentralSimple.Basic
 public import Mathlib.Algebra.BrauerGroup.Defs
 public import Mathlib.Algebra.Ring.Action.ConjAct
 public import Mathlib.Algebra.Central.Matrix

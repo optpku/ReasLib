@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Sheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
 /-! # Covariance of finite-part sheaves along open immersions -/

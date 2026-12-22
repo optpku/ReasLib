@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.RingHom.IndEtale.Henselian
+public import Mathlib.RingTheory.Henselian
+public import ReasLib.RingTheory.RingHom.Fiber.ResidueLift
+public import Mathlib.Algebra.Category.Ring.FilteredColimits
+public import Mathlib.CategoryTheory.Presentable.ColimitPresentation
+public import ReasLib.RingTheory.RingHom.IndEtale.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

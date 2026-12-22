@@ -8,8 +8,24 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt.Splitting
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SquareZeroExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.CategoryTheory.Sites.LocallySurjective
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction.Composition
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening
 
 /-!

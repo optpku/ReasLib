@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.PseudoPullback
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Closure
 
 /-!
 # Pseudo-pullback closure of groupoid-fibred based categories

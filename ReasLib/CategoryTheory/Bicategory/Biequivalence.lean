@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Bicategory.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.OnHom
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.ObjectProperty
 public import ReasLib.CategoryTheory.Bicategory.LocalProperties
 
 @[expose] public section

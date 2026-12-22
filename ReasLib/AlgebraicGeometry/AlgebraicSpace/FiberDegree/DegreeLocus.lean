@@ -8,8 +8,9 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.DegreeLocus
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiberDegree
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Support
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation

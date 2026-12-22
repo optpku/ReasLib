@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.RationalMap.Over
-public import ReasLib.AlgebraicGeometry.Scheme.SpreadingOut
+public import Mathlib.Algebra.Category.Ring.FinitePresentation
 
 /-!
 # Rational maps on the stalks of irreducible components

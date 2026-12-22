@@ -24,7 +24,6 @@ public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import ReasLib.AlgebraicGeometry.AffineSpace.AdditiveGroup
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleEquivalenceRelation
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Presentation
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.AffinePresentation
 
 /-!

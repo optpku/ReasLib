@@ -14,9 +14,9 @@ public import Mathlib.Tactic.CrossRefAttribute
 /-!
 # Directed intersections of compact open subspaces
 
-This module owns the topology- and category-theory-only presentation of a subset as a nonempty
-downward-directed intersection of compact open subsets. Spectrality is deliberately absent: it is
-added by `ReasLib.Topology.Spectral.CompactOpenIntersection`.
+`IsCompactOpenDirectedIntersection W S` says that `S` is a nonempty,
+downward-directed family of compact open subsets with intersection `W`.
+The definition works in any topological space.
 -/
 
 @[expose] public section

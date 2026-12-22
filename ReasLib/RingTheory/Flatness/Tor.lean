@@ -15,7 +15,7 @@ public import Mathlib.CategoryTheory.Monoidal.Tor
 public import Mathlib.RingTheory.Flat.CategoryTheory
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Flatness.IdealTensor
-public import ReasLib.Algebra.Category.ModuleCat.Tor.Ideal
+public import ReasLib.RingTheory.Ideal.Tensor.Principal
 
 /-!
 # Flatness Criteria Through `Tor`

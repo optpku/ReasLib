@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Sheafification
-public import ReasLib.AlgebraicGeometry.RingedSite.Localization
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.Topology.Sheaves.Abelian.Over
 public import Mathlib.Tactic.CrossRefAttribute

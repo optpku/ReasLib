@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Exact
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.OverSections
 public import ReasLib.Topology.Sheaves.Abelian.Over
 import Mathlib.Tactic.CrossRefAttribute

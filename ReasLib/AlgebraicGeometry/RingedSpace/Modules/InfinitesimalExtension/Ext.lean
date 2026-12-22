@@ -8,7 +8,17 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-public import ReasLib.AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension.Torsor
+public import Mathlib.Algebra.Torsor.Defs
+public import ReasLib.CategoryTheory.Abelian.Extension.Ext
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pushforward.Composition
 public import ReasLib.AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension.Trivial
 

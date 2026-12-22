@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.AffineSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Family
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import Mathlib.RingTheory.Localization.Away.Basic
 

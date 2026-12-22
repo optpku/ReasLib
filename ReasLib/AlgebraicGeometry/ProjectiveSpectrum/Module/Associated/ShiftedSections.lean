@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.Graded.Shift.NatInt
+public import ReasLib.Algebra.Module.Graded.Shift
+public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 import Mathlib.Tactic.CrossRefAttribute

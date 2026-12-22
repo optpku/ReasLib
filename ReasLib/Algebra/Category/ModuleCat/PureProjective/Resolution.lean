@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.PureProjective.Presentation
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.CategoryTheory.Retract
+public import ReasLib.Algebra.Category.ModuleCat.Pure
+public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Criteria
 public import ReasLib.Algebra.Homology.ChainComplex.UniversallyExactResolution
 
 /-!

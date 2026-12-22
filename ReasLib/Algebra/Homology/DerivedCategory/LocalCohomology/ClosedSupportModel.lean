@@ -11,7 +11,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.Algebra.Homology.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
-public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.OrderedCech
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Cech.Ordered
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
 
 /-!

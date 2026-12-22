@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Indiscrete
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSiteTensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.Topology.Sheaves.Ring.Definition
 import Mathlib.Tactic.CrossRefAttribute
 

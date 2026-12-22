@@ -7,8 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Module.Graded.Left.Torsion
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Category
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.TwistedSections
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.Algebra.DirectSum.NatToInt
+public import ReasLib.Algebra.Module.Graded.Reindex
+public import ReasLib.Algebra.Module.Graded.Decomposition
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GlobalSections
 public import ReasLib.CategoryTheory.Abelian.SerreQuotient
 public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
 public import ReasLib.RingTheory.GradedAlgebra.PositiveGenerators

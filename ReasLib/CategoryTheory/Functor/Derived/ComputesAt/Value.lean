@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.IdentityDenominator
 
 @[expose] public section
 

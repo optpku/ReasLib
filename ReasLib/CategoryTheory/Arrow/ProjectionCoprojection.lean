@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Arrow.KernelCokernel
+public import Mathlib.CategoryTheory.Comma.Arrow
+public import Mathlib.CategoryTheory.IsomorphismClasses
+public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.Tactic.CrossRefAttribute
 

@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Zero
+public import Mathlib.CategoryTheory.Adjunction.Basic
+public import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.CrossRefAttribute

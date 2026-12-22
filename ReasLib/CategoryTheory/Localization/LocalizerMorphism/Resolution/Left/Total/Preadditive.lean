@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Map.Preadditive
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Total.Map
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Map
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Basic
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Total
 public import Mathlib.CategoryTheory.Preadditive.Comma
 
 /-!

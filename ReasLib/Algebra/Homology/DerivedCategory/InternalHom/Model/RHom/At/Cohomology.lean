@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.At
-public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.Closed.Bifunctor.At
+public import ReasLib.CategoryTheory.Monoidal.Closed.PullbackComparison.Natural
 public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.HomComplex.Derived.Cohomology.Over
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.ModuleCat
 import Mathlib.Tactic.CrossRefAttribute

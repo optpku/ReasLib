@@ -4,9 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 import ReasLib.StatisticalLearning.CoveringNumber
-import ReasLib.StatisticalLearning.MeasureInfrastructure
-import ReasLib.Analysis.SpecialFunctions.Logarithm
+import Mathlib.Analysis.Calculus.Monotone
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Probability.Moments.Basic
 import ReasLib.Analysis.Real.FiniteSum
+import ReasLib.MeasureTheory.Measure.FinsetSup
+import ReasLib.Probability.Concentration.Chernoff
+import ReasLib.Probability.Concentration.ExpectedMaximum
+import ReasLib.Analysis.SpecialFunctions.Logarithm
 import ReasLib.MeasureTheory.Integral.LIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

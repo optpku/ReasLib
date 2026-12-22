@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat.Localization
 public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts

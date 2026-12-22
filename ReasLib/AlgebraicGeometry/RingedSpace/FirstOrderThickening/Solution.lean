@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Additive
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.KernelMap
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.KernelComparison
 

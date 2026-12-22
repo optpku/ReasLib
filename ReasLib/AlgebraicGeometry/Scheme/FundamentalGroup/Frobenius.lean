@@ -10,10 +10,12 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.Finiteness.Cardinality
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.ClosedPointFrobenius
-public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Galois
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisFiber
+public import ReasLib.CategoryTheory.Galois.Functoriality
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
 
 /-!

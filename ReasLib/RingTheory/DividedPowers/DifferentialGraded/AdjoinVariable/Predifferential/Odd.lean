@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.OfPredifferential
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Predifferential
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NonnegativeModel
 public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.AdjoinVariable.DividedPowers
 
 /-!

@@ -6,10 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Adjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.Underlying
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek.Basic
-public import ReasLib.CategoryTheory.Sites.Over.Pushforward
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 public import Mathlib.CategoryTheory.Adjunction.Mates
 import Mathlib.Tactic.CrossRefAttribute

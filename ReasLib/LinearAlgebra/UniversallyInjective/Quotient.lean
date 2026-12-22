@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-import ReasLib.Algebra.Module.Projective.LocalRing
+import Mathlib.RingTheory.LocalRing.Module
 
 public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.RingTheory.Finiteness.Prod

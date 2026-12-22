@@ -5,7 +5,8 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.RingTheory.DividedPowers.Extension.Criteria
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.DividedPowers.Extension
 
 /-!
 # Transporting divided powers along an equality of ideals

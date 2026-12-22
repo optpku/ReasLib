@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor.Instances
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunctor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.KFlat
 
 /-!

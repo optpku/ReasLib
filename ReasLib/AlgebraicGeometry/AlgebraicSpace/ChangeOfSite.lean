@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.Limits.Presheaf
 public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChosenFppf
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFppf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Pullback
 
 /-!

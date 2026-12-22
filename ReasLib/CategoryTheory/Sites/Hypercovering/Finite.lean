@@ -9,7 +9,10 @@ module
 public import Mathlib.Data.Finite.Sum
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Adjoin
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Basis
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Properties
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Covering
 
 /-!
 # Finite basis coverings and hypercoverings

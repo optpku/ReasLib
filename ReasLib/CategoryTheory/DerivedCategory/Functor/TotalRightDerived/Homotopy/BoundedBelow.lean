@@ -6,11 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Inclusion
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cohomology
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Cohomology
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Total
 
 /-!
 # Bounded-below values of unbounded total right-derived functors

@@ -7,7 +7,20 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeHom.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FiniteLocallyFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.HomSmall
 public import Mathlib.CategoryTheory.Comma.LocallySmall
 public import Mathlib.Logic.Small.Basic

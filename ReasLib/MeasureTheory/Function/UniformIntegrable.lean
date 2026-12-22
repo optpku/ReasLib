@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import ReasLib.MeasureTheory.Function.L2
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp

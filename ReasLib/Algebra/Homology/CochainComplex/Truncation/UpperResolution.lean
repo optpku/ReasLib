@@ -9,7 +9,15 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Predicate
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import ReasLib.Algebra.Homology.CochainComplex.Truncation.Transition
 
 /-!

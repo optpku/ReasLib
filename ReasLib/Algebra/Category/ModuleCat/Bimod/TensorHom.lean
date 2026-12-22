@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
-public import ReasLib.Algebra.Module.Bimodule.TensorHom
+public import ReasLib.Algebra.Module.Bimodule.InternalHom
+public import ReasLib.Algebra.Module.Bimodule.RelativeTensor.Map
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

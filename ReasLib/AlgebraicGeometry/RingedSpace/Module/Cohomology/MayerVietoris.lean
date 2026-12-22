@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
 public import Mathlib.Topology.Sheaves.MayerVietoris
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
-public import ReasLib.CategoryTheory.ComposableArrows.ZeroPrecomp.Functor
+public import ReasLib.CategoryTheory.ComposableArrows.ZeroPrecomp
 public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.ReesAlgebra.Grading
+public import ReasLib.RingTheory.ReesAlgebra.Grading.Structure
 
 /-!
 # Principal Scaling of Rees Algebras

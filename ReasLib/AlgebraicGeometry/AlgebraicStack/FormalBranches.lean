@@ -11,7 +11,26 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Irreducible
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.VersalRing
+public import ReasLib.AlgebraicGeometry.CompleteLocalAlgebra.Residue
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.ResiduePredeformation
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Approximation
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 

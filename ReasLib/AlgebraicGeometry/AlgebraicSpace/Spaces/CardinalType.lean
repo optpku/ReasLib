@@ -8,7 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CardinalType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces
-public import ReasLib.CategoryTheory.Fibered.Stack.Over.Projection
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import Mathlib.CategoryTheory.FiberedCategory.Fibered
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory

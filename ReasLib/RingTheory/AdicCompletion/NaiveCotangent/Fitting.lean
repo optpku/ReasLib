@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.Jacobian
 public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Basic
-public import ReasLib.RingTheory.FittingIdeal.BaseChange
 public import ReasLib.RingTheory.FittingIdeal.Basic
 
 /-!

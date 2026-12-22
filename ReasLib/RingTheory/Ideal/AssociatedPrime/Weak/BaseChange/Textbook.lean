@@ -10,7 +10,11 @@ public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.LinearAlgebra.TensorProduct.RightModule
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.BaseChange
+public import ReasLib.Algebra.Module.Torsion.Basic
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
+public import Mathlib.RingTheory.Flat.Localization
 
 /-!
 # The textbook tensor model for weakly associated primes

@@ -6,12 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualGeometricSiteComparison
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CentralRootsPullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RootsModuleSheaf
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.SourceEndpointAssembly
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.EquivariantTopTrace
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedCochainTransport
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompactificationTransport
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldExactTransport
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricCochainPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldGeometricAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.SpecifiedDerivedRepresentative
 

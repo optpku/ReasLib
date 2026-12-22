@@ -10,7 +10,11 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.Basic
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import ReasLib.RingTheory.Depth.RegularSequence
+public import ReasLib.RingTheory.Depth.Exact
+public import Mathlib.RingTheory.KrullDimension.Regular
+import Mathlib.Algebra.Homology.LocalCohomology
+import ReasLib.Algebra.Module.IdealPower.Predicate
+import Mathlib.RingTheory.Regular.Category
 
 /-!
 # Depth and Residue-Field Ext

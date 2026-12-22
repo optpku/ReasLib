@@ -8,8 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ExternalTensor
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 
 /-!
 # Products of projective lines

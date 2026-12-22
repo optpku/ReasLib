@@ -9,7 +9,6 @@ module
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication
 public import ReasLib.RingTheory.RingHom.Perfect.Basic
-public import ReasLib.RingTheory.RingHom.Perfect.TorDimension
 
 /-!
 # Perfect tensor-square multiplication

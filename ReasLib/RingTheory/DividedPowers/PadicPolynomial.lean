@@ -9,8 +9,10 @@ module
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import ReasLib.NumberTheory.Padics.Localization
-public import ReasLib.RingTheory.DividedPowers.Padic
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+public import Mathlib.RingTheory.DividedPowers.Padic
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.DividedPowers.Extension
+public import ReasLib.RingTheory.DividedPowers.Envelope
 public import ReasLib.RingTheory.Ideal.Principal
 
 /-!

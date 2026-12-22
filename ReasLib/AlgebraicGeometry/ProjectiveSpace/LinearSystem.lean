@@ -8,8 +8,9 @@ module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.MorphismDatum
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ProjFromSections
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.DegreeOpenSections
+public import ReasLib.Algebra.DirectSum.InternalGrading
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingOpen
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Basis.SectionFamilies
 
 /-!

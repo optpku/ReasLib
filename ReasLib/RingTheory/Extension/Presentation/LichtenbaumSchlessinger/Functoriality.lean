@@ -16,7 +16,12 @@ public import Mathlib.LinearAlgebra.Finsupp.Defs
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.CategoryTheory.CommSq
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.Embedding.Extend
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Functoriality
 public import ReasLib.RingTheory.Extension.Presentation.LichtenbaumSchlessinger
 public import ReasLib.RingTheory.CotangentComplex.NaiveComparison.Explicit
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.CoverLifting
-public import ReasLib.Topology.Sheaves.Simplicial.Augmentation.Coefficients
+public import ReasLib.Topology.Sheaves.Simplicial.Augmentation
 
 /-!
 # Cartesian sheaves on simplicial spaces

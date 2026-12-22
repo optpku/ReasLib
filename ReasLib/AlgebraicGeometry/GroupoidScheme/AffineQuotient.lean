@@ -8,10 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantSpectrum.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantSpectrum.Quotient
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Representability
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Subcanonical
 
 /-!
 # Affine quotients of finite locally free groupoid schemes

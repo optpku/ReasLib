@@ -14,7 +14,7 @@ public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SheafPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProperSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport
 
 /-!

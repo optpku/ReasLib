@@ -8,7 +8,13 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
 public import ReasLib.CategoryTheory.Sites.Chaotic
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Affine
 

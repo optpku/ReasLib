@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Underlying.KanFibration
-public import ReasLib.AlgebraicTopology.SimplicialSet.TrivialKanFibration
 
 /-!
 # Trivial Kan-fibration properties detected by an underlying simplicial set

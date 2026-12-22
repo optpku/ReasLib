@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Category
-public import ReasLib.CategoryTheory.Filtration.ImageSubobject
+public import ReasLib.CategoryTheory.Filtration.Induced
+public import ReasLib.CategoryTheory.Subobject.Image
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalHomotopy
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.RingTheory.PowerSeries.Ideal
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Instances
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TypesCompletion
+public import Mathlib.CategoryTheory.Elements
+public import Mathlib.CategoryTheory.Limits.Types.Limits
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.RingTheory.LocalRing.IdealQuotient
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Order.Disjoint

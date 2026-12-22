@@ -8,8 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.Rebase
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder
 
 /-!
 # Comparison pullbacks of universal first-order thickenings

@@ -13,9 +13,12 @@ public import ReasLib.Algebra.Algebra.ResidueImage
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Classical
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Instances
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.PowerSeries
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Prorepresentable
-public import ReasLib.AlgebraicGeometry.FormalDeformation.SmoothCategory
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TypesCompletion
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
 public import ReasLib.FieldTheory.GeometricRegularity
 public import ReasLib.RingTheory.Smooth.Adic.Basic
 

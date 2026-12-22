@@ -10,7 +10,10 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.Algebra.Module.LocalizedModule.Away
 public import Mathlib.RingTheory.Localization.Module
 public import Mathlib.GroupTheory.MonoidLocalization.Away
-public import ReasLib.Algebra.Module.RelativeDualizing
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
+public import ReasLib.LinearAlgebra.TensorProduct.RightModule
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
 public import ReasLib.Algebra.Module.LocalizedModule.Away.BaseChange
 public import ReasLib.Algebra.Module.LocalizedModule.Equiv
 public import ReasLib.LinearAlgebra.TensorProduct.Bimodule.Associator
@@ -31,7 +34,7 @@ algebra structure over `Localization.Away f` makes that image a unit in
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open scoped Algebra.DualModule TensorProduct TensorProduct.Right
+open scoped TensorProduct TensorProduct.Right
 
 universe u v
 

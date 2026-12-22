@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.Skeleton.Counit
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
 public import Mathlib.CategoryTheory.Subobject.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

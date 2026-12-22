@@ -6,7 +6,26 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.PropertyP
+public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Algebra.Module.Submodule.Basic
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Transport
+public import ReasLib.Algebra.Category.DifferentialGraded
+public import Mathlib.Algebra.Homology.Linear
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import ReasLib.CategoryTheory.GradedObject.Instances
+public import ReasLib.CategoryTheory.Homology.DegreewiseSplit
+public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import ReasLib.CategoryTheory.Filtration.Sequential.Successive
 public import ReasLib.Algebra.Homology.DifferentialGradedModule.Limits.Coproduct
 
 /-!

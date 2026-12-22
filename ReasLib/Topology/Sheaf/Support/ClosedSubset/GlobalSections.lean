@@ -6,9 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.GlobalSections.Additive
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.Topology.Sheaf.Pushforward
-public import ReasLib.Topology.Sheaf.Support.ClosedSubset.Adjunction
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.Topology.Sets.Closeds
+public import ReasLib.Topology.Sheaf.Support.ClosedSubset.Supported
+public import ReasLib.Topology.Sheaf.Support.ClosedSubset.Functor
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

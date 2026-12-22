@@ -11,7 +11,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.QuasiProjective
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Relative
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericFiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
 /-!
 # Generically finite morphisms

@@ -8,8 +8,12 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreserving
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Restriction
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!

@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.Limits.Types.ColimitType
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.NeighborhoodComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeighborhood
 
 /-!
 # Spaces-étale stalks and comparison with small-étale stalks

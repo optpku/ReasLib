@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Core
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.OneDimensional
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.ExteriorPower
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Functoriality
 
 /-!

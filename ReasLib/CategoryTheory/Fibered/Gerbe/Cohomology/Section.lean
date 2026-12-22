@@ -13,7 +13,12 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.CategoryTheory.Sites.Family.Covering
-public import ReasLib.CategoryTheory.Fibered.Gerbe.Band
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.AbelianAutomorphisms
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.Opposite
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Left.Forget
+public import Mathlib.Algebra.Homology.Linear
+public import ReasLib.Algebra.Category.ModuleCat.Transport
 public import ReasLib.Algebra.Homology.DifferentialGradedModule.PontryaginDual
 
 /-!

@@ -11,11 +11,11 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reasonable
 
 /-!

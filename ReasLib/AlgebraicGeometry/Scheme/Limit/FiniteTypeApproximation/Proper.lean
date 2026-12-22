@@ -8,8 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 /-!
 # Finite-presentation approximation of proper morphisms

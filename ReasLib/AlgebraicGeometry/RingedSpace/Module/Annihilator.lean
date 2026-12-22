@@ -7,9 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Subobject.Limits
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Annihilator
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

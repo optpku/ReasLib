@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Support
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Ind
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
+public import Mathlib.CategoryTheory.ObjectProperty.Ind
 public import Mathlib.Topology.Sets.Closeds
 
 /-!

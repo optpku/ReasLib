@@ -8,7 +8,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Extension
 
 /-!

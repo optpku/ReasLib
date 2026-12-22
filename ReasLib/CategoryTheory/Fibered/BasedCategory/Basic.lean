@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 public import Mathlib.CategoryTheory.IsoCat
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
+public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
 public import ReasLib.CategoryTheory.Functor.OverIso
 
 /-!

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.FinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
 
 /-!
 # Base change of the functors of quotients

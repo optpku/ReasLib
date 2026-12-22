@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.MapAnnihilation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.IdealPower
 

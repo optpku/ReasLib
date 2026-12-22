@@ -10,7 +10,8 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.Spectral.Basic
-public import ReasLib.Topology.ConnectedComponents.Profinite
+public import Mathlib.Topology.Category.Profinite.Basic
+public import ReasLib.Topology.ConnectedComponents.Clopen
 
 /-!
 # Closed points and connected components

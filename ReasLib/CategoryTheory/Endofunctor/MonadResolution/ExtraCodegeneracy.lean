@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.CosimplicialObject.Augmented.ExtraCodegeneracy
-public import ReasLib.CategoryTheory.Endofunctor.MonadResolution.Evaluation
+public import ReasLib.CategoryTheory.Endofunctor.MonadResolution.Construction
 public import Mathlib.CategoryTheory.Monad.Algebra
 
 /-!

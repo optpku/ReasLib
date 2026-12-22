@@ -7,8 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Scheme.TwoAffineOpenCover.Restriction
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
 
 /-!

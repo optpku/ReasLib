@@ -6,7 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Curve
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 public import ReasLib.RingTheory.GradedAlgebra.Quotient
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Basic

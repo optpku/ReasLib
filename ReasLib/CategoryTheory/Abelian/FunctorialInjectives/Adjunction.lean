@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Definition
-public import ReasLib.CategoryTheory.Adjunction.Abelian
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
+public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 
 /-!
 # Functorial injective embeddings through adjunctions

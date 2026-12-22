@@ -6,7 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.FlatLocus
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.NoetherianAtlas
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Affine
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.CompleteDVR
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.AlgebraMap
+public import ReasLib.AlgebraicGeometry.FormalSpace.AdicBaseMap
+public import ReasLib.Algebra.Module.IdealPower.TorsionIdeal
 public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 

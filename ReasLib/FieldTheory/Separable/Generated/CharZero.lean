@@ -14,10 +14,8 @@ public import ReasLib.FieldTheory.Separable.Generated.Properties
 /-!
 # Characteristic-zero separability of field extensions
 
-This leaf owns the characteristic-zero specialization of the separable-over
-field-extension API.  The corresponding ring-level geometric-reducedness
-specialization is owned by
-`ReasLib.RingTheory.Nilpotent.GeometricallyReduced.CharZero`.
+Every extension of a field of characteristic zero is separable over its base.
+The proof uses the fact that fields of characteristic zero are perfect.
 
 @stack 0322
 -/

@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Noetherian
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Over
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
 @[expose] public section
 

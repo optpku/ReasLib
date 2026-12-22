@@ -9,7 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Resolution
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Regular
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Modification
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PuncturedSpectrum
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Point.GenericPoints
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 
 /-!
 # Resolutions of singularities of algebraic spaces

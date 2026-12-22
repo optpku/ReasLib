@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 
 /-!
 # Derived categories of abelian sheaves on sites

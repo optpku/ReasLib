@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
-public import ReasLib.RingTheory.DividedPowers.Quotient
+public import ReasLib.RingTheory.DividedPowers.Envelope
+public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
+public import ReasLib.RingTheory.DividedPowers.Extension
 
 /-!
 # Quotient ideals for divided-power envelopes

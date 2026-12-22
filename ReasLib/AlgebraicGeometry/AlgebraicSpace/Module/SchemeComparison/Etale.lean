@@ -6,11 +6,20 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.SchemeComparison
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.RingedComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.DirectImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
 public import Mathlib.CategoryTheory.Adjunction.Unique
 

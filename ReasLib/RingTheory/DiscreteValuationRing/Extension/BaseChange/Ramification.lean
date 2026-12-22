@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension.BaseChange.Normalization
+public import ReasLib.RingTheory.DiscreteValuationRing.Extension.BaseChange
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import ReasLib.RingTheory.Henselian.StrictHenselian
+public import ReasLib.RingTheory.RingHom.Local.Integral
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
+public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification
 import Mathlib.Tactic.CrossRefAttribute
 

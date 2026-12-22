@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.AdjoinVariable
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Category
+public import Mathlib.CategoryTheory.Functor.Basic
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Hom
 
 /-!
 # Bundled graded algebras obtained by adjoining one variable

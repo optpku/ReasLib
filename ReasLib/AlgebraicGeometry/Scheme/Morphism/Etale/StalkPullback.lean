@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Stalk
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Over
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 /-!
 # Comparing pullbacks to a stalk spectrum

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ComplexSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.DirectImage.BaseChange
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Functor
-public import ReasLib.Algebra.Homology.HomotopyCategory.Injective.Functor
+public import ReasLib.Algebra.Homology.HomotopyCategory.Injective.Resolution
+public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 public import Mathlib.Tactic.CrossRefAttribute

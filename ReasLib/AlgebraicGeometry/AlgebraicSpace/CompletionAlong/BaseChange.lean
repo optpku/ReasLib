@@ -7,13 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsoOverOpen.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CompletionAlong.Functor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.ComplementMap
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.RigEtale.BaseChange
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.RigEtale.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsoOverOpen
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.IsoOverOpen
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffinePresentation
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineTypes
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Affine
+public import ReasLib.RingTheory.AdicCompletion.RigEtale
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.QuasiCompact
 
 /-!
 # Completion and base change

@@ -7,18 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Sheaf
-public import ReasLib.CategoryTheory.Sites.Over.Derived
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
-public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
+public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.RightDerived
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Square
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
+public import ReasLib.CategoryTheory.Functor.Derived.Cochain
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 

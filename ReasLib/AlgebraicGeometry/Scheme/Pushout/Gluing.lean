@@ -8,7 +8,19 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
-public import ReasLib.AlgebraicGeometry.Scheme.Pushout.Thickening
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
+public import ReasLib.CategoryTheory.Sites.Family.Overlap.Basic
+import ReasLib.AlgebraicGeometry.Scheme.Sites.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Pushout.StructureSheaf
+public import ReasLib.RingTheory.Pullback.Spectrum
+public import ReasLib.RingTheory.Pullback.LocalizationAway
 
 /-!
 # Overlaps for gluing across a thickening

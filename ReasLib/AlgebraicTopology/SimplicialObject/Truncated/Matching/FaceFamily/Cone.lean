@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Diagram
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.FaceFamily.Presheaf
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.FaceFamily
 public import ReasLib.AlgebraicTopology.SimplexCategory.HomCode
 
 /-!

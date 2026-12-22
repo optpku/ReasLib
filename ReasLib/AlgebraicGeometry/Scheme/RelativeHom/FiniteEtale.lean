@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeHom.Presheaf
 
 /-!

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Category
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Views.Rows
 
 /-!

@@ -6,9 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.TopologyComparison
+public import Mathlib.CategoryTheory.Sites.Continuous
+public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek
-public import ReasLib.CategoryTheory.Sites.Over.Abelian
+public import ReasLib.CategoryTheory.Sites.Over.Adjunction
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint
 public import ReasLib.CategoryTheory.Adjunction.BaseChange

@@ -8,8 +8,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Sheafification.Abelian
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Sheafification.OverAbelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SmallAtlas
 
 /-!
 # Structure sheaf and modules on the small étale site of an algebraic space

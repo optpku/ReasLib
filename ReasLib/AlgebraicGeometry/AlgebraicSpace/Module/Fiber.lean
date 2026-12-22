@@ -10,9 +10,18 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.Topology.Sheaves.Stalks
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fiber.Point
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison.Pushforward
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeTransport
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.InvertiblePullback
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Bilinear
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Inverse
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 

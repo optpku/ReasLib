@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Limits
-public import ReasLib.Topology.Sheaves.Basis.Types.Extension
+public import ReasLib.Topology.Sheaves.Basis.Comparison
+public import ReasLib.Topology.Sheaves.Basis.Extension
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

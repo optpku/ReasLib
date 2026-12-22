@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
-public import ReasLib.Algebra.Homology.CochainComplex.Acyclic.Shift
+public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded
 public import ReasLib.Algebra.Homology.CochainComplex.Subobject.Cardinal
 

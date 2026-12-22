@@ -9,7 +9,7 @@ module
 public import Mathlib.Data.List.TFAE
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Ext.Functor
 public import ReasLib.Algebra.Homology.DerivedCategory.TwoTerm.Representative
-public import ReasLib.CategoryTheory.DerivedCategory.Ext.Single
+public import ReasLib.CategoryTheory.DerivedCategory.Ext
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

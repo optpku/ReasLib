@@ -8,10 +8,66 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.OverMap
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.StableContraction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Stable
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
+public import ReasLib.RingTheory.PowerSeries.Multicross
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Shift
+public import ReasLib.CategoryTheory.DerivedCategory.Ext
+public import ReasLib.CategoryTheory.DerivedCategory.Ext.TStructure
+public import ReasLib.CategoryTheory.Shift.ShiftedHom.Equiv
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
+public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
+public import ReasLib.Algebra.Category.ModuleCat.FiniteFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.RingTheory.CohenMacaulay.Module
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
+public import ReasLib.AlgebraicGeometry.Curve.StableCurves
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.OverField
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.AtWorstNodal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldFiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Semistable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fiber.Point
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.HigherDirectImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricallyReducedFibres
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.CohomologyBaseChange.Chart
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.LocalPresentation
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Homology
 
 /-!
 # Global contraction of a prestable family of curves to a stable family

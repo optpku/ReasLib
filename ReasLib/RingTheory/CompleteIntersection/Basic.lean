@@ -10,7 +10,6 @@ public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Sequence.Regularity
 
 @[expose] public section
 

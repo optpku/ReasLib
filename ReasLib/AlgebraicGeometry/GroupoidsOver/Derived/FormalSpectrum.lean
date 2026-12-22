@@ -28,15 +28,18 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Completeness
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.BaseChange
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.InverseSystem.Milnor
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
-public import ReasLib.RingTheory.Topology.Adic.Powers
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Derived.QuasiCoherent
+public import ReasLib.RingTheory.Topology.WeaklyAdmissible
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.AffineSite
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Coproducts
+public import ReasLib.CategoryTheory.DerivedCategory.ModulesOnCategory.QuasiCoherent.Chaotic
+public import ReasLib.CategoryTheory.DerivedCategory.ModulesOnCategory.QuasiCoherent.Closure
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections.BaseChange
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalSpectrum
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.QuotientDiagram
 
 /-!
 # Comparison of `QC(Spf(A))` with derived-complete complexes

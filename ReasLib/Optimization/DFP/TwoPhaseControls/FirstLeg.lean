@@ -14,7 +14,6 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2.Eigenframe
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
 import all ReasLib.Geometry.Euclidean.Plane.Rotation
-public import ReasLib.Optimization.DFP.SpectralRecovery
 import all ReasLib.Optimization.DFP.SpectralRecovery
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2

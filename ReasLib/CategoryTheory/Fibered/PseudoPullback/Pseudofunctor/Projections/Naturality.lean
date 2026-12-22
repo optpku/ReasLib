@@ -6,7 +6,20 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Pseudofunctor.Projections.Comparison
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Core
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Modification
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import
+  ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Precomposition.Pseudofunctor.Basic
 
 /-!
 # Naturality and coherence of explicit pseudo-pullback projections

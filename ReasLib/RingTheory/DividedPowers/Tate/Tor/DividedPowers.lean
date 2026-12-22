@@ -7,10 +7,19 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.MvPolynomial.Counit
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation.Homology
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange.Homology.Descent
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Transport
-public import ReasLib.RingTheory.DividedPowers.Tate.Tor.BaseChange.RestrictScalars
+public import Mathlib.Algebra.Homology.SingleHomology
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Homology
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars.Composition
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
+public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange.Map
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra.Representative
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Transport
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor.HomologicalComplex
+public import Mathlib.CategoryTheory.Monoidal.Tor
+public import ReasLib.Algebra.Homology.ChainComplex.FreeResolution
+public import ReasLib.RingTheory.DividedPowers.Tate
 
 /-!
 # Divided powers on Tor from a Tate model

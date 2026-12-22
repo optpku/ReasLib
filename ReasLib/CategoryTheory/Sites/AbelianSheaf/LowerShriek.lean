@@ -8,10 +8,13 @@ module
 
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import ReasLib.CategoryTheory.Functor.LeftKanExtension.Adjunction
-public import ReasLib.CategoryTheory.Limits.FiniteConnected
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek.Basic
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
+public import Mathlib.Algebra.Category.Grp.Colimits
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
-public import ReasLib.CategoryTheory.Sites.Sheafification.AddCommGrp
+public import ReasLib.CategoryTheory.Functor.Lift.AddCommGrp
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -9,7 +9,7 @@ module
 public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.CharP.RingHom
+public import Mathlib.Algebra.CharP.Algebra
 public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 public import ReasLib.RingTheory.RingHom.PowerImage
 public import ReasLib.RingTheory.Smooth.EssSmooth

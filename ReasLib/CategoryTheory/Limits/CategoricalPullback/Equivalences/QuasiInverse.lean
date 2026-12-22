@@ -6,8 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map
-public import ReasLib.CategoryTheory.Functor.Equivalence
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Quasi-inverses of categorical cospan transformations

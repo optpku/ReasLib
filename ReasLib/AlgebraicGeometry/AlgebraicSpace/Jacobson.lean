@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
-public import ReasLib.AlgebraicGeometry.Scheme.Jacobson.Etale
 
 /-!
 # Jacobson algebraic spaces

@@ -6,7 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalityObstruction
+public import Mathlib.AlgebraicGeometry.Restrict
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.AlgebraicGeometry.Scheme.Module.ResidueFieldSkyscraper
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

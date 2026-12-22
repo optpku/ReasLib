@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.AlgebraicGeometry.AffineScheme
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import Mathlib.AlgebraicGeometry.Limits
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 

@@ -9,8 +9,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.Truncation.LowerResolution.Functoriality
-public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Comparison
+public import ReasLib.Algebra.Homology.CochainComplex.Truncation.LowerResolution
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Presentation.Morphism.Definition
 
 @[expose] public section
 

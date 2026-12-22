@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded.Homology
-public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
 public import Mathlib.Tactic.CrossRefAttribute
 

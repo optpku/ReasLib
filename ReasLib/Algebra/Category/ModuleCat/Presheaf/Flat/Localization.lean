@@ -8,8 +8,13 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Localization
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.Exact
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

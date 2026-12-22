@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Projective.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import ReasLib.CategoryTheory.ShortComplex.KernelSequence
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

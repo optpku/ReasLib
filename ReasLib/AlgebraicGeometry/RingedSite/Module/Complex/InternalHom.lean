@@ -7,13 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FreeFlatCover.Flat
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.DirectSum
+import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FreeFlatCover.Construction
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 import Mathlib.Algebra.Homology.ShortComplex.Ab
 import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology

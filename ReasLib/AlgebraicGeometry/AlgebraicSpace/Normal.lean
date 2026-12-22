@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
-public import ReasLib.AlgebraicGeometry.Scheme.Normal.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
 
 /-!
 # Normal algebraic spaces

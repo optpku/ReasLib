@@ -12,9 +12,10 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Separation
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.Presheaf.Reduction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 
 /-!
 # Local tests for separation of morphisms of formal algebraic spaces

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coextension
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 
 @[expose] public section

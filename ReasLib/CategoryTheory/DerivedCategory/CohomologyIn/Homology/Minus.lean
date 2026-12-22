@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Closure
-public import ReasLib.CategoryTheory.ObjectProperty.Homological
+public import Mathlib.CategoryTheory.Triangulated.Subcategory
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -9,9 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import Mathlib.CategoryTheory.Category.Factorisation
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Normalization
+public import Mathlib.AlgebraicGeometry.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism.Seminormalization.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism.WeakNormalization
 
 /-!
 # Relative weak normalization and seminormalization

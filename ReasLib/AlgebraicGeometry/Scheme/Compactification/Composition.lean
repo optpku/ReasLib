@@ -11,7 +11,38 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.CommSq
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Morphism
-public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Nagata
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import Mathlib.AlgebraicGeometry.Modules.Presheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IsoOverOpen
+import ReasLib.AlgebraicGeometry.Scheme.StrictTransform
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+import Mathlib.RingTheory.Finiteness.Descent
+import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
+import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay.Locus
+import ReasLib.AlgebraicGeometry.Scheme.Blowup.Rees
+import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Sum
+import ReasLib.RingTheory.Flatness.LocallyFree.Finite
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Complement
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 

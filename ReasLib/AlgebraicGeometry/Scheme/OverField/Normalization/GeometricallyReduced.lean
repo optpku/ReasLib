@@ -15,7 +15,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PointsOver
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.LocallyNoetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.GenericPoints
 
 /-!
 # Geometric reducedness from normalization fibers

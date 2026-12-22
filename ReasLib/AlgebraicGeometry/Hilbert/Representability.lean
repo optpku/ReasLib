@@ -7,16 +7,39 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Hilbert.Functor
-public import ReasLib.AlgebraicGeometry.Hilbert.Sheaf
-public import ReasLib.AlgebraicGeometry.Hilbert.Limit
-public import ReasLib.AlgebraicGeometry.Hilbert.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.AffineOpen.FiniteSet
-public import ReasLib.AlgebraicGeometry.Scheme.BigZariski.Representability
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.CategoryTheory.RepresentablePresheaf
+public import Mathlib.AlgebraicGeometry.Fiber
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Module.BaseChange.Map
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Immersion
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalCokernel
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Pushforward
+public import Mathlib.AlgebraicGeometry.QuasiAffine
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import ReasLib.AlgebraicGeometry.Scheme.BigZariski.Subfunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiAffine.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.QuasiProjective
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.RelativeVery
 
 /-!
 # Affine neighborhoods of finite families in fibers

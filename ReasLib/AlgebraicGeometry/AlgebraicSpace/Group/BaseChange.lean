@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 
 /-! Base change of internal group objects in slices of algebraic spaces. -/
 

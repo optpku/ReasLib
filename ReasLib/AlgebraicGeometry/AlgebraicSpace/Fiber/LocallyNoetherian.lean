@@ -10,7 +10,7 @@ public import Mathlib.Data.List.TFAE
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldFiber
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 
 /-!

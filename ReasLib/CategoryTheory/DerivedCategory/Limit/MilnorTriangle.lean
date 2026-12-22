@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived
+public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 public import Mathlib.Tactic.CrossRefAttribute
 

@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.List.TFAE
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.Scheme
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 
 /-!
 # Affine criteria for absolute separatedness

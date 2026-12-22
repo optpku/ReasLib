@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.QuotientSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.QuotientPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf
 
 /-!
 # Representability of quotient sheaves of algebraic-space pre-relations

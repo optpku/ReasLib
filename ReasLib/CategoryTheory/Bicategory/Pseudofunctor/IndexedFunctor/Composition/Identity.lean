@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.Basic
+public import Mathlib.CategoryTheory.HomCongr
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
 
 /-!
 # Identity indexed functors

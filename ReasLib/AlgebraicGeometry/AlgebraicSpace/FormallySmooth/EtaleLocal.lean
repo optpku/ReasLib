@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FormallySmooth
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth
 
 /-!

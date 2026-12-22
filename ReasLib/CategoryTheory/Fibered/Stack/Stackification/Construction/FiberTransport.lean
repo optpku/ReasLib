@@ -7,8 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Grothendieck
-public import ReasLib.CategoryTheory.Fibered.Stack.Basic
-public import ReasLib.CategoryTheory.Sites.Descent.IndexedFunctor.DescentData.Equivalence
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
 
 /-!
 # Stack descent on the standard fibres of a realization

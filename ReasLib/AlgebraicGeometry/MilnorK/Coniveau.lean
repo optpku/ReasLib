@@ -7,12 +7,18 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.KTheory.Milnor.Norm
-public import ReasLib.AlgebraicGeometry.Scheme.Excellent.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Excellent
 public import ReasLib.Topology.Specialization.Dimension
-public import ReasLib.RingTheory.LocalRing.TameSymbol.Reciprocity
+public import ReasLib.RingTheory.KrullDimension.HeightOne
+public import ReasLib.RingTheory.Localization.FractionRing.HeightOne.Unit
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.ResidueField
+import Mathlib.RingTheory.KrullDimension.Regular
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Regular
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Multiplicity
 
 /-!
 # Coniveau terms for Milnor K-theory

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Combinatorics.Enumerative.Composition
-public import ReasLib.NumberTheory.FunctionField.MatrixAdele
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import ReasLib.NumberTheory.FunctionField.LocalAdele
 public import ReasLib.NumberTheory.Automorphic.CuspForm
 
 /-!

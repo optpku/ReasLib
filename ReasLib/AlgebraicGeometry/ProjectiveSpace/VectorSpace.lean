@@ -15,7 +15,20 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.PullbackSections
-public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Section
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
 
 /-!
 # Projective schemes of vector spaces

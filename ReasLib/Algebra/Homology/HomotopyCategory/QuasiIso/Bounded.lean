@@ -6,10 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomotopyCategory.Acyclic.Retract
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.Saturation
+public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

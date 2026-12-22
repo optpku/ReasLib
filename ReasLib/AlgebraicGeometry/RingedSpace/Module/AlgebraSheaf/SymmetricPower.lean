@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
 public import Mathlib.Tactic.CrossRefAttribute

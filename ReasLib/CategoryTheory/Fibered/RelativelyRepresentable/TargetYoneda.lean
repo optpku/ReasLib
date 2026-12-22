@@ -8,7 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.RelativelyRepresentable.BaseChange
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import Mathlib.CategoryTheory.Comma.Over.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Symmetry.Basic
 
 /-!
 # Target-Hom functors of 1-morphisms of groupoid fibrations

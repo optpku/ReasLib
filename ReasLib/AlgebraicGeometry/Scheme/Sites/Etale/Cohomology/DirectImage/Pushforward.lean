@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.DirectImage.NormalizedInverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.DirectImage.InverseSystem
 
 /-!
 # Abelian pushforward systems of étale sheaves on inverse limits

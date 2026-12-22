@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Groupoid.Quotient
-public import ReasLib.CategoryTheory.Cofibered.ULiftHom
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Versal
+public import ReasLib.CategoryTheory.Groupoid.InFunctors
+public import ReasLib.CategoryTheory.Cofibered.Grothendieck
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Inclusion
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Functor.OfSequence
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
 
 /-!
 # Quotient of a groupoid in functors

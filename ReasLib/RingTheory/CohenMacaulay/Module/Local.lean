@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.CohenMacaulay.Module
-public import ReasLib.RingTheory.Depth.Equiv
 public import Mathlib.RingTheory.KrullDimension.Regular
 public import Mathlib.RingTheory.KrullDimension.Zero
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic

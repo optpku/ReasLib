@@ -16,11 +16,32 @@ public import ReasLib.AlgebraicGeometry.MultiplicativeGroup
 public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Action
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.MultiplicativeGroup
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Product
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Action
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Small
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.FunctorPoints
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalConditions
+public import ReasLib.CategoryTheory.Sites.TypeSheafification
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Stackification.HomSize
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 
 /-!
 # Weighted 𝔾ₘ-action on infinite affine space

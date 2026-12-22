@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.JacobsonSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Spec.FractionRing.DimensionOne
+public import ReasLib.AlgebraicGeometry.Scheme.Spec.FractionRing
 public import ReasLib.RingTheory.Localization.FractionRing.SubringFamily
 
 /-!

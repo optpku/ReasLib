@@ -6,9 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced.GenericPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.RingTheory.Ideal.MinimalPrime.Localization
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.FunctionField
-public import ReasLib.FieldTheory.Separable.Generated.GeometricallyReduced
+public import ReasLib.FieldTheory.Separable.Generated.Properties
 
 /-!
 # Function-Field Criterion for Geometric Reducedness

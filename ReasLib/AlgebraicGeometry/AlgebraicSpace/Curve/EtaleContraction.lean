@@ -8,9 +8,36 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.ResidueField
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Family
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.Topology.KrullDimension.Local
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Germ
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
+public import Mathlib.RingTheory.QuasiFinite.Basic
+public import ReasLib.RingTheory.KrullDimension.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Fiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt
+public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.ResidueFieldTrdeg
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProper
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.OverMap
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.Hom
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 
 /-!

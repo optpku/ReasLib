@@ -10,7 +10,12 @@ public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Ph.Site
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 
 /-!
 # Proper-surjective equalizer criteria on `(Spaces/X)`

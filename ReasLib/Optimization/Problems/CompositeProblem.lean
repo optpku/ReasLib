@@ -14,7 +14,9 @@ public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Order.Minimizer
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Order.Filter.Extr
-public import ReasLib.Analysis.Convex.Subdifferential.Bounded
+public import ReasLib.Analysis.Convex.Lipschitz
+public import ReasLib.Analysis.Convex.SubdifferentialBounded
+public import ReasLib.Lean.PrivateAccess
 
 /-!
 # Composite minimization problems

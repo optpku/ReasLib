@@ -7,8 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.UniversallyInjective
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified.BaseLocus
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import Mathlib.CategoryTheory.MorphismProperty.Comma
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified.SourceLocus
 
 /-!
 # Unramified-and-universally-injective base locus of a triangle of algebraic spaces

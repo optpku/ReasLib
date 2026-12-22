@@ -9,10 +9,14 @@ module
 import Mathlib.Tactic.CrossRefAttribute
 -- `FiberedCategory.Fibered` supplies the Cartesian lifts used by the explicit inverse.
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
-public import ReasLib.CategoryTheory.Functor.Equivalence
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Comparison.Functor
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Iso
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Symmetry.Equivalence
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Swap
 
 /-!

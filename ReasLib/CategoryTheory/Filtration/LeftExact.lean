@@ -9,8 +9,9 @@ module
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Preadditive.LeftExact
-public import ReasLib.CategoryTheory.Filtration.Map.Preadditive
+public import Mathlib.CategoryTheory.Preadditive.LeftExact
+public import ReasLib.CategoryTheory.Filtration.Finite
+public import ReasLib.CategoryTheory.Filtration.Preadditive
 
 @[expose] public section
 

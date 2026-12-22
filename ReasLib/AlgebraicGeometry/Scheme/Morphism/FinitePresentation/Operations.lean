@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
 /-!
 # Operations on finite-presentation scheme morphisms

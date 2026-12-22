@@ -5,7 +5,13 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 -/
 
 module
-public import ReasLib.Analysis.Convex.Subdifferential.Basic
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Normed.Module.Basic
+public import ReasLib.Analysis.Convex.ExtendedIndicator
+public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Convex.NormalCone
+public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 

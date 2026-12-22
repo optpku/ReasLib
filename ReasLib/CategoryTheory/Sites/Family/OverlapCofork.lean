@@ -8,7 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Augmentation
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Over
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Presheaf
 public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
 
 /-!

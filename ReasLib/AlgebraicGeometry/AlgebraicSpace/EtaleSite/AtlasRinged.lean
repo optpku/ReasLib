@@ -14,14 +14,17 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Yoneda
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections.ToSpec
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
 
@@ -39,7 +42,6 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig
 open CategoryTheory.EffectiveEpi
-open RingedSite.Hom
 
 noncomputable section
 

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.StrictCostructuredArrow
+public import ReasLib.CategoryTheory.Bicategory.StrictCostructuredArrow.Basic
 
 /-!
 # Strict slices of a strict bicategory

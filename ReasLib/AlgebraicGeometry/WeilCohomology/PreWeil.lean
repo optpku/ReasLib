@@ -12,7 +12,12 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Trace
-public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
+public import Mathlib.AlgebraicGeometry.Limits
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.GradedAlgebra.AlgHom
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
+public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
 /-!

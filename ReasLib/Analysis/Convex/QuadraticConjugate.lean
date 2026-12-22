@@ -9,9 +9,7 @@ module
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Analysis.Matrix.QuadraticAffine
-public import ReasLib.LinearAlgebra.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.PosDef
-public import ReasLib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp

@@ -8,7 +8,9 @@ module
 
 public import ReasLib.Algebra.Category.CommRingCat.Under.FreeAlgebra
 public import ReasLib.Algebra.Category.CommRingCat.Under.Module
-public import ReasLib.CategoryTheory.Adjunction.SimplicialResolution.Construction
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Composition.Pointwise
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Composition.Whiskering
+public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.Construction
 
 /-!
 # Polynomial-resolution construction

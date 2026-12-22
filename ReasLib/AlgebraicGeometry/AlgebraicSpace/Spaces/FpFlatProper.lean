@@ -8,9 +8,17 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.CategoryTheory.Fibered.StronglyCartesianSubcategory
+public import Mathlib.CategoryTheory.Widesubcategory
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.MorphismProperty.WideSubcategory.Restriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces

@@ -6,10 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Determinant.TwoTerm
+public import ReasLib.Algebra.Category.ModuleCat.Determinant.ExteriorPower
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.CochainComplex.TwoTerm
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.GradedProjection
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
-public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Epi
 public import ReasLib.Algebra.Category.ModuleCat.ShortComplex
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Projective

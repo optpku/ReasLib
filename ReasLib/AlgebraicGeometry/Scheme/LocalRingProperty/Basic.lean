@@ -13,10 +13,8 @@ public import Mathlib.AlgebraicGeometry.Properties
 /-!
 # Affine-local ring properties of schemes
 
-This file provides the basic owner for a property of commutative rings that
-holds on an affine neighbourhood of every point of a scheme.  Cover,
-restriction, and affine-chart criteria belong in
-`ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Locality`.
+`HasRingPropertyLocally` requires each point of a scheme to have an affine
+neighbourhood whose ring of sections satisfies the given ring property.
 -/
 
 open scoped AlgebraicGeometry

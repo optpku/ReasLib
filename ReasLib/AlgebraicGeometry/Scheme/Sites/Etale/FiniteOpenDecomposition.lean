@@ -10,8 +10,9 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.FieldTheory.IsSepClosed
-public import ReasLib.AlgebraicGeometry.Scheme.Coproduct
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Normal
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
 
 /-!
 # Finite open decompositions of affine étale objects

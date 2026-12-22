@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExtensionBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactificationChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.GeometricCohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior

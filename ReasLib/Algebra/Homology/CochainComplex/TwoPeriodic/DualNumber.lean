@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Determinant
-public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.ModuleEnd
 public import ReasLib.Algebra.Category.ModuleCat.DualNumber.Residue
 
 /-!

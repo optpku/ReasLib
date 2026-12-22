@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.WeakIdealCompletion
+public import ReasLib.RingTheory.Topology.WeakIdealCompletion
+public import Mathlib.Topology.Algebra.Ring.Ideal
+public import ReasLib.RingTheory.Topology.WeakIdealCompletion.Map
+public import ReasLib.Topology.Algebra.Ring.Taut
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.EtaleCompletion
 
 /-!
 # Quotient stages of weak-ideal completions

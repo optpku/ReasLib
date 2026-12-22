@@ -13,7 +13,9 @@ public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.Adjunction
 public import Mathlib.CategoryTheory.Sites.Sheafification
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import Mathlib.GroupTheory.Torsion
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
@@ -23,9 +25,9 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward.Additive
 
 /-!
 # Change of coefficients on étale derived categories

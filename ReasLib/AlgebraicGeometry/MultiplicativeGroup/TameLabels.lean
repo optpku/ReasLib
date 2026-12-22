@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.MultiplicativeGroup.TameGeometry
+public import ReasLib.AlgebraicGeometry.MultiplicativeGroup.TamePoints
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiniteField.FrobeniusDegree
 
 /-! Canonical Frobenius labels as actual nonempty conjugacy orbits, without selecting a path. -/
 

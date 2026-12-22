@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Sheaves.Algebraic.DeRham
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham
+public import ReasLib.Topology.Sheaves.Ring.Definition
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.Algebra.Homology.Additive
 import Mathlib.Tactic.CrossRefAttribute

@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.GenericPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact.GenericPointAvoidance
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Spectral.ConstructibleTopology
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -5,11 +5,26 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace
-
 public import Mathlib.CategoryTheory.IsomorphismClasses
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FiniteProjective.Deformation
-public import ReasLib.AlgebraicGeometry.FormalDeformation.InfinitesimalAutomorphisms
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import Mathlib.CategoryTheory.PUnit
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import Mathlib.CategoryTheory.Bicategory.Grothendieck
+public import Mathlib.CategoryTheory.Core
+public import ReasLib.Algebra.Category.ModuleCat.FiniteProjective
+public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Section
+public import ReasLib.CategoryTheory.Fibered.InfinitesimalAutomorphisms
 
 /-!
 # Tangent space of a finite-projective deformation category

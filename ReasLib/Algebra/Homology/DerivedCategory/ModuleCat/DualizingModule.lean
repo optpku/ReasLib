@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
-public import ReasLib.RingTheory.Normal.Local
+public import ReasLib.RingTheory.Normal.Ring
 public import Mathlib.RingTheory.KrullDimension.Basic
 
 /-!

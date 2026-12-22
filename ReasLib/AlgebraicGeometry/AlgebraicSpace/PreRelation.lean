@@ -10,7 +10,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import Mathlib.CategoryTheory.EquivalenceRelation
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import Mathlib.CategoryTheory.Subobject.MonoOver
-public import ReasLib.CategoryTheory.Limits.Over.Products
 
 /-!
 # Relations on an algebraic space over a base

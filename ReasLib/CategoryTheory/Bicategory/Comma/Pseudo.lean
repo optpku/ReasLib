@@ -8,8 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Lax
 public import ReasLib.CategoryTheory.Bicategory.LocalProperties
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Lift
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.LocalProperties
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
 public import ReasLib.CategoryTheory.Bicategory.Comma.Projection.Endpoint
 
 @[expose] public section

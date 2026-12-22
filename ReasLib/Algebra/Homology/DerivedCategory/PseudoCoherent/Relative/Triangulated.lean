@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Triangulated
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Shift.CommShift
-public import ReasLib.CategoryTheory.Localization.Lifting.Computation
+public import Mathlib.CategoryTheory.Localization.Predicate
 
 /-!
 # Shift Structures Along Localization Liftings

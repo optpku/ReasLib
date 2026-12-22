@@ -8,15 +8,20 @@ module
 
 public import Mathlib.RingTheory.Etale.Locus
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Base
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.MvPolynomial.Solution
 public import ReasLib.RingTheory.Regular.GRing
 public import ReasLib.RingTheory.RingHom.Fiber.ResidueField
-public import ReasLib.RingTheory.Smooth.AtPrime.Lifting
+public import ReasLib.RingTheory.AlgHom.Lifting
+public import ReasLib.RingTheory.RingHom.SmallExtension
+public import ReasLib.RingTheory.RingHom.SquareZero.Local
+public import ReasLib.RingTheory.Smooth.AtPrime
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Effective
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Versal
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Approximation
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt.Approximation
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt.GRingNecessity.Basic
 

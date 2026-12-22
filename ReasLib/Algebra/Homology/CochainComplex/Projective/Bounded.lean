@@ -9,7 +9,6 @@ module
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded.Fixed
 public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
-public import ReasLib.CategoryTheory.Preadditive.Projective.Closure
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

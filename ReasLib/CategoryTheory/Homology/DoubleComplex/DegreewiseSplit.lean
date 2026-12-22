@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.Additive
+public import Mathlib.Algebra.Homology.Additive
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.Antidiagonal
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalHomotopy.Flip
 public import Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit

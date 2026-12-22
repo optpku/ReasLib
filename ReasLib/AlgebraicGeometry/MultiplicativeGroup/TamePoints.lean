@@ -7,8 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.MultiplicativeGroup.TameFiber
-public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.FiniteEtale.Automorphism
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Algebra.Group.Conj
 

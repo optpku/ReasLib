@@ -9,10 +9,18 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SameSiteTensorExtension
-public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Ringed
+public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
 
 /-!

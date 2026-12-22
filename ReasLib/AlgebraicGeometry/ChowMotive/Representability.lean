@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
-public import ReasLib.AlgebraicGeometry.ChowMotive.ChowGroup
+public import Mathlib.Algebra.Category.ModuleCat.Images
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Yoneda
 

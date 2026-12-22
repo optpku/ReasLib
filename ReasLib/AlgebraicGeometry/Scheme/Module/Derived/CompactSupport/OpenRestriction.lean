@@ -7,9 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Restriction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ExtensionByZeroRestriction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 
 /-!
 # Open restriction of compactly supported pushforward

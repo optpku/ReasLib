@@ -6,8 +6,23 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorHom
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Regular
+public import Mathlib.CategoryTheory.Adjunction.Basic
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.Algebra.Category.DifferentialGraded.Endomorphism
+public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.Opposite
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.TensorProduct
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Opposite
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorProduct
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

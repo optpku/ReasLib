@@ -26,7 +26,7 @@ import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.LinearAlgebra.Matrix.Stochastic
 
 import ReasLib.Probability.ReinforcementLearning.Data.Int.GCD
-import ReasLib.Probability.ReinforcementLearning.Data.Matrix.Mul
+import ReasLib.LinearAlgebra.Matrix.MulVec
 
 /-!
 # Finite row-stochastic matrices

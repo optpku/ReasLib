@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyZero
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.DegreeZero
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Commutative.Category
 
 /-!
 # Ordinary algebras as chain differential graded algebras

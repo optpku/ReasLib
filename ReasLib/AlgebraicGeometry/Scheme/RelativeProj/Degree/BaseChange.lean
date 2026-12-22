@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.GradedPullback
 
 /-!
 # Base change for degreewise relative projective-spectrum functors

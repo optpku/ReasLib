@@ -9,9 +9,10 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.CategoryTheory.Abelian.GrothendieckAxioms.GabrielPopescu
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

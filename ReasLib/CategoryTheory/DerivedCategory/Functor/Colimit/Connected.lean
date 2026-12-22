@@ -14,8 +14,12 @@ public import Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived
 public import Mathlib.CategoryTheory.Limits.Connected
 public import Mathlib.CategoryTheory.Limits.IsConnected
 public import ReasLib.CategoryTheory.Functor.Additive.Constant
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Colimit.Point
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
+public import ReasLib.CategoryTheory.Functor.Derived.Model
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

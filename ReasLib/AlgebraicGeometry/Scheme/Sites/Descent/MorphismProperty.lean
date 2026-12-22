@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Effectivity
+public import Mathlib.CategoryTheory.EssentialImage
+public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard
 
 /-!

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Extension.UniversalProperty
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.FaceFamily
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Limit
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Truncation
 public import ReasLib.CategoryTheory.Functor.RightKanExtension.LimitMap
 public import Mathlib.Tactic.CrossRefAttribute

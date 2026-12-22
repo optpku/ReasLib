@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.Ring.KanExtension
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import Mathlib.Algebra.Category.Ring.Limits
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 import Mathlib.RingTheory.FreeRing

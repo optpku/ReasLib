@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Skyscraper
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Skyscraper
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import Mathlib.Topology.Sheaves.Skyscraper
 public import ReasLib.Topology.Sheaves.Ring.Definition
 public import ReasLib.Topology.Sheaves.Stalks.Pullback
 import Mathlib.Tactic.CrossRefAttribute

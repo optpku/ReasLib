@@ -6,13 +6,40 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Groupoids.KernelPair.Equivalence
+public import ReasLib.CategoryTheory.Fibered.Groupoids.KernelPair.Points
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Equivalence.Mk
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Pseudofunctor.Construction.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
+public import
+  ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Precomposition.Pseudofunctor.Basic
+public import
+  ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.PointwiseEquivalence.Components
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Pseudofunctor.Construction
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Map.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Core
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Modification
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
 
 /-! # Algebraic-space representations of kernel pairs -/
 

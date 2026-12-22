@@ -7,12 +7,29 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
-public import ReasLib.AlgebraicGeometry.BivariantClass.FlatPullback
 public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle
-public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.NormalSheaf
-public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricAlgebra.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetric
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Construction
+public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
+public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Symmetric.Lift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
+public import Mathlib.CategoryTheory.GradedObject.Braiding
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.CategoryTheory.GradedObject.Total.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Quasicoherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal.AssociatedGraded
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.RingTheory.Ideal.AssociatedGraded.Conormal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
 
 /-!
 # The open factor of an immersion over a base

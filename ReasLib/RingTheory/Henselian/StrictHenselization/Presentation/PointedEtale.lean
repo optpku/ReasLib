@@ -9,13 +9,17 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 import Mathlib.RingTheory.Unramified.LocalStructure
-public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale.Localization
-public import ReasLib.Algebra.Category.CommAlgCat.Over.Target.Localization
-public import ReasLib.Algebra.Category.CommAlgCat.Over.Target.Localization.SeparableClosure
-public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.Henselian.StrictHenselization.ResidueField
-public import ReasLib.RingTheory.Henselian.StrictHenselization.ResidueCoordinate
+public import ReasLib.Algebra.Category.CommAlgCat.Over.Target
+public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 public import ReasLib.RingTheory.LocalRing.ResidueField.MaximalIdeal
+public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale
+public import ReasLib.RingTheory.RingHom.IndEtale.Basic
+public import ReasLib.RingTheory.Etale.Essential
+public import ReasLib.FieldTheory.SeparableClosure.Map
+public import ReasLib.RingTheory.Localization.AtPrime.ResidueField
+public import ReasLib.RingTheory.Henselian.StrictHenselization
+public import ReasLib.RingTheory.LocalRing.ResidueField.Model
+public import ReasLib.RingTheory.Henselian.StrictHenselization.ResidueCoordinate
 
 @[expose] public section
 

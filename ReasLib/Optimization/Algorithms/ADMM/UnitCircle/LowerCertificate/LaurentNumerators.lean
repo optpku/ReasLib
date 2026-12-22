@@ -7,7 +7,20 @@ Authors: Qiming Dai
 module
 
 public import ReasLib.Algebra.Polynomial.IntLaurent
-public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.NegOneToNegThreeQuarters
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.NegThreeQuartersToNegHalf
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.NegHalfToZero
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.ZeroToHalf
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.HalfToThreeQuarters
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.ThreeQuartersToSevenEighths
+public import
+  ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.SevenEighthsToOne
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RationalData
 

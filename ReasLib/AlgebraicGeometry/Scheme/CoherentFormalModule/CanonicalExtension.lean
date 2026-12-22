@@ -7,8 +7,18 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.ProRealization
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.CategoryTheory.Pro.Presentation
 public import Mathlib.CategoryTheory.EssentialImage
 
 /-!

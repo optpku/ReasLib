@@ -9,8 +9,9 @@ module
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.CategoryTheory.Filtered.Final
 public import ReasLib.CategoryTheory.MorphismProperty.Localization.Denominator.Comma
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.LeftFractionColimit
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.LeftFractionColimit.Basic
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.LeftFractionColimit.Comparison
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit.Basic
 
 /-!
 # Finality of denominator comparison functors

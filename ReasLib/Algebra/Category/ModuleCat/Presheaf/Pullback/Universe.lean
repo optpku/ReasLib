@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckUniverse
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckLarge
 
 /-!
 # Pullback of module presheaves in a bounded section universe

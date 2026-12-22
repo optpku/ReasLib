@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import ReasLib.Algebra.Category.ModuleCat.DifferentialOperator
-public import ReasLib.Algebra.Module.PrincipalParts.Functorial
+public import ReasLib.Algebra.Module.PrincipalParts.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

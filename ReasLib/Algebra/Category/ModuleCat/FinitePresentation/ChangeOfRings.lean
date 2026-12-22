@@ -14,9 +14,10 @@ public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Monoidal
 public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
-public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Monoidal.Universe
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import ReasLib.Algebra.Module.FinitePresentation.TensorProduct
 
 /-!
 # The tensor unit under extension of scalars

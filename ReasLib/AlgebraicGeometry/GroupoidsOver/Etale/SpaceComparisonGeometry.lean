@@ -7,10 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SpaceRestriction
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SmallEtaleComparison
 
 /-!
 # Geometry of the represented big-versus-small étale comparison

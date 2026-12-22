@@ -6,9 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.AlgebraicSheaf
+public import Mathlib.CategoryTheory.Sites.Sheaf
+public import Mathlib.Algebra.Category.Ring.Limits
 public import ReasLib.CategoryTheory.Sites.Family.Covering
-public import ReasLib.CategoryTheory.Sites.MorphismOfSites.Criteria
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import ReasLib.CategoryTheory.Sites.PrecoverageStability
 
 /-!

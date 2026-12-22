@@ -7,9 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.Maps.Proper.Basic
-public import ReasLib.Topology.Category.LCCat.Limits
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.FullSubcategory
+public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
+public import ReasLib.Topology.Category.LCCat.Objects
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Over
-public import ReasLib.CategoryTheory.MorphismProperty.Hypercovering
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 
 /-!
 # Proper hypercoverings of Hausdorff locally compact spaces

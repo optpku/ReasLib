@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.Preadditive.Limits
 
 @[expose] public section
 

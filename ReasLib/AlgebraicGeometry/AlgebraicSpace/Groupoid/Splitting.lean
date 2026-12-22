@@ -9,7 +9,9 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Stabilizer
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
 
 /-!
 # Finite open subgroupoids and splittings of groupoids in algebraic spaces

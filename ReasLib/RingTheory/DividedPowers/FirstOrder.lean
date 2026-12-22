@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.TrivSqZeroExt.Submodule
+public import ReasLib.RingTheory.DividedPowers.TrivSqZeroExt
+public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
 public import ReasLib.RingTheory.DividedPowers.Category
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 

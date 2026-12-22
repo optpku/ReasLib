@@ -10,11 +10,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.EtaleComparison
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImage.Exact
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig.FppfPushforward
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
-public import ReasLib.CategoryTheory.Sites.Over.Derived
-public import ReasLib.CategoryTheory.Sites.TopologyComparison.HigherDirectImage
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Derived
 
 /-!
 # Abelian small-étale to ph comparison

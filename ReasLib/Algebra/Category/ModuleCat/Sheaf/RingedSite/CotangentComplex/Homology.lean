@@ -7,11 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Functoriality
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
+
 /-!
 # Objectwise homology of the ring-level cotangent complex
 

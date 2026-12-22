@@ -8,7 +8,6 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Derived.Category
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Additive
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 
 /-!

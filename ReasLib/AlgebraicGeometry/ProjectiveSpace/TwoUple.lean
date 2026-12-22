@@ -13,7 +13,6 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import ReasLib.Algebra.Module.Graded.HomogeneousMap
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
-public import ReasLib.RingTheory.MvPolynomial.Finite
 import Mathlib.Tactic.FinCases
 
 /-!

@@ -20,7 +20,7 @@ public import ReasLib.CategoryTheory.Homology.DoubleComplex.CoaugmentedResolutio
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.CategoryTheory.Sites.Grothendieck.SectionsComplex
-public import ReasLib.CategoryTheory.Filtration.Complex.Realization.Abutment
+public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 
 /-!
 # Čech–injective double complex on a fiberwise simplicial site
@@ -36,7 +36,6 @@ first-page and abutment functors on `DerivedCategory.Plus` recover
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor AlgebraicTopology
 open HomologicalComplex ComplexShape DerivedCategory ZeroObject
-open FilteredComplex.SpectralSequence.Realization
 open scoped HomologicalComplex₂
 
 noncomputable section

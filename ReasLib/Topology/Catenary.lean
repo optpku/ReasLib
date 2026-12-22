@@ -11,8 +11,8 @@ public import Mathlib.Order.KrullDimension
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Sets.OpenCover
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Topology.IrreducibleCloseds.Open
-public import ReasLib.Topology.IrreducibleCloseds.Subspace
+public import Mathlib.Topology.Sets.Closeds
+public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
 # Catenary Topological Spaces

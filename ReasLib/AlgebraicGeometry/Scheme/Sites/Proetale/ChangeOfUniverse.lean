@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Refinement
-public import ReasLib.CategoryTheory.Sites.Topos.Retraction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Over
 
 /-!

@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Map
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.Basis.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Construction
 
 /-!
 # Relative-spectrum morphisms over a scheme morphism

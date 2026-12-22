@@ -8,8 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Admissible
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 
 /-!
 # Affine projections in Fourier–Mukai constructions

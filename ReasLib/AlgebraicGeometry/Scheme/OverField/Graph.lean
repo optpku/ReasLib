@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Graph
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
 /-!

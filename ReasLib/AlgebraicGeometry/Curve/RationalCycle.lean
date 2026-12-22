@@ -8,8 +8,17 @@ module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
+public import ReasLib.RingTheory.PowerSeries.Multicross
 
 /-!
 # Split rational curves

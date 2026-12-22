@@ -6,9 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.CotangentComplex.StandardTriangle
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import ReasLib.Algebra.PolynomialTower.StandardResolution
+public import ReasLib.Algebra.PolynomialTower.Differentials
 public import ReasLib.AlgebraicTopology.SimplicialObject.ModuleCochain
+public import ReasLib.RingTheory.RingHom.Product
+public import ReasLib.RingTheory.CotangentComplex.Transitivity
+public import ReasLib.Algebra.Homology.HomologicalComplex.Restriction
 public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
@@ -24,7 +27,6 @@ identified by the resulting quasi-isomorphisms.
 open CategoryTheory CategoryTheory.SimplicialObject
 open AlgebraicTopology HomologicalComplex Algebra Algebra.PolynomialSite
 open CommAlgCat.Over.Polynomial.Site
-open CommRingCat.Under.CotangentComplex
 open scoped TensorProduct
 
 noncomputable section

@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.RimSchlessinger
+public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Local
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.ResidueExtension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Extension
 

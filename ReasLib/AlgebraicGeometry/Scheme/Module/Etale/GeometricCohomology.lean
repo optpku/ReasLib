@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.Sites.Whiskering
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Geometric
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 
 /-!

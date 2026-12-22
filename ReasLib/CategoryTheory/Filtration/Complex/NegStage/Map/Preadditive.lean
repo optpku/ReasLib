@@ -6,8 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.NegStage.Map
-public import ReasLib.CategoryTheory.Filtration.Complex.NegStage.Preadditive
+public import ReasLib.CategoryTheory.Filtration.Complex.NegStage
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

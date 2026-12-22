@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiberMap
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiberRank
 public import ReasLib.AlgebraicGeometry.Scheme.Module.OneStepDevissageAt
 
 /-!

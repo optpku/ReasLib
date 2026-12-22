@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.Data.PNat.Order
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler.Epi
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.CategoryTheory.Subobject.Image
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

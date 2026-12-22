@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.KrullDimension
-public import ReasLib.AlgebraicGeometry.RelativeCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Comparison
 
 /-!

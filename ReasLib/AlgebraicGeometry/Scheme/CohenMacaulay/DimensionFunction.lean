@@ -7,9 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.KrullDimension.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay.Catenary
-public import ReasLib.AlgebraicGeometry.Scheme.Topology.Stalk
-public import ReasLib.RingTheory.CohenMacaulay.Module.Self
+public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
+public import ReasLib.RingTheory.LocalProperty
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
+public import ReasLib.RingTheory.Catenary.FiniteType
+public import ReasLib.RingTheory.CohenMacaulay.Module.Local
 public import ReasLib.Topology.Specialization.Dimension
 
 /-!

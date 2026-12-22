@@ -19,7 +19,8 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.RingTheory.Completion.LocalRing
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Basic
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Types
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffinePresentation
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineTypes
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.PowerStages
 
 /-!

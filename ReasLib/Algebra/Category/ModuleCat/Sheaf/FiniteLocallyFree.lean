@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

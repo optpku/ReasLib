@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.RelativeSection
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily
 
 /-!

@@ -8,7 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.RepresentedBy
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Realization
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.Basis.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Sections
 
 /-!
 # Chosen models of relative spectra

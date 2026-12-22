@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.CategoryOfElements
-public import ReasLib.Algebra.Category.Ring.KanExtension
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
+public import Mathlib.Algebra.Category.Ring.Limits
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 import Mathlib.Tactic.CrossRefAttribute
 

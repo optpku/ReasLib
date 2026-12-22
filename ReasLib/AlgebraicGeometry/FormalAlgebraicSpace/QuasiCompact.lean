@@ -6,11 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction.AlgebraicSpace
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.EtaleCover
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.Presheaf.Reduction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Property
 
 /-!
 # Quasi-compact formal algebraic spaces and morphisms

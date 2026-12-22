@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.FiniteType
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 
 /-!
 # Polynomial presentations for upper shriek

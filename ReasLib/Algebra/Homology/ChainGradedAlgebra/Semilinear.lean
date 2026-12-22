@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Module.Equiv.Basic
-public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Predifferential
+public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Derivation
 
 /-!
 # Semilinear equivalences of chain-graded algebras

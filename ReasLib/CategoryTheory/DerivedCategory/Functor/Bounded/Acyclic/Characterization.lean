@@ -6,10 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Comparison
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Characterization.Left
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Properties
-public import ReasLib.CategoryTheory.Functor.Derived.RightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import Mathlib.Tactic.CrossRefAttribute
 

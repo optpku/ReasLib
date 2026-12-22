@@ -8,12 +8,40 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.CategoryTheory.Abelian.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Conormal.Functorial
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Glueing
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Sections
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Structure
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
 
 /-! # Comparison of scheme and algebraic-space conormal sheaves

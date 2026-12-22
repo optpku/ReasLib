@@ -22,7 +22,7 @@ functional to `A` before composing.
 @[expose] public section
 
 open AlgebraicGeometry
-open scoped Algebra.DualModule Algebra.RelativeDual TensorProduct TensorProduct.Right
+open scoped Algebra.RelativeDual TensorProduct TensorProduct.Right
 
 universe u v w z
 

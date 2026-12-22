@@ -7,7 +7,26 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.CycleClass
-public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.K0
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.LocallyFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Local
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunctor
+public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.PowerSeries.Basic
 

@@ -9,11 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections.Underlying.Cohomology
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Grothendieck
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CardinalGeneration
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Degree.InjectiveResolution
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Square.Exact
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Square
 public import ReasLib.CategoryTheory.Sites.Cohomology.SectionsComparison
 public import ReasLib.Topology.Sheaf.Derived.Basic
 

@@ -8,8 +8,25 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.HomDiagram
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Composition
-public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Perfect
 public import Mathlib.RingTheory.FinitePresentation
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Flat.Availability
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Pushout
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FiniteProjective
+public import ReasLib.CategoryTheory.Iso.Explicit
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import ReasLib.CategoryTheory.Functor.FullyFaithful.Source
+import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.Restriction
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Pushout.Comparison
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

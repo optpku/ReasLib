@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.PointwiseEquivalence.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Calculus.Composition
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import
+  ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.PointwiseEquivalence.Components
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

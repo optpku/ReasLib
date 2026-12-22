@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import ReasLib.CategoryTheory.Linear.Functor
-public import ReasLib.Algebra.Category.FGModuleCat.FiniteProducts
 
 /-!
 # The unique `R`-linear lift of a finite-product-preserving functor to types

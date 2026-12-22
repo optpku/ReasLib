@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology
+public import Mathlib.Algebra.Homology.CochainComplexPlus
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Sections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 public import ReasLib.Topology.Sheaf.Cohomology.Cech
 import Mathlib.Tactic.CrossRefAttribute

@@ -16,7 +16,8 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import ReasLib.NumberTheory.Automorphic.RamifiedCuspForm
-public import ReasLib.NumberTheory.Automorphic.UnramifiedHecke
+public import ReasLib.NumberTheory.Automorphic.Eigenform
+public import ReasLib.NumberTheory.Automorphic.Hecke
 
 /-!
 # Spherical Hecke operators for general linear groups

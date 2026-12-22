@@ -9,7 +9,7 @@ module
 public import ReasLib.NumberTheory.AlgebraicNumbers
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Spectrum
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.FieldPoints
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.GroupAction
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 /-!
 # The spectrum of the algebraic numbers modulo its Galois group

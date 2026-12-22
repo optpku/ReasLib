@@ -10,12 +10,10 @@ public import ReasLib.Topology.Category.TopCat.Subset
 public import ReasLib.Topology.CompactOpen.Intersection
 
 /-!
-# Differences of directed compact-open intersections
+# Restricting a compact open to a complement
 
-This module is the topology- and category-theory-only difference layer for a compact-open
-directed-intersection presentation. It works for an arbitrary displayed intersection `W`; the
-specialization `W = nhdsKer E` is intentionally deferred to
-`ReasLib.Topology.Spectral.SpecializingPoints`.
+For a compact open `U` and a subset `E`, `sdiffOpen` gives the open subset
+of the complement `Eᶜ` obtained by restricting `U` along the inclusion.
 -/
 
 @[expose] public section

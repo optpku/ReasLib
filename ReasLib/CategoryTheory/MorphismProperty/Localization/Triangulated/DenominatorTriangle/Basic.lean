@@ -8,7 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.Triangulated
+public import Mathlib.CategoryTheory.Localization.Triangulated
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.Preadditive
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 
 /-!
 # Denominators under a triangle

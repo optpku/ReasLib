@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.Embedding.UpNat
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Category
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
 
 /-!
 # Restricting integer-indexed chain DGAs to natural degrees

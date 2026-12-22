@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Existence
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Basic
+public import ReasLib.CategoryTheory.Functor.Derived.AcyclicClass.BoundedAbove
+public import ReasLib.CategoryTheory.Functor.Derived.AcyclicClass.BoundedBelow
+public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Comparison
 public import Mathlib.Tactic.CrossRefAttribute
 

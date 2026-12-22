@@ -6,10 +6,23 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.LocalizedChern.GraphClass
-public import ReasLib.AlgebraicGeometry.BivariantClass.LocalizedExtension
-public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity.Pushforward
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.EnvelopeDescent
+public import ReasLib.AlgebraicGeometry.LocalizedChern.DerivedEnvelopeCaps
+public import ReasLib.AlgebraicGeometry.ChowGroup.Envelope
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.LocallyFree
+import Mathlib.CategoryTheory.Sites.Point.Conservative
+import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.Stalk
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Limits
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
+import ReasLib.CategoryTheory.Sites.FiniteRefinement
+import ReasLib.CategoryTheory.Sites.Point.SeparatingSections
+import Mathlib.Algebra.Homology.BifunctorShift
+import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
+import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
+import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+import Mathlib.Topology.Sheaves.Points
+public import ReasLib.AlgebraicGeometry.LocalizedChern.Situation
+public import ReasLib.AlgebraicGeometry.LocalizedChern.GlobalProducer
+public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
 
 /-!
 # The projection on the affine part of a deformation

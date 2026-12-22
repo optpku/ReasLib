@@ -10,9 +10,10 @@ public import ReasLib.CategoryTheory.Filtration.Complete
 public import ReasLib.CategoryTheory.Filtration.Complex.Cohomology
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite
 public import ReasLib.CategoryTheory.Filtration.Complex.Representatives
-public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence
+public import ReasLib.CategoryTheory.Filtration.Complex.GradedPieceColumn
+public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence.Presentation
+public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageZeroColumn
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.Bounded
-public import ReasLib.CategoryTheory.Homology.SpectralSequence.LimitStages
 public import ReasLib.CategoryTheory.Filtration.Morphism.LimitRepresentatives
 public import Mathlib.Data.Int.Interval
 

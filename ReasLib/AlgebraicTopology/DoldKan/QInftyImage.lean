@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.NatTrans.Arrow
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.CategoryTheory.Limits.Shapes.Images
 public import Mathlib.AlgebraicTopology.DoldKan.PInfty
 public import Mathlib.CategoryTheory.Subobject.Limits
 public import Mathlib.Tactic.CrossRefAttribute

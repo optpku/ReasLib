@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DirectLimit.Algebra.Base
+public import ReasLib.RingTheory.DirectLimit.Algebra
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

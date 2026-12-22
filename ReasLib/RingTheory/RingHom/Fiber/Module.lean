@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 public import Mathlib.RingTheory.Spectrum.Prime.Module
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
-public import ReasLib.RingTheory.Module.Support.BaseChange
 public import ReasLib.RingTheory.RingHom.Fiber.ResidueFieldAtPrime
 
 /-!

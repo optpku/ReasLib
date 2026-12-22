@@ -10,8 +10,21 @@ public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
 public import ReasLib.CategoryTheory.Sites.Descent.DescentDataPrime.OfIso
 public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pseudofunctor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import Mathlib.CategoryTheory.Adjunction.CompositionIso
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 
 /-!
 # Quasi-coherent descent data on algebraic spaces

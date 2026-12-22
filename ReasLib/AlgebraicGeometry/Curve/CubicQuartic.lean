@@ -18,10 +18,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Product
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
-public import ReasLib.CategoryTheory.Limits.Over.Products
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RamificationIndex
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.FunctionField
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Chart
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.RingTheory.Catenary.Universally
 
 /-!
 # The (4,3)-curve in ℙ¹ ×_ℂ ℙ¹

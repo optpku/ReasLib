@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomologicalComplex.ScalarPresentation.BaseChange
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Homology.Additive
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor
+public import ReasLib.Algebra.Homology.HomologicalComplex.ScalarPresentation
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded
 public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise
 

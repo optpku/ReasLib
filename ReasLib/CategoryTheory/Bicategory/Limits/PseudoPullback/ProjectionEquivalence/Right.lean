@@ -8,7 +8,7 @@ module
 
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.ProjectionEquivalence.Left
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Symmetry.Bilimit
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Symmetry.Basic
 
 /-!
 # Right-leg equivalences and pseudopullback projections

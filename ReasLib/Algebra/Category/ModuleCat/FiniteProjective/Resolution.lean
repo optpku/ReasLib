@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Module.Finite.Kernel
+public import Mathlib.RingTheory.Noetherian.Basic
 public import ReasLib.Algebra.Category.ModuleCat.FiniteProjective
 public import ReasLib.Algebra.Homology.ChainComplex.FreeResolution
 public import ReasLib.Algebra.Category.ModuleCat.ProjectiveResolution.Bounded

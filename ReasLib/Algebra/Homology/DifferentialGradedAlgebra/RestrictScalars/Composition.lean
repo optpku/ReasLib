@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Category
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars
 import Mathlib.Tactic.CrossRefAttribute
 

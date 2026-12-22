@@ -12,9 +12,21 @@ public import Mathlib.AlgebraicGeometry.Spec
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Sections
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.ToSpec
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSheafSpace
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections.ToSpec
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
 
 /-! # Graded algebras pulled back from affine tilde algebras -/
 

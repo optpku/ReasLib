@@ -9,11 +9,12 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.IrreducibleComponents.FixedPoints
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Closeds
+public import Mathlib.FieldTheory.IsSepClosed
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleCriteria
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 

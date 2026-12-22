@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Preadditive.CompactObject
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Localizing
-public import ReasLib.CategoryTheory.Functor.FullyFaithful
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Functor
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Triangulated.Adjunction

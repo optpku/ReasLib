@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Analysis.Convex.Cone.Extension
 public import ReasLib.Analysis.Convex.DirectionalDerivative
-public import ReasLib.Analysis.Convex.Subdifferential.Existence
+public import ReasLib.Analysis.Convex.EffectiveDomainInterior
+public import ReasLib.Analysis.Convex.Separation
+public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
 public import ReasLib.Lean.PrivateAccess
 public import Mathlib.Tactic.Linarith

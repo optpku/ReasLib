@@ -9,9 +9,11 @@ module
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.PseudofunctorSheafOver
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafPseudofunctor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import Mathlib.CategoryTheory.Adjunction.CompositionIso
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
 
 /-!
 # Descent of small étale sheaves along an étale covering

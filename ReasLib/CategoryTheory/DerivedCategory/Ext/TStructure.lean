@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
-public import ReasLib.CategoryTheory.Triangulated.TStructure.ShiftedHom
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

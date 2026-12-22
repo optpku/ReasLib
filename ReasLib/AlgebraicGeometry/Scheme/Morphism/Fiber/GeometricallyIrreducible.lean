@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleCriteria
+public import Mathlib.Data.List.TFAE
+public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
+public import Mathlib.FieldTheory.SeparableClosure
+public import Mathlib.FieldTheory.IsSepClosed
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 
 /-!

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import ReasLib.Algebra.DirectSum.Decomposition.Transport
-public import ReasLib.Algebra.Module.Graded.Action
 public import ReasLib.Algebra.Module.Graded.Quotient
 public import Mathlib.Tactic.CrossRefAttribute
 

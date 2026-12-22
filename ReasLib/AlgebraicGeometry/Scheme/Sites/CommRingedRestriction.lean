@@ -11,9 +11,18 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import ReasLib.Algebra.Category.CommRingCat.Colimits
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PullbackMixedUniverse
 public import ReasLib.Algebra.Category.CommRingCat.ULift
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Adjunction
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.UniverseLift
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 
 /-! # Commutative structure sheaves and inverse images on small scheme sites -/

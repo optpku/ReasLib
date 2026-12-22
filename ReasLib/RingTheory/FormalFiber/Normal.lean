@@ -7,9 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Flat.Fiber.Normal
-public import ReasLib.RingTheory.FormalFiber.PRing
+public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
+public import ReasLib.RingTheory.RingHom.Fiber.Quotient
 public import ReasLib.RingTheory.Normal.Ring
+public import ReasLib.RingTheory.FormalFiber.PRing
 
 @[expose] public section
 

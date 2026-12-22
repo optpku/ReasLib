@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.GenericPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.Objects
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 /-!

@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Quotient
-public import ReasLib.CategoryTheory.Filtration.Complex.Quotient.Map
 public import ReasLib.CategoryTheory.Filtration.Complex.Quotient.IsIso
 public import ReasLib.CategoryTheory.Filtration.Quotient.Comparison
 

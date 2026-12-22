@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Resize.Basic
-public import ReasLib.CategoryTheory.Bicategory.Limits.Bilimit.Lift
 
 /-!
 # Test categories for resized categorical pullbacks

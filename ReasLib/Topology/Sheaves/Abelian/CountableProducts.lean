@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.UniformSpace.Real
-public import ReasLib.CategoryTheory.Abelian.GrothendieckAxioms.Opposite
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
+public import ReasLib.CategoryTheory.Limits.Countable.Opposite
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!

@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Length
 public import Mathlib.RingTheory.Support
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.ExactSequence
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Quotient
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Support
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Filtration.Derived.Quotient
 public import ReasLib.CategoryTheory.Filtration.Derived.AssociatedGraded
-public import ReasLib.CategoryTheory.Filtration.Complex.FiniteAcyclic
 public import ReasLib.CategoryTheory.Filtration.Complex.FiniteHomology
 public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift

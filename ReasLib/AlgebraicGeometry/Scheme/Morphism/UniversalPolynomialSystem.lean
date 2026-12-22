@@ -8,7 +8,8 @@ module
 
 public import ReasLib.RingTheory.MvPolynomial.UniversalPolynomialSystem
 public import Mathlib.AlgebraicGeometry.Spec
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Locus
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
 /-!
 # The universal polynomial system as a family of schemes

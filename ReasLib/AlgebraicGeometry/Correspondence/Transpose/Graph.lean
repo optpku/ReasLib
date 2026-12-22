@@ -6,10 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Graph
-public import ReasLib.AlgebraicGeometry.Correspondence.Graph
-public import ReasLib.AlgebraicGeometry.Correspondence.Transpose
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Graph
+public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
+public import Mathlib.Algebra.DirectSum.Ring
+public import ReasLib.RingTheory.Catenary.Universally
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
+public import ReasLib.AlgebraicGeometry.Correspondence.Chow
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 
 /-!
 # Transposed graphs over a field

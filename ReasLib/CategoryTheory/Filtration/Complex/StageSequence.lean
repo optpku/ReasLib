@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.Computation
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import ReasLib.CategoryTheory.Filtration.Complex.Functors
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.Tactic.CrossRefAttribute
 

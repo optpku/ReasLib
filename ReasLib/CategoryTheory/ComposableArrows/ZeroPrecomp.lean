@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.ComposableArrows.Complex
+public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Functor
-public import ReasLib.Algebra.Homology.CochainComplex.DifferentialRescale.Functor
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages
 
 /-!

@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.PrimeSpectrum.Notation
-public import ReasLib.RingTheory.Henselian.Pair.Basic
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.Henselian.Pair.Category
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

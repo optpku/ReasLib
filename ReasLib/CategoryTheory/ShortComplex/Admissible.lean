@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Preadditive.Injective.Split
 
 @[expose] public section
 

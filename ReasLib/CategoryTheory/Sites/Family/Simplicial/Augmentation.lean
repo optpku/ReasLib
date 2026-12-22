@@ -8,8 +8,9 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
-public import ReasLib.CategoryTheory.Sites.Family.Simplicial
-public import ReasLib.CategoryTheory.Sites.Family.Topos
+public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
+public import ReasLib.CategoryTheory.Sites.Family.Localization
+public import ReasLib.CategoryTheory.Sites.Grothendieck.SimplicialTopos
 public import ReasLib.CategoryTheory.Sites.Localization.SemiRepresentable
 public import ReasLib.CategoryTheory.Sites.Simplicial.Augmentation
 

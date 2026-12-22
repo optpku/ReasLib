@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.FullSubcategory.Fiber
-public import ReasLib.CategoryTheory.Fibered.Stack.Basic
-import Mathlib.CategoryTheory.FiberedCategory.Fibered
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import Mathlib.CategoryTheory.FiberedCategory.Fibered
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
 import Mathlib.Tactic.CrossRefAttribute
 import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
 

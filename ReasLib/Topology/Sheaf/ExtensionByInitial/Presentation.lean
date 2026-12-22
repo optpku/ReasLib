@@ -9,7 +9,7 @@ module
 public import ReasLib.Topology.Sheaf.ExtensionByInitial.Constant
 public import ReasLib.Topology.Sheaf.Presentation
 public import ReasLib.Topology.Sheaves.Types.Colimits
-public import ReasLib.Topology.Sheaves.Types.Morphisms
+public import Mathlib.Topology.Sheaves.LocallySurjective
 
 /-!
 # Presentations by lower-shriek constant sheaves

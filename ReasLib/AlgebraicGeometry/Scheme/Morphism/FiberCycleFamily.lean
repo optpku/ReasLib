@@ -7,10 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Fiber
-public import ReasLib.AlgebraicGeometry.CycleGroup
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
-public import ReasLib.RingTheory.Catenary.Field
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.RingTheory.Catenary.Universally
 
 /-!
 # Families of cycles on fibres

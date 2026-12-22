@@ -6,9 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RepresentationTheory.Continuous.ResidualHomologyLeft
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteCompactInput
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInvariants
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Trace
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective.Trace
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
 public import ReasLib.Topology.Algebra.Category.ProfiniteGrp.DegreeExtension
 
 /-!

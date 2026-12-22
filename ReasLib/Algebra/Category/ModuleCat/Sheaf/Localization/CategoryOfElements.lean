@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Additive
 public import ReasLib.CategoryTheory.Sites.Localization.CategoryOfElements
 import Mathlib.Tactic.CrossRefAttribute
 

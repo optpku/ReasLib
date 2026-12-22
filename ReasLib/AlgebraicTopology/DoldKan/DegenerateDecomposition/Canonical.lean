@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicTopology.DoldKan.QInftyImage
 public import ReasLib.AlgebraicTopology.DoldKan.Normalized
-public import ReasLib.Algebra.Homology.HomologicalComplex.Biproduct
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import ReasLib.CategoryTheory.Limits.BinaryBiproduct.Functor
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts

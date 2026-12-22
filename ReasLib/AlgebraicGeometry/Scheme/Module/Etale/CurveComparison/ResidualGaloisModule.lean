@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.Cyclotomic
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.GeometricArithmetic
+public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.OverField
+public import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.GaloisComparison
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.FiniteEtale.FieldComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocallyConstantPullback

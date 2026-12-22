@@ -13,7 +13,6 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.FieldPoint
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Coincidence
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.PointSum
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheaf.Inclusion
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NegTwist
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 

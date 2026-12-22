@@ -7,7 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Logic.Function.Basic
-public import ReasLib.FieldTheory.Galois.IntegralClosure.ResidueGalois
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.IsSepClosed
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.RingTheory.Invariant.Profinite
+public import ReasLib.FieldTheory.Galois.KrullTopology
+public import Mathlib.RingTheory.Invariant.Galois
+public import ReasLib.Algebra.Group.Action.Stabilizer
+public import ReasLib.RingTheory.LocalRing.ResidueField.LiesOver
+public import ReasLib.RingTheory.Ideal.Inertia
 public import ReasLib.FieldTheory.Galois.IntegralClosure.ProfiniteTame
 
 /-!

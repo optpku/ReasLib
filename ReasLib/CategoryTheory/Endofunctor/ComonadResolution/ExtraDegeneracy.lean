@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.ExtraDegeneracy
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.LastExtraDegeneracy
-public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.Evaluation
+public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.Construction
 public import Mathlib.CategoryTheory.Monad.Algebra
 
 /-!

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Group.Equiv.Basic
-public import ReasLib.AlgebraicGeometry.CycleGroup
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.Algebra.KTheory.Milnor.DegreeZero
 
 /-!

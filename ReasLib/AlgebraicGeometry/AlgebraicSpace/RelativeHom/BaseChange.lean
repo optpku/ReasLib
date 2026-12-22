@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeHom.SheafHom
+public import Mathlib.CategoryTheory.Sites.Sheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeHom.SpacePair
 
 /-!
 # Base change of relative morphism sheaves

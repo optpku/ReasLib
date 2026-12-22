@@ -7,9 +7,18 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.GradedObject
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Presentation
 
 /-!

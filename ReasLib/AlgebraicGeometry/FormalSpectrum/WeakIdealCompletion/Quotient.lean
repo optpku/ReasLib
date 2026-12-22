@@ -9,8 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.WeakIdealCompletion.Stages
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.StageFactorization
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 
 /-!
 # Formal spectra of completed quotients

@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.FieldTheory.GeometricRegularity.Separable
-public import ReasLib.RingTheory.FormalFiber.FieldProperty
+public import ReasLib.FieldTheory.GeometricRegularity
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Basic
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Laws
 
 /-!
 # Geometrically Regular Formal Fibers

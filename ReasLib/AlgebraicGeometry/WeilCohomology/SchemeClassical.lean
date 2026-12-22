@@ -10,7 +10,11 @@ public import Mathlib.Algebra.DirectSum.Module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Trace
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
-public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.GradedAlgebra.AlgHom
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
+public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
 
 /-!
 # External Tate twists in classical Weil cohomology

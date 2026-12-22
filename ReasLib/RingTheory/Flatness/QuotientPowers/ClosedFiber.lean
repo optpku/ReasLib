@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.LocalizedModule.Quotient
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped
 public import ReasLib.RingTheory.Flat.Localization.AtPrime
 public import ReasLib.RingTheory.Ideal.Quotient.Prime

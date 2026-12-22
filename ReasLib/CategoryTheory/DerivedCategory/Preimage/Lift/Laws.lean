@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Preimage.Lift.Operations
+public import ReasLib.CategoryTheory.DerivedCategory.Preimage.Lift.Definition
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

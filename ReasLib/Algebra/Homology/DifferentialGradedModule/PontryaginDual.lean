@@ -8,8 +8,16 @@ module
 
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Left
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Regular
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Transport
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.DifferentialGraded
+public import Mathlib.Algebra.Homology.Linear
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Pontryagin duals of differential graded modules

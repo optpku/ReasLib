@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.DifferentialOperator.FormallyEtale
+public import ReasLib.Algebra.Module.DifferentialOperator.Basic
+public import Mathlib.Algebra.Ring.Subring.Basic
+public import ReasLib.Algebra.Module.DifferentialOperator.BaseChange
+public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.Tactic.CrossRefAttribute
 

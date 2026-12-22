@@ -7,10 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Algebraization
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Exactness
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Hom
+import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
+import Mathlib.RingTheory.AdicCompletion.Exactness
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteKernel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.IdealPower
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent.Closure
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import Mathlib.CategoryTheory.EssentialImage
 

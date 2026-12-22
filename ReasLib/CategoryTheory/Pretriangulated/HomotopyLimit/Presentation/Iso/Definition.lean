@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Presentation.Morphism
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Presentation.Morphism.Definition
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

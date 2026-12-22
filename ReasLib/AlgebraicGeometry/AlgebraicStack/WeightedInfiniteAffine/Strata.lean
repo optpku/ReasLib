@@ -11,13 +11,33 @@ public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Action
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Stabilizer
+public import ReasLib.AlgebraicGeometry.Scheme.Over.CartesianMonoidal
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Stabilizer
 public import ReasLib.AlgebraicGeometry.RootsOfUnity.GroupScheme
-public import ReasLib.CategoryTheory.Fibered.Groupoids.GerbeMorphism
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.SmallFunctoriality
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Reduced
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Immersion
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fpqc
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.WeightedInfiniteAffine.Action
 
 /-!
@@ -33,9 +53,8 @@ corresponding invariant locus, and records the gerbe, partition, and coarseness 
 set_option backward.privateInPublic true
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme Limits
-open AlgebraicGeometry.AlgebraicStack AlgebraicGeometry.Groupoids.Hom
+open AlgebraicGeometry.AlgebraicStack
 open AlgebraicGeometry.GroupoidAlgebraicSpace
-open FiberedCategoryOver.Groupoids.Hom
 open CartesianMonoidalCategory MonoidalCategory
 open scoped AlgebraicGeometry Bicategory CategoryTheory.MonObj MonoidalLeftAction
 

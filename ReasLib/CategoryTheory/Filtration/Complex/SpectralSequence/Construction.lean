@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.StageTower
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import ReasLib.CategoryTheory.Filtration.Complex.Functors
 public import Mathlib.Algebra.Homology.HomotopyCategory.SpectralObject
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.DifferentialOperator.DeRham.Equiv
+public import ReasLib.Algebra.Module.DifferentialOperator.DeRham
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import Mathlib.RingTheory.Kaehler.TensorProduct
 

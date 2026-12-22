@@ -6,11 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import Mathlib.Algebra.Category.Ring.Limits
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.RingedComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.Module.EtaleGrothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
-public import ReasLib.CategoryTheory.Sites.Topos.InternalCommRing
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
 public import Mathlib.Algebra.Category.Ring.Adjunctions
 public import Mathlib.RingTheory.FreeRing
 
@@ -23,7 +27,7 @@ set_option backward.isDefEq.respectTransparency false
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.ObjectProperty
 open Functor
-open RingedSite RingedSite.ToposHom
+open RingedSite
 open scoped Simplicial
 
 noncomputable section

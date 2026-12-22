@@ -13,7 +13,9 @@ public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Functoriality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.CotangentComplex.OverRing
 public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.NaiveDifferentials
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.Homology

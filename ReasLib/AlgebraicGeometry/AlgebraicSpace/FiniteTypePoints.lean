@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
 /-!
 # Finite type points of an algebraic space

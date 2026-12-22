@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Map
-public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Map
-public import ReasLib.LinearAlgebra.ExteriorAlgebra.Prod
+public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Basic
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Prod
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

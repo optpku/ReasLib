@@ -9,10 +9,24 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.SpacesHom
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.ToSpec
-public import ReasLib.CategoryTheory.Sites.Topos.InternalModule
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections.ToSpec
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
 
 /-! # Comparison of étale module pushforward with scheme pushforward -/
 

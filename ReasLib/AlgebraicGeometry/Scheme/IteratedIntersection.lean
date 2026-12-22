@@ -6,9 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Over
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Over.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Square
 
 /-!
 # Ordered intersections of schemes over a base

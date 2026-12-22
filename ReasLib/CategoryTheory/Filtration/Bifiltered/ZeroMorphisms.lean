@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Bifiltered.Category
+public import ReasLib.CategoryTheory.Filtration.Bifiltered.Morphism
 public import ReasLib.CategoryTheory.Filtration.ZeroMorphisms
 
 @[expose] public section

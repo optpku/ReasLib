@@ -8,9 +8,17 @@ module
 
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.TopologyTransport
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.RestrictionAdjunction
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.SpaceComparison
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.QuasicoherentRestriction
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Quasicoherent.Pullback
+public import ReasLib.CategoryTheory.Fibered.Groupoids.UnderlyingFunctorIso
+public import ReasLib.CategoryTheory.Sites.Topos.Composition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.CategoryTheory.Bicategory.HomotopyCategory.Category
+import ReasLib.CategoryTheory.Zigzag.Groupoid
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SpaceComparisonGeometry
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
 
 /-! # Quasi-coherent modules on a represented category fibred in groupoids -/
 

@@ -10,7 +10,9 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
 public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Right
-public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence.PageZeroMorphism
+public import ReasLib.CategoryTheory.Filtration.Complex.GradedPieceColumn
+public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence.Presentation
+public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageZeroColumn
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.ProductFiltration
 public import ReasLib.CategoryTheory.Sites.Grothendieck.SpectralSequence
 

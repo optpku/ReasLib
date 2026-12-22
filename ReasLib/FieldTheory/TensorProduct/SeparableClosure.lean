@@ -11,7 +11,7 @@ public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.RingTheory.Invariant.Profinite
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.FieldTheory.TensorProduct.Galois
+public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 
 /-!

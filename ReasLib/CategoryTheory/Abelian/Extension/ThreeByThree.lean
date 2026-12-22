@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Abelian.Extension.Ext
-public import ReasLib.CategoryTheory.Abelian.Extension.PullPush
 
 @[expose] public section
 

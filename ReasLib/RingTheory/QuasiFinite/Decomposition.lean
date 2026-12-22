@@ -9,7 +9,6 @@ module
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.FinitePartDecomposition
-public import ReasLib.RingTheory.Ideal.Over
 public import ReasLib.RingTheory.LocalRing.Product
 
 @[expose] public section

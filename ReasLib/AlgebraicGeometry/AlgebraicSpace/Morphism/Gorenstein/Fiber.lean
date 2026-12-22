@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Gorenstein
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fiber.LocallyNoetherian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
 /-!
 # Gorenstein residue-field fibres

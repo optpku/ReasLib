@@ -7,19 +7,30 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Bilimit.Lift
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Chosen
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Slice.Chosen
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
-public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Diagonal.Construction
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Slice.Basic
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Basic
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Diagonal.Isom
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.FiberObject.Map
+public import
+  ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.FiberObject.Evaluation
+public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
+public import ReasLib.CategoryTheory.Fibered.InSetoids.Basic
+public import ReasLib.CategoryTheory.Sites.Descent.HomPresheaf.StrongTrans
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
-public import ReasLib.CategoryTheory.Fibered.Groupoids.SliceBaseChange
 
 /-!
 # Relative Isom fibre square of a groupoid-fibred diagonal

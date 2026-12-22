@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.LocalRing.DimensionOne
-public import ReasLib.RingTheory.OrderOfVanishing.Power
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
 
 /-!
 # Minimal-prime localizations of one-dimensional local rings

@@ -6,10 +6,23 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension.GenericPoints
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.LocallyOfFiniteType
 
 /-!
 # Fibre dimensions of schemes over a field

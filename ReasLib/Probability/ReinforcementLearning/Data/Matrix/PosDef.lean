@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Algebra.Order.Star.Real
 
 import ReasLib.LinearAlgebra.Matrix.PosDef.Nonsymmetric
-import ReasLib.Probability.ReinforcementLearning.Data.Matrix.Mul
+import ReasLib.LinearAlgebra.Matrix.MulVec
 
 /-!
 # Invertibility from definite matrix quadratic forms

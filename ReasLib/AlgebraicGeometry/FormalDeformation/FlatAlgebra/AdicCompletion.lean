@@ -8,7 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 public import Mathlib.RingTheory.AdicCompletion.Algebra
-public import ReasLib.RingTheory.AdicCompletion.Map
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.RingTheory.Topology.Adic.Continuity
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra
 
 /-!

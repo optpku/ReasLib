@@ -6,14 +6,25 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Crystalline.Topology.BaseOpens
-public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism.Relative
+public import ReasLib.AlgebraicGeometry.Crystalline.Object
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
+public import ReasLib.AlgebraicGeometry.Crystalline.Base
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Basic
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
+public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.BaseSections
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
+public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
+public import ReasLib.AlgebraicGeometry.Crystalline.DividedPowers
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.SmallToBig
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Arbitrary
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.Sheafification
-public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Presheaf
 

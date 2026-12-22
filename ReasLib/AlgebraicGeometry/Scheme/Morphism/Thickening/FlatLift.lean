@@ -9,13 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.Conormal
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.RingedSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 

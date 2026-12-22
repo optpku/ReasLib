@@ -8,9 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Functors
 public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Subquotient
-public import ReasLib.CategoryTheory.Filtration.Quotient.Preadditive
-public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Subquotient.Preadditive
-public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Subquotient.IsIso
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

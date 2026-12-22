@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.Homology.ConcreteCategory
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.ChainAlgebra
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Commutative.Category
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
 public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.AdjoinVariable
 
 /-!

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.DirectLimit.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Basic
+public import ReasLib.Order.DirectLimit
 
 /-!
 # Descent of refinement-stage diagrams to a direct-limit index

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.LocalModel
 
 @[expose] public section

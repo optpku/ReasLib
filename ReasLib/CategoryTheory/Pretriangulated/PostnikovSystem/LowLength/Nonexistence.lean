@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.LowLength
+public import Mathlib.Algebra.Homology.ExactSequence
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Morphism.Basic
 public import Mathlib.Data.Fin.Basic
 
 /-!

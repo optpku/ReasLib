@@ -8,7 +8,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Data.List.TFAE
-public import ReasLib.AlgebraicGeometry.Noetherian.ClosedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
 public import ReasLib.RingTheory.CohenMacaulay.Ring
 

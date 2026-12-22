@@ -9,11 +9,10 @@ module
 public import Mathlib.Algebra.Homology.Linear
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Preadditive.Opposite
-public import ReasLib.CategoryTheory.Linear.Opposite
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.DifferentialGraded.Endomorphism
 public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Homotopy
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
 
 /-!
 # Enriched Hom-complex functoriality

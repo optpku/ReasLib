@@ -8,7 +8,6 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sequential.Grothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
 public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal
 public import ReasLib.CategoryTheory.Sites.Chaotic
 import Mathlib.Tactic.CrossRefAttribute

@@ -9,8 +9,22 @@ module
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Conj
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.DirectedLimit
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import Mathlib.CategoryTheory.Bicategory.Grothendieck
+public import Mathlib.CategoryTheory.Localization.Construction
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Fiber
+public import Mathlib.CategoryTheory.Limits.FintypeCat
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import Mathlib.Data.Fintype.Shrink
+public import ReasLib.CategoryTheory.Galois.Equivalence
+public import ReasLib.CategoryTheory.Galois.Functoriality
+public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 /-!
 # Upper tails of inverse systems of schemes

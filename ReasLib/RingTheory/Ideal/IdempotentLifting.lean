@@ -8,9 +8,9 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-public import ReasLib.Algebra.Group.Idempotent
-public import ReasLib.RingTheory.Ideal.IdempotentLifting.Correction
-public import ReasLib.RingTheory.Ideal.LocallyNilpotent.Idempotent
+public import ReasLib.Algebra.Group.Idempotent.Map
+public import Mathlib.RingTheory.Idempotents
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

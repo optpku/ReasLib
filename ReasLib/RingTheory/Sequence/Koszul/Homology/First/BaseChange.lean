@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.TensorProduct.Pi
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
 public import ReasLib.Algebra.Homology.ShortComplex.ChangeOfRings
-public import ReasLib.RingTheory.Sequence.Koszul.Homology.Zero
+public import ReasLib.RingTheory.Sequence.Koszul.Homology.First
 
 /-!
 # Base change for first Koszul homology

@@ -6,8 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent.EtaleLocal
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt.Near
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SourceLocus
 
 /-!
 # Pseudo-coherent morphisms of algebraic spaces

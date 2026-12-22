@@ -9,7 +9,9 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.RegularLocalRing.Parameters.Properties
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import ReasLib.RingTheory.RegularLocalRing.Parameters
 public import ReasLib.RingTheory.Sequence.Annihilator
 
 @[expose] public section

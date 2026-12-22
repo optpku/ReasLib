@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ProjectionFormula.ExtComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ProjectionFormula.CohomologyComparison
+public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
 public import ReasLib.CategoryTheory.Monoidal.Closed.Triangulated
 
 /-!

@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.RelativeNoetherianApproximation
+public import Mathlib.CategoryTheory.Limits.Final
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.AbsoluteNoetherianApproximation
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
 /-!

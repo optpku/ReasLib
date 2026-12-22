@@ -6,12 +6,17 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.OfScheme
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.FinitePart
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Splitting
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.StrongSplitting
 
 /-!

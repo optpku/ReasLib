@@ -13,7 +13,6 @@ public import Mathlib.Logic.Relation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Coproduct
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.Pairings
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.Invariant
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.SetTheoretic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.SpacesQuotient

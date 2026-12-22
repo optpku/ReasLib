@@ -6,8 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Sheaf.ExtensionByInitial
-public import ReasLib.Topology.Sheaf.Subset.Closed
+public import ReasLib.Topology.Sheaf.ExtensionByInitial.Basic
+public import ReasLib.Topology.Sheaf.Pushforward
+public import ReasLib.Topology.Sheaves.Pullback.Forget
+public import ReasLib.Topology.Sheaves.Stalks.Pullback
+public import Mathlib.Algebra.Category.Grp.Zero
+public import ReasLib.Topology.Sheaf.Subset.General
+public import ReasLib.Topology.Sheaf.Support
 public import Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 import Mathlib.Tactic.CrossRefAttribute

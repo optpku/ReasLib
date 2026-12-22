@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite

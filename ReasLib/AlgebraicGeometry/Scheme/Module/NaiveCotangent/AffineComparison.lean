@@ -6,10 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Canonical
-public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Reindex
+public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Isomorphism
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 

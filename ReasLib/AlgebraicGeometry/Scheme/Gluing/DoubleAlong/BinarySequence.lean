@@ -11,8 +11,9 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.QuasiSeparated
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericFiber
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
 /-!
 # The spectrum of a countable product of binary fields

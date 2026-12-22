@@ -15,11 +15,21 @@ public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Data.Finite.Defs
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Versal
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Orbits
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import Mathlib.CategoryTheory.Elements
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Functor.OfSequence
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.RingTheory.Derivation.Action
+public import Mathlib.RingTheory.LocalRing.Pullback
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 
 /-!
 # Orbit quotient of restricted coyoneda of dual numbers

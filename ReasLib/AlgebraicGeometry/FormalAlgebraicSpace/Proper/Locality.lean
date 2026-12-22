@@ -11,8 +11,11 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.Etale
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Proper
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.QuasiCompact
 
 /-!
 # Local tests for proper morphisms of formal algebraic spaces

@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 public import ReasLib.CategoryTheory.Sites.SpecialCocontinuous
 
 /-!

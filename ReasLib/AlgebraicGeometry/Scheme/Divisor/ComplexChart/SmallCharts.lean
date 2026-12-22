@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.RestrictionMaps
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
+public import Mathlib.AlgebraicGeometry.Cover.Open
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Rees.Blowup
+public import ReasLib.RingTheory.ReesAlgebra.BlowupChart
 
 /-!
 # A small, fixed coordinate family over the original perfect input

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Basic
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
 public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
 import Mathlib.Tactic.CrossRefAttribute
 

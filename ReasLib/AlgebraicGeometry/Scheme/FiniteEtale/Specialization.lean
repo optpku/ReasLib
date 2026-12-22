@@ -9,7 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import Mathlib.CategoryTheory.Galois.Topology
 public import Mathlib.CategoryTheory.Galois.Action
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import Mathlib.Data.Fintype.Shrink
+public import ReasLib.CategoryTheory.Galois.Equivalence
+public import ReasLib.CategoryTheory.Galois.Functoriality
+public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
 

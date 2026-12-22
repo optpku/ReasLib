@@ -7,11 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite.Bounded
-public import ReasLib.CategoryTheory.Filtration.Complex.FiniteAcyclic
+public import ReasLib.CategoryTheory.Filtration.Complex.FiniteForget
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite.Stage
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite.Quotient
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite.Acyclic
-public import ReasLib.CategoryTheory.Filtration.FiniteBiproduct
+public import ReasLib.CategoryTheory.Filtration.Biproduct
+public import ReasLib.CategoryTheory.Filtration.ZeroObject
 public import ReasLib.CategoryTheory.Filtration.Complex.QuasiIso
 public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCone
 

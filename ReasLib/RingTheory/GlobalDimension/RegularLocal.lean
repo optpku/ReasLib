@@ -11,9 +11,9 @@ public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.GlobalDimension.Basic
-public import ReasLib.RingTheory.GlobalDimension.Localization
-public import ReasLib.RingTheory.GlobalDimension.ResidueField
-public import ReasLib.RingTheory.RegularLocalRing.GlobalDimension
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
+public import Mathlib.RingTheory.LocalProperties.ProjectiveDimension
 
 /-!
 # Regular local rings and global dimension

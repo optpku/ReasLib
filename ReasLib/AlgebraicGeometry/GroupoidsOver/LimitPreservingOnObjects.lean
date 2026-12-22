@@ -10,7 +10,8 @@ public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.Order.Directed
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Restriction
+public import ReasLib.CategoryTheory.Fibered.Fiber.Restriction
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 
 /-!
 # Limit preserving on objects

@@ -6,13 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Operations
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
 /-!
 # Dimension of varieties and products over a field

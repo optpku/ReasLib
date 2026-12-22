@@ -9,19 +9,38 @@ module
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Completion
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.ModuleAdjunction
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SectionAction
+public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.Module.Internal.ChangeOfRings
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.Reflector
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import Mathlib.Algebra.Homology.BifunctorShift
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Left
-public import ReasLib.CategoryTheory.Sites.GlobalSections.ToposMorphism
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ModulePullback
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Adjunction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -44,8 +63,6 @@ open AlgebraicGeometry.Scheme
 open AlgebraicGeometry.Scheme.ProetaleDerived
 open RingedSite
 open RingedSite.Hom
-open RingedSite.Hom.ModuleDerived
-open RingedSite.ToposHom
 open SheafOfModules.RingedSite
 open CategoryTheory.Sheaf.InternalModule
 

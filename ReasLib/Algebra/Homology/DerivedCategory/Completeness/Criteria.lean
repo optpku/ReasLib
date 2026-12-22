@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.LocalizationAway
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
-public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Vanishing
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

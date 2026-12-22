@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
 public import ReasLib.Topology.Algebra.OpenNormalSubgroup
-public import ReasLib.Topology.Category.Profinite.Recognition
 
 /-!
 # Recognition of profinite topological groups

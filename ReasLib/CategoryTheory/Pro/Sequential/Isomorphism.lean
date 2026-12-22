@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Pro.Sequential.Shift
-public import ReasLib.CategoryTheory.Pro.Sequential.CommonRefinement.Functoriality
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

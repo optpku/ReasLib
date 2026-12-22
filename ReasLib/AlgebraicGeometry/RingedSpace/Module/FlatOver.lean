@@ -6,9 +6,21 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Flat
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Flat
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import Mathlib.Topology.Sheaves.CommRingCat
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 
 /-!
 # Relative flatness of module sheaves on ringed spaces

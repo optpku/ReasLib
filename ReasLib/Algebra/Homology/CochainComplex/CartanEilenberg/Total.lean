@@ -6,9 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Properties
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalComparison.QuasiIso
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalSupport
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Rows.Naturality
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Augmentation
+public import ReasLib.Algebra.Homology.HomologicalComplex.CanonicalRows
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Support
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalComparison
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Total.FiniteSupport
+public import ReasLib.CategoryTheory.ObjectProperty.FiniteCoproductClosure
 
 /-!
 # Total Complex of a Cartan--Eilenberg Resolution

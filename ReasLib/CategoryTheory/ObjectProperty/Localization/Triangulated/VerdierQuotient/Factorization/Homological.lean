@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Localization.Lifting.Computation
+public import Mathlib.CategoryTheory.Localization.Predicate
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient.Kernel
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 public import Mathlib.Tactic.CrossRefAttribute

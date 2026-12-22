@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Order.WithBot
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
 
 /-!
 # Open neighborhoods for finite étale restriction

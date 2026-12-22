@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.Colimit
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.QuotientDiagram
 public import Mathlib.RingTheory.LocalRing.Defs
 
 /-!

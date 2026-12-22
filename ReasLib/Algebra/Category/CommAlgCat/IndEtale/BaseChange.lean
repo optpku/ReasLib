@@ -8,7 +8,6 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Quotient
 public import ReasLib.Algebra.Category.CommAlgCat.IndEtale.Presentation
-public import ReasLib.RingTheory.RingHom.IndEtale.BaseChange
 
 /-!
 # Base change of stages in ind-étale presentations

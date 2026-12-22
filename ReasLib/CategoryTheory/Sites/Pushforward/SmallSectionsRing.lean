@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsAdjunction
+public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSections
+public import ReasLib.CategoryTheory.Sites.Topos.Morphism
 
 /-!
 # Ring sheaf direct image from small underlying sheaf sections

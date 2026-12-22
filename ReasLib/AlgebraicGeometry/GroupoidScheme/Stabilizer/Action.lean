@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Stabilizer
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.AlgebraicGeometry.Scheme.Over.CartesianMonoidal
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Stabilizer
 
 /-!
 # The stabilizer action on groupoid arrows

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import ReasLib.CategoryTheory.Monoidal.Bimod.Module
-public import ReasLib.CategoryTheory.Monoidal.Bimod.Tensor.Associator
 public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.Basic
 import Mathlib.Tactic.CrossRefAttribute
 

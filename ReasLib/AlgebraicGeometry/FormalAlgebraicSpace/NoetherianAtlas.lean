@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Types
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffinePresentation
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineTypes
 
 /-!
 # Noetherian atlases and adic affine presentations

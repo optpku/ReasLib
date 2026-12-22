@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Monoidal
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Model
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Source
 public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat.Resolution
 import Mathlib.CategoryTheory.Monoidal.Functor
 import Mathlib.Tactic.CrossRefAttribute

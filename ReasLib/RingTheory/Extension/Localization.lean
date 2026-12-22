@@ -9,7 +9,6 @@ module
 public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.LocalProperties.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Ideal.Map
 
 /-!
 # Localization of Algebra Extensions

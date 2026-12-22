@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Final
+public import Mathlib.CategoryTheory.Limits.Final
 public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Limits
 
 /-!

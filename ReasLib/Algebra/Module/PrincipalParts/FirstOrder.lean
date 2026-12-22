@@ -6,11 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.PrincipalParts.Functorial
+public import ReasLib.Algebra.Module.PrincipalParts.Basic
+public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

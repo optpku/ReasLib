@@ -6,10 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski.FilteredColimit
+public import ReasLib.Algebra.RingHom.ULift
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
+public import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski
+public import Mathlib.CategoryTheory.MorphismProperty.Ind
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.RingHom.IndEtale.Colimit
+public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import ReasLib.RingTheory.Kaehler.Unramified
 import Mathlib.Tactic.CrossRefAttribute
 

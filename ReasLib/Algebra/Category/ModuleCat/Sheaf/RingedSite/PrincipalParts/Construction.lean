@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PrincipalParts
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.PrincipalParts
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialOperator
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 

@@ -6,7 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.CohenMacaulay.Module.RegularSequence
+public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
+public import ReasLib.RingTheory.CohenMacaulay.Module
+public import ReasLib.RingTheory.Depth.Exact
+public import Mathlib.RingTheory.KrullDimension.Regular
+import Mathlib.Algebra.Category.ModuleCat.Ext.Basic
+import Mathlib.Algebra.Homology.LocalCohomology
+import ReasLib.Algebra.Module.IdealPower.Predicate
+import Mathlib.RingTheory.Regular.Category
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Embedded
 
 @[expose] public section
 

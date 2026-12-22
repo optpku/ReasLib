@@ -6,22 +6,35 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ChowGroup.Reindex
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
-public import ReasLib.AlgebraicGeometry.ChowGroup.FlatPullback
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Intersection
-public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct
-public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct.Intersection
-public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
-public import ReasLib.AlgebraicGeometry.CycleGroup.Intersection
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.QuasiCompact
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Graph
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Pullback
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.Topology.Specialization.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import Mathlib.AlgebraicGeometry.Modules.Presheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.Topology.Noetherian.Basic
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField.Units
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.ProperIntersection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionCycle
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.ProjectiveProper
+public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 
 /-!

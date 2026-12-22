@@ -18,7 +18,8 @@ public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Koszul
+public import Mathlib.Algebra.Homology.Additive
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.OffDiagonal
 
 /-! # Exterior powers and off-diagonal sign-semi-invariant sections -/

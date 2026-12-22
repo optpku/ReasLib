@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Pseudofunctor
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 
 /-!
 # Underlying functor isomorphisms

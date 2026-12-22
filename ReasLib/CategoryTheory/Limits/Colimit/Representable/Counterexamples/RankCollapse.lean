@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import ReasLib.CategoryTheory.Limits.Colimit.Representable.Factorization
-public import ReasLib.CategoryTheory.Limits.Types.Filtered.Representatives
 
 @[expose] public section
 

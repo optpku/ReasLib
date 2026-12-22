@@ -6,13 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.LinearAlgebra.Trace.Projective
+public import ReasLib.LinearAlgebra.Determinant.Projective
+public import Mathlib.RingTheory.Trace.Defs
+public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import ReasLib.RingTheory.Node.PowerMap
 public import ReasLib.RingTheory.RingHom.Unramified
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.RingTheory.RingHom.Flat
-
 
 /-!
 # Module dual for a power map of a node

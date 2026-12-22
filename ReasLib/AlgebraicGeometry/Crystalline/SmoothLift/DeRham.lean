@@ -5,10 +5,24 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.Object
+public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.DividedPowers
+public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
+public import ReasLib.AlgebraicGeometry.Crystalline.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Terms
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AffineSections
-public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Differentials.Affine
+public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
 public import ReasLib.AlgebraicGeometry.Scheme.Sheaf.AffineBasis
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.AlgebraicGeometry.Crystalline.Connection.Affine
@@ -68,7 +82,7 @@ end AlgebraicGeometry.Scheme.Crystalline.SmoothLift.Affine
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.Crystalline
-open CrystallineModuleSheaf CrystallineCoefficients
+open CrystallineModuleSheaf
 namespace AlgebraicGeometry.Scheme.Crystalline.SmoothLift
 
 variable {p : ℕ} [Fact p.Prime] {A : Type u} [CommRing A]

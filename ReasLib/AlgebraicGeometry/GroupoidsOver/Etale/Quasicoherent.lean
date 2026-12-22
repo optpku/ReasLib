@@ -6,9 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.LocallyQuasiCoherent
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Comparison
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.TopologyComparison
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
+public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.CategoryTheory.Fibered.Presheaf.Sheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.SmallEtale
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 
 /-!
 # Quasi-coherent modules and small-étale comparison morphisms

@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.PullbackSections
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 
 /-!
 # Pullback sections on standard scheme sites

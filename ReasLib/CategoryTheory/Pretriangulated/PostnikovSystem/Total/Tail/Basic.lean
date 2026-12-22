@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Total.Basic
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Morphism.Tail
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Morphism.Transport
 
 /-!
 # Truncation of Total Finite Postnikov Systems

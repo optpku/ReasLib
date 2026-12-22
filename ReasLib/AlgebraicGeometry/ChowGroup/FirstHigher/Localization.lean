@@ -9,10 +9,13 @@ module
 public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.Algebra.Homology.ShortComplex.Homology
-public import ReasLib.AlgebraicGeometry.ChowGroup.Localization
-public import ReasLib.AlgebraicGeometry.ChowGroup.FirstHigher
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Over
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.Topology.Specialization.Dimension
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.ChowGroup.MilnorComplex
 
 /-!
 # Localization of first higher Chow groups

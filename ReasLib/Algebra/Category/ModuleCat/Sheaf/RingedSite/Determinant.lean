@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Subobject.Limits
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorAlgebra.LeftTensor
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorAlgebra.LeftTensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 import Mathlib.Tactic.CrossRefAttribute
 

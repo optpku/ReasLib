@@ -9,7 +9,11 @@ module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Presentation
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Open
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.NonvanishingOpen
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingOpen
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 
 /-!
 # Sections of twisting sheaves on projective spectra

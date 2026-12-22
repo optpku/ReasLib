@@ -8,9 +8,14 @@ module
 
 public import ReasLib.FieldTheory.Finite.ArithmeticFrobenius
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.FrobeniusStalk
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Frobenius.FiniteField
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Frobenius
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Radicial
+public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.PullbackIso
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Geometric
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
@@ -23,8 +28,11 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Trace
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective
+public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective.Trace
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso

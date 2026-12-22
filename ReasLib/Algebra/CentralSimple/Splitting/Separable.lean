@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.CentralSimple.Splitting.Criterion
-public import ReasLib.Algebra.CentralSimple.Splitting.MaximalSubfield
+public import ReasLib.Algebra.CentralSimple.Centralizer.MaximalCommutative
 public import Mathlib.FieldTheory.JacobsonNoether
 
 /-! # Separable Splitting Fields for Central Simple Algebras

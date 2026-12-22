@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Forget
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.DifferentialGraded
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.Linear
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Transport
 public import ReasLib.Algebra.Category.DifferentialGraded.Functor
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 
@@ -26,7 +28,7 @@ noncomputable section
 universe u v w l
 
 open CategoryTheory ComplexShape DifferentialGradedCategory
-open scoped DifferentialGradedCategory DifferentialGradedModule
+open scoped DifferentialGradedCategory
 
 namespace DifferentialGradedModule
 

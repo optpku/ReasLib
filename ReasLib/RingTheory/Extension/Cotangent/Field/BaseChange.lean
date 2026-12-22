@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Extension.Cotangent.Field.Cartier
-public import ReasLib.RingTheory.Extension.Cotangent.Field.JacobiZariski
+public import ReasLib.Algebra.RingHom.ULift
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
+public import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski
+public import Mathlib.CategoryTheory.MorphismProperty.Ind
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

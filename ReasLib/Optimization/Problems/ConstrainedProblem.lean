@@ -17,7 +17,6 @@ import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
 /-!
 # Strong splitting hypotheses for parallel morphisms

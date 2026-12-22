@@ -12,7 +12,11 @@ public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import ReasLib.Algebra.Group.Action.Stabilizer
-public import ReasLib.FieldTheory.Galois.IntegralClosure.ResidueField
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.RingTheory.Invariant.Profinite
+public import ReasLib.FieldTheory.Galois.KrullTopology
+public import Mathlib.RingTheory.Invariant.Galois
+public import ReasLib.RingTheory.LocalRing.ResidueField.LiesOver
 public import ReasLib.FieldTheory.Galois.Tower
 
 /-!

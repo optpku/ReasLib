@@ -7,7 +7,19 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Meromorphic.Sections
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+public import Mathlib.Algebra.Category.ModuleCat.Ulift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.Ring.Sheaf.Localization
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
 
 /-! # Bind proved sheafification certificates to the actual meromorphic owner
 

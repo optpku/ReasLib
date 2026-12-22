@@ -7,8 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Action.Category
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Cartesian
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
+import ReasLib.AlgebraicGeometry.GroupoidScheme.Inversion
 
 @[expose] public section
 

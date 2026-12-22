@@ -10,8 +10,12 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ringed
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
 /-!
 # Small-étale restriction of modules on a groupoid fibration

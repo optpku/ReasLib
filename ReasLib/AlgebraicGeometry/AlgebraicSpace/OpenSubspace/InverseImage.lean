@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Support
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-! # Inverse images of open subspaces -/
 

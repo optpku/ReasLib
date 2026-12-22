@@ -11,10 +11,16 @@ public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocalRing.Neighborhood
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
 
 /-!
 # Zariski stalks of pulled-back modules on scheme étale neighbourhoods
@@ -29,7 +35,6 @@ the étale local ring `𝒪_{X, xbar}`.
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.AlgebraicSpace.GeometricPoint
 open AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleNeighborhood
-open AlgebraicGeometry.Scheme.SiteRestriction
 open TopologicalSpace ModuleCat
 
 noncomputable section

@@ -9,7 +9,17 @@ module
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.InverseImage
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 
 /-!
 # Restriction of algebraic spaces over a scheme to a base open

@@ -11,7 +11,6 @@ public import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
 public import ReasLib.RingTheory.LocalRing.TameSymbol.Factorization
 public import ReasLib.RingTheory.Excellent
 public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure
-public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure.AtPrime
 public import Mathlib.Algebra.BigOperators.Finprod
 
 /-!

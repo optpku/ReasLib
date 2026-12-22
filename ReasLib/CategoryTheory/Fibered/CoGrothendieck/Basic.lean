@@ -13,7 +13,8 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Grothendieck
 public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
 public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Cartesian
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 
 /-!
 # Basic co-Grothendieck maps over a fixed base

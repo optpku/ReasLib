@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent.SupportDimension.Inclusion
-public import ReasLib.AlgebraicGeometry.Scheme.Module.GradedK0.Equivalence
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent.SupportDimension
+public import ReasLib.AlgebraicGeometry.Scheme.Module.GradedK0
 
 /-!
 # Grothendieck groups of intervals in the coherent support filtration

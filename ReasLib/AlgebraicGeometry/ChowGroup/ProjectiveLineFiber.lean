@@ -6,15 +6,27 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Intersection
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
-public import ReasLib.AlgebraicGeometry.CycleGroup.Intersection
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.FunctionField
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Variety
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Proper
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Regular
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionMultiplicity.Principal
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.ProperIntersection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionCycle
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Chart
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.RingTheory.Catenary.Universally
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.PointwiseRegular
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Regular
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Kernel
+public import ReasLib.RingTheory.Ideal.HilbertSamuel.Multiplicity
+public import ReasLib.RingTheory.Sequence.Koszul.Family
 
 /-!
 # Cycles from fibers over the projective line

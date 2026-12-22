@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition.Coherence
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
+public import ReasLib.CategoryTheory.Functor.Exactness.Composition.Naturality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
+public import ReasLib.CategoryTheory.Functor.Exactness.Composition.Coherence
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

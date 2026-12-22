@@ -8,7 +8,10 @@ module
 
 public import ReasLib.Optimization.DFP.AbstractSecantStep.Wolfe
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle.Transport
-public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent
+public import ReasLib.Analysis.Normed.QuadraticBounds
+public import ReasLib.Optimization.DFP.AbstractSecantStep.PhaseBounds
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.CorrectionRatio
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.StepRatio
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.RealizedObjective.DecreaseRatio
 public import ReasLib.Optimization.DFP.TwoPhaseControls.LineRatio
 import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport

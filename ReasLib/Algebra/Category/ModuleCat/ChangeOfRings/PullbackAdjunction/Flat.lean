@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.PullbackAdjunction.Surjective
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.PullbackAdjunction
+public import ReasLib.RingTheory.Pullback.Surjective
 public import ReasLib.Algebra.Category.ModuleCat.Flat
 import Mathlib.Tactic.CrossRefAttribute
 

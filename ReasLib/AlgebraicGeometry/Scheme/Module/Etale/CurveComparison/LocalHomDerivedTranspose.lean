@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomCurveTranspose
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactDerivedUnit
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
+public import ReasLib.Algebra.Homology.Embedding.Functor
 
 /-!
 # The source augmentation in cochain degrees

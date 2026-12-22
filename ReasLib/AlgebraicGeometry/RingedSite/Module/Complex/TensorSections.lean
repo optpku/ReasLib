@@ -10,10 +10,8 @@ public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SameSiteTensorExtensio
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
-public import ReasLib.AlgebraicGeometry.RingedSite.Localization
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy
 public import Mathlib.CategoryTheory.Adjunction.Additive
-public import ReasLib.CategoryTheory.Sites.Over.SheafCompose
 
 /-!
 # Tensor complexes and derived sections on a slice site

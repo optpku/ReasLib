@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Action
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Saturation
 
 /-!

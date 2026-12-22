@@ -6,7 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.Realization
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.DescentObjects
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalMorphisms
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
 public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Basic
 
 /-!

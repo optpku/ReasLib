@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
-public import ReasLib.AlgebraicGeometry.Scheme.Over.FormallyUnramified.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Over.FormallyLifting
 
 /-!
 # Formally unramified morphisms of algebraic spaces

@@ -11,7 +11,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsSupportedIn
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 
 /-!
 # Supported étale sections on containing opens

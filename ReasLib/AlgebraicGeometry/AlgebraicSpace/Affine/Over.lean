@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 
 /-!
 # Algebraic spaces affine over a base algebraic space

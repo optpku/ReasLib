@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.ContractionNeighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.StructureSheafFlatBaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 
 /-!
 # Universal contraction neighborhoods

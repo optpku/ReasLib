@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Adjunction
+public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
+public import ReasLib.CategoryTheory.Adjunction.HomologicalComplex
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatMorphism
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 import Mathlib.Tactic.CrossRefAttribute

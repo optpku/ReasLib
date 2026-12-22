@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Dimension
+public import ReasLib.Algebra.Module.FiniteLength.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 

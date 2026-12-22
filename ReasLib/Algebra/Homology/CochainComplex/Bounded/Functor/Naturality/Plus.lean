@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.Functor.Basic
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Naturality
 import Mathlib.Tactic.CrossRefAttribute
 

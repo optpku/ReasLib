@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.FiniteForget
-public import ReasLib.CategoryTheory.Filtration.Complex.FiniteTriangulated
-public import ReasLib.CategoryTheory.GradedObject.Homology
+public import ReasLib.CategoryTheory.Filtration.Biproduct
+public import ReasLib.CategoryTheory.Filtration.ZeroObject
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
+public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 import Mathlib.Tactic.CrossRefAttribute

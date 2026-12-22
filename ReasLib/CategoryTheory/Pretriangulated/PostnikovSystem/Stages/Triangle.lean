@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Stages.Maps.Computation
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Stages.Maps
 
 /-!
 # Stage Triangles of Finite Postnikov Systems

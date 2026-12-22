@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.AlgebraicGeometry.Sites.Small
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Standard
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Zariski
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Conditions
 
 /-!
 # Standard-cover sheaf extensions

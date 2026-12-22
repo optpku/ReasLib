@@ -6,8 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Cech.Colimit
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Cech.ComparisonData
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Covering
+public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Category
+public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Cech.Colimit
+public import ReasLib.CategoryTheory.Sites.Hypercovering.Cech.DerivedComparison
 public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Cech.ColimitComparison
 import Mathlib.Tactic.CrossRefAttribute
 

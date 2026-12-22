@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 public import Mathlib.Tactic.CrossRefAttribute

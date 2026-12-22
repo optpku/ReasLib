@@ -10,7 +10,9 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.CategoryTheory.PUnit
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.Data.ZMod.Basic
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic.CrossRefAttribute
 

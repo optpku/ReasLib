@@ -6,9 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Frobenius
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.Algebra.CharP.Frobenius
+public import ReasLib.AlgebraicGeometry.Scheme.Characteristic.Prime
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Presheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
 
 /-!
 # Frobenius counterexample for fpqc descent of differentials

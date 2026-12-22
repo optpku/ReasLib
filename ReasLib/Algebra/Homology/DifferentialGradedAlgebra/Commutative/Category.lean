@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Category
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Commutative
 
 /-!

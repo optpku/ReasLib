@@ -8,7 +8,13 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Over
+public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
 
 /-!
 # Flat scheme morphisms over Artinian local algebras

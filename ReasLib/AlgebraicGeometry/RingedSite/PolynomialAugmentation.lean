@@ -9,10 +9,10 @@ module
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.CategoryTheory.PUnit
 public import Mathlib.CategoryTheory.Sites.Sheaf
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfCocontinuous
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfSite
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.ObjectProperty.Over.Basic
 public import ReasLib.CategoryTheory.Sites.Chaotic
 public import ReasLib.Algebra.PolynomialSite

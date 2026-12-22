@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
-public import ReasLib.RingTheory.FormalFiber.FieldProperty
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Basic
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Laws
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

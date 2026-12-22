@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.NumericalType.Contraction
+public import ReasLib.AlgebraicGeometry.NumericalType.MinusOneIndex
+public import ReasLib.AlgebraicGeometry.NumericalType.Genus
 public import ReasLib.AlgebraicGeometry.NumericalType.Picard
 public import Mathlib.Data.Rat.Cast.Order
 

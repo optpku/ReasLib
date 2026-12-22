@@ -6,8 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.FinitePresentation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
 
 /-!

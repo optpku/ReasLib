@@ -18,7 +18,11 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Constant
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GeneratedSubobject
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Completeness
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SectionAction
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Reduction
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.IdealPower

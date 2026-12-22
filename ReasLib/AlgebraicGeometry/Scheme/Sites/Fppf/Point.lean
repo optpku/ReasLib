@@ -7,9 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Fppf.Local
-public import ReasLib.CategoryTheory.Sites.Point.Initial
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf
+public import ReasLib.CategoryTheory.Sites.Point.Construction
 public import Mathlib.CategoryTheory.Sites.Point.Presheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 

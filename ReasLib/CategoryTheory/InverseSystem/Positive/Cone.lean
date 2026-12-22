@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.InverseSystem.Positive.Limits
+public import ReasLib.CategoryTheory.InverseSystem.Positive
 
 /-!
 # Cones over Positive Inverse Systems

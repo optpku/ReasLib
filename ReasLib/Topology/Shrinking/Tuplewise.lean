@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Shrinking.Basic
+public import Mathlib.Topology.Sets.OpenCover
+public import Mathlib.Topology.ShrinkingLemma
 
 /-!
 # Tuplewise shrinkings of open covers

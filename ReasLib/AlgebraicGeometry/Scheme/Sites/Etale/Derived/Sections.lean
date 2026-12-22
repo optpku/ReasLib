@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Abelian
+public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Specialization.Derived
 public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison

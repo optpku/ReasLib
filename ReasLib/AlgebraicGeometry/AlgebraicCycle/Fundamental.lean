@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.Length
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.LocallyFiniteSum
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 
 /-!
 # Fundamental algebraic cycles

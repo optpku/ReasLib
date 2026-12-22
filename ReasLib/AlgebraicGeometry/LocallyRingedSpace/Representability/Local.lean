@@ -9,7 +9,8 @@ module
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Representability.OpenCover
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Representability.OnSchemes
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.ZariskiTopology
-public import ReasLib.AlgebraicGeometry.Scheme.BigZariski.Representability
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import ReasLib.AlgebraicGeometry.Scheme.BigZariski.Subfunctor
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

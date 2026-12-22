@@ -8,7 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.Groupoids.GerbeMorphism
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 
 /-!

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.RingTheory.MvPolynomial.TensorPower
 public import ReasLib.RingTheory.DividedPowers.Polynomial
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+public import ReasLib.RingTheory.DividedPowers.Envelope
 
 /-!
 # Tensor powers for polynomial divided-power envelopes

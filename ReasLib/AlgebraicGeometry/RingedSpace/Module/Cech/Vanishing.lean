@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Flasque
 public import ReasLib.CategoryTheory.Sites.Cech.Cofinal
 public import ReasLib.Topology.Sheaf.Cohomology.Cech

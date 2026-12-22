@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
 
 /-!
 # Open immersions and finite étale morphisms

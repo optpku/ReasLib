@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pushout.Thickening
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeEmbedding
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Square
 

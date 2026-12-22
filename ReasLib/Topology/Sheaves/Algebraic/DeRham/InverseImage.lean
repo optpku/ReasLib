@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham.InverseImage
-public import ReasLib.Topology.Sheaves.Algebraic.DeRham
+public import ReasLib.Topology.Sheaves.Ring.Definition
 
 /-!
 # Inverse image of relative de Rham complexes on topological spaces

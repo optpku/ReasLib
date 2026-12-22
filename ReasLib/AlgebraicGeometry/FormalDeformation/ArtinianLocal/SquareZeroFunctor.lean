@@ -9,10 +9,12 @@ module
 public import Mathlib.Algebra.Algebra.Prod
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.LinearAlgebra.Prod
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.DualNumberPullback
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroMap
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroPullback
-public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Operations
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import Mathlib.RingTheory.LocalRing.Pullback
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZero
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Section
 
 /-!
 # Square-zero extensions as a functor of finite `k`-modules

@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv.Functor
-public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv.QuasiIso
+public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv
+public import Mathlib.Algebra.Homology.HomotopyCategory
+public import Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy
+public import Mathlib.AlgebraicTopology.DoldKan.Normalized
+public import Mathlib.Algebra.Homology.QuasiIso
 public import ReasLib.AlgebraicTopology.SimplicialObject.Underlying.HomotopyEquivalence
 public import Mathlib.Algebra.Category.Grp.Adjunctions
 public import Mathlib.Algebra.Category.Grp.Abelian

@@ -6,8 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.CompleteDevissageAtAmbientPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Module.CompleteDevissageAt
+public import ReasLib.AlgebraicGeometry.Scheme.Module.CompleteDevissageOver
 public import ReasLib.AlgebraicGeometry.Scheme.Module.OneStepDevissage.StandardShrinking
 
 /-!

@@ -14,8 +14,22 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.InducedTopology
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import Mathlib.CategoryTheory.Sites.CoverLifting
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.MorphismProperty
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.SliceSection
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Identity
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
 /-!

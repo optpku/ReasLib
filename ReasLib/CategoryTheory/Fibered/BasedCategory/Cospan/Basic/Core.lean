@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.BasedCategory.Whiskering
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
 
 /-!
 # Cospan transformations of based categories

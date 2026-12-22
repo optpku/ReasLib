@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Calculus.Composition
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
 
 /-!

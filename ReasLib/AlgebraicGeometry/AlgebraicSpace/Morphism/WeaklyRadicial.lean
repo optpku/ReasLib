@@ -9,11 +9,13 @@ module
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.UniversallyInjective
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import Mathlib.CategoryTheory.MorphismProperty.Comma
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RelativeConditions
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Radicial
 
 /-!

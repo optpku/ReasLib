@@ -8,7 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
-public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Decomposition
+public import Mathlib.AlgebraicGeometry.Artinian
+public import ReasLib.AlgebraicGeometry.Scheme.Stalk.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Coproduct
 
 /-!

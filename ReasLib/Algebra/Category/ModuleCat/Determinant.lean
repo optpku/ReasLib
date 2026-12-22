@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Map
+public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

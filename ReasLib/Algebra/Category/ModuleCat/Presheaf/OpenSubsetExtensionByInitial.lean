@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Category.Ring.Colimits
-public import ReasLib.Topology.Presheaf.ExtensionByInitial.Properties
+public import ReasLib.Topology.Presheaf.ExtensionByInitial.Functor
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PushforwardAdjunction
 public import ReasLib.Topology.Sheaves.Ring.Definition
 

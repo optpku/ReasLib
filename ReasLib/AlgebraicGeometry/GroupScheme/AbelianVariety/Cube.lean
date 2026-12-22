@@ -6,14 +6,27 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.TheoremOfCube
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.UniqueFactorization
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Reflexive
-public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.Scheme.Module.DescentLocus
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import
+  ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Pushforward.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import ReasLib.CategoryTheory.Monoidal.Picard
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
 
 /-!

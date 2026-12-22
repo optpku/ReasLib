@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommPointwiseCompletedAction
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant.Equivalence
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.FieldTheory.Galois.Profinite

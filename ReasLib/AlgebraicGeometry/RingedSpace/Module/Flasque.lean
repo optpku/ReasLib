@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
-public import ReasLib.Topology.Sheaf.Flasque
+public import Mathlib.Topology.Sheaves.Flasque
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.Tactic.CrossRefAttribute
 

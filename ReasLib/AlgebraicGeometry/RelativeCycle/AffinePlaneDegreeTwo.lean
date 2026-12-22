@@ -11,11 +11,11 @@ public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-public import ReasLib.AlgebraicGeometry.CycleGroup.Point
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.SectionComponent
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Functor
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism.WeakNormalization.Section
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.GenericPoints
 
 /-!
 # The symmetric square of the affine plane

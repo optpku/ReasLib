@@ -10,10 +10,11 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
-public import ReasLib.RingTheory.AdicCompletion.LocalizationAway.Map
+public import ReasLib.RingTheory.AdicCompletion.LocalizationAway
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.RingTheory.Topology.Adic.Continuity
 public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType
 public import ReasLib.RingTheory.Topology.Adic.Complete
-public import ReasLib.RingTheory.Topology.Adic.Continuity
 public import ReasLib.RingTheory.Topology.Adic.Hom
 
 /-!

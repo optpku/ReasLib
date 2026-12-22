@@ -9,8 +9,9 @@ module
 public import Mathlib.RingTheory.Jacobson.Artinian
 public import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 public import Mathlib.Topology.Connected.Separation
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Finiteness
-public import ReasLib.RingTheory.KrullDimension.FiniteType
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

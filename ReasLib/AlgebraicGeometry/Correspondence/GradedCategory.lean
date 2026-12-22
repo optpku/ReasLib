@@ -6,9 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Correspondence.Category
-public import ReasLib.AlgebraicGeometry.Correspondence.Monoidal
-public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.AlgebraicGeometry.Correspondence.Chow
 public import ReasLib.AlgebraicGeometry.Correspondence.TateGraded
 

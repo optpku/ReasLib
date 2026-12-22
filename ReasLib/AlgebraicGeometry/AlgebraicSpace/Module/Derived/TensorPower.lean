@@ -6,9 +6,26 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.StructureSheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Dual
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.StrictlyPerfect
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
+public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Construction
 
 /-! # Integral tensor powers of derived modules on algebraic spaces -/
 

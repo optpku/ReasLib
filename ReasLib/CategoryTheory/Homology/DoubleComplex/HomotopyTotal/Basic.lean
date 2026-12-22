@@ -9,7 +9,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Homology.HomotopyCategory.Lift
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.Additive
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalHomotopy.Flip
 
 /-!

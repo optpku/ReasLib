@@ -9,8 +9,17 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Comparison
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Saturation
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversallyClosed.AffineDescent
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Point
+public import ReasLib.Topology.CompactOpen.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.Topology.Maps.ClosedQuotient
 
 /-!

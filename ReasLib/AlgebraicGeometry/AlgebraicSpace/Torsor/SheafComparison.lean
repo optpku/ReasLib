@@ -7,9 +7,25 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoidsOver.Hom.Construction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Torsor.SheafCategory
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Torsor.Category
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import Mathlib.CategoryTheory.Sites.Grothendieck
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Over
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
+public import ReasLib.AlgebraicGeometry.SheafTorsor.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Action.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Torsor
 
 /-!
 # Viewing algebraic-space torsors as sheaf torsors
@@ -35,7 +51,7 @@ namespace AlgebraicGeometry.GroupAlgebraicSpace.Classifying
 
 variable {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B)
 
-open Torsors SheafTorsors
+open SheafTorsors
 
 /-- A scheme-valued point of the total space of an action `X` over `V → U`. -/
 structure RelativePoint {U : Over S} {b : ofOver U ⟶ B}

@@ -10,9 +10,16 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.Topology.Spectral.Basic
 public import Mathlib.Topology.Spectral.Hom
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 public import ReasLib.Topology.Category.TopCat.Subset
-public import ReasLib.Topology.Sheaf.Cohomology.Pushforward
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ReasLib.CategoryTheory.Sites.Cohomology.Map
+public import ReasLib.Topology.Sheaves.Pullback.Composition
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 import Mathlib.Tactic.CrossRefAttribute
 

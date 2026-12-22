@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Module.Quasicoherent.Forget
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Module.Quasicoherent
 import Mathlib.CategoryTheory.Adjunction.Limits
 
 /-!

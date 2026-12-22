@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.EqToHom
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

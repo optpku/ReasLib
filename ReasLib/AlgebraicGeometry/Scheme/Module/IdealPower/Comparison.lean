@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Cover
-public import ReasLib.CategoryTheory.Functor.OfSequence.Colimit
+public import Mathlib.CategoryTheory.Functor.OfSequence
 public import ReasLib.Topology.Sheaves.Glue
 
 /-!

@@ -11,7 +11,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Finiteness.Prod
 public import ReasLib.Algebra.Category.ModuleCat.Product
-public import ReasLib.Algebra.Module.RelativeDualizing
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
+public import ReasLib.LinearAlgebra.TensorProduct.RightModule
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
 
 /-!
 # Products of algebras in relative duality
@@ -30,7 +32,7 @@ with the product of the two fibers.
 
 open AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits
-open scoped Algebra.DualModule TensorProduct TensorProduct.Right
+open scoped TensorProduct TensorProduct.Right
 
 universe u
 

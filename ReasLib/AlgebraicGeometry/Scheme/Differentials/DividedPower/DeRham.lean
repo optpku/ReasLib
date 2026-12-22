@@ -6,11 +6,17 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DividedPower.Canonical
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DividedPower
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeOne
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Exact
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
 public import ReasLib.LinearAlgebra.ExteriorPower.LeftTensor
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels

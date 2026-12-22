@@ -15,7 +15,6 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckLarge
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckUniverse
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

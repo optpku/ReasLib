@@ -11,13 +11,18 @@ public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials.Transitivity
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.AtlasDescent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Differentials.Quasicoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Differentials.Restriction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Differentials
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AtlasGroupoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Module.Quasicoherent
+public import Mathlib.RingTheory.FreeRing
+public import Mathlib.CategoryTheory.Sites.Point.Map
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 
 /-!
 # Étale descent of relative differentials

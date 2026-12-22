@@ -6,9 +6,17 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Hilbert
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.Algebra.Module.GradedModule
+public import ReasLib.Algebra.DirectSum.NatToInt
+public import ReasLib.RingTheory.Ideal.AssociatedGraded.StageClass
+public import ReasLib.Algebra.Module.Length
+public import ReasLib.RingTheory.Ideal.HilbertSamuel
+public import ReasLib.RingTheory.Ideal.OfDefinition
+public import ReasLib.RingTheory.LocalRing.Quotient
+public import ReasLib.RingTheory.Polynomial.Numerical
 public import ReasLib.RingTheory.Polynomial.Evaluation
-public import ReasLib.RingTheory.Polynomial.Numerical.Representative
+public import Mathlib.RingTheory.Polynomial.HilbertPoly
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

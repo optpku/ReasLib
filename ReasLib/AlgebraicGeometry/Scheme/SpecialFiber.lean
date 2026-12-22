@@ -12,10 +12,10 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Approximation
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.IrreducibleComponent.Multiplicity
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
 /-!

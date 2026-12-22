@@ -6,9 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.EtaleLiftable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.AffineSpace
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Hom
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Pair
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SmallSheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso

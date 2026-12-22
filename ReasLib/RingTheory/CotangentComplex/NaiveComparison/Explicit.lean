@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.CotangentComplex.NaiveComparison.IsIso
+public import ReasLib.RingTheory.CotangentComplex.NaiveComparison
 
 /-!
 # Explicit comparison with the naive cotangent complex

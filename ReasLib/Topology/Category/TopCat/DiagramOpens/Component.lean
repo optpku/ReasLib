@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek
-public import ReasLib.CategoryTheory.Sites.Pullback.FiniteConnectedLimits
+public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.Topology.Category.TopCat.DiagramOpens.Site
 

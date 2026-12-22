@@ -6,11 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.FiniteLocallyFreeStage
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Annihilator
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
-public import ReasLib.AlgebraicGeometry.Scheme.QuasiAffine.Ample
+public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 
 /-!

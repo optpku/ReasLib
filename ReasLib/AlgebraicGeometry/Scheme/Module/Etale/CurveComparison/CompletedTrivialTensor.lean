@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactResolution
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactCoinvariants
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CharacterHomologyEvaluation
+public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.CategoryTheory.Category.Preorder
 

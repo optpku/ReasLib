@@ -10,7 +10,7 @@ import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Ramification
 public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Lift
-public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Regular
+public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Localization
 public import ReasLib.RingTheory.Smooth.DVRFactorization
 
 /-!

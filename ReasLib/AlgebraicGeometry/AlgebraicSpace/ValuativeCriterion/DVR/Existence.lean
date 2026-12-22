@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Factorization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.FiniteSeparable
 
 /-!
 # DVR existence after dominating extensions

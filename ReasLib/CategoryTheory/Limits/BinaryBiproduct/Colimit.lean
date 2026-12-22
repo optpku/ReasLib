@@ -9,7 +9,8 @@ module
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Limits.BinaryBiproduct.Functor
-public import ReasLib.CategoryTheory.Limits.Retract
+public import Mathlib.CategoryTheory.Idempotents.Basic
+public import Mathlib.CategoryTheory.ObjectProperty.Retract
 
 /-!
 # Colimits of Binary Biproducts of Diagrams

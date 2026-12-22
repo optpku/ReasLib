@@ -8,7 +8,12 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.AB
 public import ReasLib.Algebra.Module.IdealPower.Predicate
-public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler.ShortExact
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import ReasLib.CategoryTheory.InverseSystem.EventualZero
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.CategoryTheory.InverseSystem.ShortExact
+public import ReasLib.CategoryTheory.InverseSystem.TailDecomposition
+public import ReasLib.CategoryTheory.Subobject.Image
 public import ReasLib.CategoryTheory.Linear.PrincipalPower
 public import ReasLib.RingTheory.Ideal.Principal
 import Mathlib.Tactic.CrossRefAttribute

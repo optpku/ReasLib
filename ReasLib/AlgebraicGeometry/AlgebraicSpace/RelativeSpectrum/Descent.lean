@@ -6,7 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Algebra.Chart
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.MapOver
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeSpectrum.Atlas
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleEquivalenceRelation
 

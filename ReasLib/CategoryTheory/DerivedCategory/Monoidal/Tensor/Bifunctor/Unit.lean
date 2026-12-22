@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor.Monoidal
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
 import Mathlib.Tactic.CrossRefAttribute
 import Mathlib.Tactic.BDSimp
 

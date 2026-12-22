@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Abelian.Injective.Characterizations
+public import Mathlib.CategoryTheory.Abelian.Injective.Basic
 public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.Dual
 

@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatScheme
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Over
+public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
 
 /-!
 # Deformation slices of schemes

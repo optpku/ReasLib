@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Map
-public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Map.Zero
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Horseshoe.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Horseshoe
 
 /-!
 # Horseshoes for injective resolutions of cochain complexes

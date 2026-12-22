@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
-public import ReasLib.RingTheory.AdicCompletion.PrimeLocal
 
 /-!
 # Nilpotence of the prime on the closed fibre

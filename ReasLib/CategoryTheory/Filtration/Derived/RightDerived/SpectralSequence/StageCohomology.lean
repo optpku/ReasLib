@@ -9,7 +9,7 @@ module
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Filtration.Complex.Functors
 public import ReasLib.CategoryTheory.Filtration.Complex.ConvergenceCriteria
-public import ReasLib.CategoryTheory.Filtration.Derived.RightDerived.SpectralSequence.Model.Comparison.Definition
+public import ReasLib.CategoryTheory.Filtration.Complex.KInjective
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

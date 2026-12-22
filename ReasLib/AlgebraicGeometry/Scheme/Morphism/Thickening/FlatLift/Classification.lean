@@ -8,9 +8,9 @@ module
 
 public import Mathlib.Algebra.Torsor.Defs
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.FlatLift.Translation
-public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution.Torsor
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.FlatLift
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.MapObstruction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
 
 /-!
 # Isomorphism classes of flat first-order scheme lifts

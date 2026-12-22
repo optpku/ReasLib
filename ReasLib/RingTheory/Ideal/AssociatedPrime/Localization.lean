@@ -8,7 +8,6 @@ module
 
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

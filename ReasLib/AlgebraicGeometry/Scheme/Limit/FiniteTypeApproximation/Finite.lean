@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.Finite
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 
 /-!
 # Finite-stage approximations of finite morphisms

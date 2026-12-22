@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProperSupport
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.CategoryTheory.Subobject.FactorThru
 

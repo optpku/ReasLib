@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RelativeConditions
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.VeryReasonable
 
 /-!
 # Relative object properties

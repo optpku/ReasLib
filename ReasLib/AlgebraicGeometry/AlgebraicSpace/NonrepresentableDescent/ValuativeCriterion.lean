@@ -9,12 +9,13 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.PowerSeries.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Space
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Quotient
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Descent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversallyClosed
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.UniversallyClosed
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-!
 # The valuative test for the nonrepresentable descent example

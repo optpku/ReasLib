@@ -15,7 +15,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import Mathlib.CategoryTheory.Sites.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Effectivity
+public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.AffineSpace
 public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Quotient
@@ -32,7 +33,6 @@ public section
 
 open CategoryTheory AlgebraicGeometry Limits Opposite
 open AlgebraicGeometry.Scheme
-open AlgebraicGeometry.Scheme.DescentData
 
 noncomputable section
 

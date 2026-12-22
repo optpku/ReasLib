@@ -6,10 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.RingedSite
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Morphism
 public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
 
 /-!

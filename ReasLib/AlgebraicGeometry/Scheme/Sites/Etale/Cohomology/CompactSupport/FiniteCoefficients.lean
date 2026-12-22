@@ -10,11 +10,14 @@ public import Mathlib.Algebra.Module.ZMod
 public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.ZMod
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.FrobeniusStalk
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback.ZMod
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback.CommaFinallySmall
+public import ReasLib.CategoryTheory.Functor.KanExtension.FinallySmall
+public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 
 /-!
 # Geometric fibers of compactifications

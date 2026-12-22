@@ -10,7 +10,13 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.FiniteType
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
+public import ReasLib.RingTheory.PowerSeries.Multicross
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.VectorFields
 
 /-!

@@ -6,9 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomologicalComplex.KernelAcyclic
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.QuasiIso
 public import ReasLib.AlgebraicTopology.DoldKan.Equivalence
-public import ReasLib.AlgebraicTopology.SimplicialObject.Grp.KanFibration
+public import ReasLib.AlgebraicTopology.SimplicialObject.Underlying.KanFibration
+public import ReasLib.AlgebraicTopology.SimplicialObject.Underlying.Surjective
+public import Mathlib.Algebra.Category.Grp.EpiMono
+public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import ReasLib.AlgebraicTopology.SimplicialObject.Underlying.TrivialKanFibration
 public import Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence
 public import Mathlib.Algebra.Category.Grp.Abelian

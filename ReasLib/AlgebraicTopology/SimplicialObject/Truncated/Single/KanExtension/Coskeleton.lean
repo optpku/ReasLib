@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.Functor
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.Object
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
 public import ReasLib.AlgebraicTopology.SimplexCategory.EpiMono
 public import ReasLib.CategoryTheory.Functor.RightKanExtension.LimitMap

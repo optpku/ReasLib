@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.Module
-public import ReasLib.Algebra.Homology.HomologicalComplex.Admissible
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import ReasLib.CategoryTheory.Homology.DegreewiseSplit
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
 
 @[expose] public section
 

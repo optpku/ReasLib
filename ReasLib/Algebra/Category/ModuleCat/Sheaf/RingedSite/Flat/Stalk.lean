@@ -8,7 +8,11 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Conservative
 public import Mathlib.RingTheory.Flat.Basic
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
 import Mathlib.Tactic.CrossRefAttribute
 

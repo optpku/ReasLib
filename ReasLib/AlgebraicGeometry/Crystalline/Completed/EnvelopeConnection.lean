@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.StageConnection
-public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
+public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.AdicCompletion.Comparison
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.QuasiNilpotent
 

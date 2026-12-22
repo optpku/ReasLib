@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.Morphism
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.QuotientDiagram
 public import ReasLib.Topology.Algebra.TensorProduct.Admissibility
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 

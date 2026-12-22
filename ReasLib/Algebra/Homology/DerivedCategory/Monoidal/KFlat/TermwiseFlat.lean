@@ -7,9 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
-public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.Monoidal
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.CategoryTheory.Monoidal.Flat.Coproduct
 public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

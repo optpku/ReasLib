@@ -9,8 +9,11 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import ReasLib.Algebra.Module.CountablyGenerated.Basic
 public import ReasLib.LinearAlgebra.QuotientByIdeal
-public import ReasLib.LinearAlgebra.UniversallyInjective.Projective
-public import ReasLib.RingTheory.Flatness.MittagLeffler.Projective
+public import Mathlib.Algebra.Module.Projective
+public import ReasLib.LinearAlgebra.UniversallyInjective
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.RingTheory.Finiteness.Projective.CountablyGenerated
+public import ReasLib.RingTheory.Flatness.MittagLeffler
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.AutoAssociated
 public import ReasLib.RingTheory.MvPolynomial.SquareZero
 import Mathlib.Tactic.CrossRefAttribute

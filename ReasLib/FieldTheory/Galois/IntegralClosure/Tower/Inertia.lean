@@ -10,7 +10,7 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import ReasLib.FieldTheory.Galois.IntegralClosure.Tower.ResidueField
+public import ReasLib.FieldTheory.Galois.IntegralClosure.Tower
 public import ReasLib.RingTheory.Ideal.Inertia
 
 @[expose] public section

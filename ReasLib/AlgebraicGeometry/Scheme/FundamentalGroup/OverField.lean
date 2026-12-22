@@ -7,7 +7,17 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Geometric
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Fiber
+public import Mathlib.CategoryTheory.Limits.FintypeCat
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import Mathlib.Data.Fintype.Shrink
+public import ReasLib.CategoryTheory.Galois.Equivalence
+public import ReasLib.CategoryTheory.Galois.Functoriality
+public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 /-!
 # Fundamental-group maps for a scheme over a field

@@ -6,7 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.PowerQuotient.Module
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import ReasLib.Algebra.Category.ModuleCat.Topology.Limit
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Extension
@@ -14,10 +21,10 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
-public import ReasLib.RingTheory.MvPowerSeries.Noetherian
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.RingTheory.PowerSeries.Ideal
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-
 
 /-!
 # A punctured spectrum for formal sections
@@ -36,7 +43,6 @@ The equation `xs = yt` identifies these fractions on their overlap. The union
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 open SheafOfModules.RingedSite.IdealSheaf
-open SheafOfModules.RingedSite.IdealSheaf.PowerQuotientModule
 
 noncomputable section
 

@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Mathlib.CategoryTheory.WithTerminal.Cone
-public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteInstances
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Limit
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.StructureMaps
 public import ReasLib.RingTheory.Extension.Presentation.LengthTwo.Terms

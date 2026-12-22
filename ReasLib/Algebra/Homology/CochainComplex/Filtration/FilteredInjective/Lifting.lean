@@ -11,7 +11,7 @@ public import ReasLib.CategoryTheory.Filtration.Complex.Finite
 public import ReasLib.CategoryTheory.Filtration.FinitePreadditive
 public import ReasLib.CategoryTheory.Filtration.Strict
 public import ReasLib.CategoryTheory.Filtration.FiniteInjective.Factor
-public import ReasLib.CategoryTheory.Filtration.FiniteBiproduct
+public import ReasLib.CategoryTheory.Filtration.Biproduct
 import Lean.Elab.Tactic.Omega
 public import Mathlib.Algebra.Homology.CochainComplexPlus
 public import Mathlib.Algebra.Homology.Homotopy

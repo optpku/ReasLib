@@ -6,9 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Extension.Cotangent.Naturality
-public import ReasLib.RingTheory.Extension.Cotangent.PresentationSequence
-public import ReasLib.RingTheory.Ideal.Regularity.Quotient
+public import Mathlib.RingTheory.Kaehler.JacobiZariski
+public import ReasLib.RingTheory.Ideal.Regularity
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

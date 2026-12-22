@@ -9,7 +9,6 @@ module
 public import ReasLib.RingTheory.AlgHom.Artinian.PowerRefinement
 public import ReasLib.RingTheory.AlgHom.Artinian.Factorisation
 public import ReasLib.RingTheory.RingHom.Artinian.PowerRefinement
-public import ReasLib.Algebra.CharP.RingHom
 public import ReasLib.RingTheory.AlgHom.Local.AtPrime
 public import ReasLib.RingTheory.LocalRing.Quotient
 public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal

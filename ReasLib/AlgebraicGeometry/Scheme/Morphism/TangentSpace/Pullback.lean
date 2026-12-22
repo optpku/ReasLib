@@ -9,7 +9,8 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Map
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Fiber
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Product
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials.Transitivity
 
 /-!
 # Tangent spaces of scheme pullbacks

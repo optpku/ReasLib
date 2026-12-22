@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Category.Cat
-public import ReasLib.CategoryTheory.Bicategory.Zigzag
 public import ReasLib.CategoryTheory.ConnectedComponents
 import Mathlib.Tactic.CrossRefAttribute
 

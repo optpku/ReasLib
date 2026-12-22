@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OverSections
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalSectionMul
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SectionAction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.DifferentialGraded.Functor
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.Opposite
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.TensorProduct
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Opposite
 public import ReasLib.Algebra.Homology.DifferentialGradedModule.TensorProduct
 
 /-!

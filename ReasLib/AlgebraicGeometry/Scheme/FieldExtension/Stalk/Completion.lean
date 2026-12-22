@@ -10,7 +10,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.MaximalIdeal
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.ClosedFiber
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.Local
+public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
 
 /-!

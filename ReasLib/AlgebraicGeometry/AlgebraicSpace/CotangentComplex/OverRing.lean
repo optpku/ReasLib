@@ -7,9 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CotangentComplex.EtaleLocalization
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CotangentComplex.Transitivity
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Sheafification.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
 
 /-!
 # Cotangent complex of an algebraic space over a ring

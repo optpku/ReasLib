@@ -8,7 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Pushout.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Pushout.AdmissibleSpan
+public import ReasLib.AlgebraicGeometry.Scheme.Pushout.StructureSheaf
 
 /-!
 # The comparison span for pushouts along closed immersions

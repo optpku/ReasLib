@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Data.Nat.Choose.Basic
-public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Length.Finrank
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Basic
+public import Mathlib.RingTheory.Length
+public import ReasLib.Algebra.Module.EulerPoincare
 public import ReasLib.Algebra.Module.Graded.Hilbert
 public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.RingTheory.GradedAlgebra.Quotient

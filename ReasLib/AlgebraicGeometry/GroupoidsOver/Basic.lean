@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Scheme
-public import ReasLib.CategoryTheory.Fibered.InSets.Slice
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
 
 /-!

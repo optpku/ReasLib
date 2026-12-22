@@ -16,7 +16,7 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
 public import Mathlib.CategoryTheory.UnivLE
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Presheaf.MonoEpi
+public import ReasLib.CategoryTheory.Presheaf.Basic
 
 /-!
 # Type-valued sheafification

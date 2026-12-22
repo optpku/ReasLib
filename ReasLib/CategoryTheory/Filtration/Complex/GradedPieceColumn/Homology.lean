@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.GradedPieceColumn.Map
+public import ReasLib.CategoryTheory.Filtration.Complex.GradedPieceColumn
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

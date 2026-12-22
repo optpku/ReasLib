@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.QuasiCompact
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import ReasLib.Algebra.Module.Graded.DegreeZero
 public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
 public import ReasLib.RingTheory.Ideal.LocallyNilpotent

@@ -10,8 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Module.GradedModule
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Module.GradedNatInt
-public import ReasLib.Algebra.Module.Graded.DegreeZero.ModuleCat
+public import ReasLib.Algebra.Group.Action.NatInt
+public import ReasLib.Algebra.Module.Graded.DegreeZero
 public import ReasLib.CategoryTheory.InverseSystem.Positive.Cone
 public import ReasLib.CategoryTheory.InverseSystem.Positive.ModuleCat.Limits
 

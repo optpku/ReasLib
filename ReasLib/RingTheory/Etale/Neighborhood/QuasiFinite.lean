@@ -10,7 +10,6 @@ public import Mathlib.RingTheory.QuasiFinite.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Etale.Neighborhood
 public import ReasLib.RingTheory.Etale.Point.QuasiFinite
-public import ReasLib.RingTheory.Ideal.Over
 public import ReasLib.RingTheory.QuasiFinite.Decomposition
 
 @[expose] public section

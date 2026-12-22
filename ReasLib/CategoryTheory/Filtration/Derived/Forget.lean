@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Derived.Quotient
-public import ReasLib.CategoryTheory.Filtration.Complex.FiniteAcyclic
+public import ReasLib.CategoryTheory.Filtration.Complex.FiniteForget
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 import Mathlib.Tactic.CrossRefAttribute

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Representatives
 public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.TwoStep
-public import ReasLib.CategoryTheory.Homology.SpectralSequence.LimitStages
+public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageFiltration
 public import ReasLib.CategoryTheory.Subobject.Quotient
 public import Mathlib.CategoryTheory.Abelian.CommSq
 

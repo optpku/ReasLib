@@ -9,8 +9,16 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Morphism
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SheafComparison
+public import ReasLib.CategoryTheory.Fibered.InheritedPrecoverage.Basic
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Fibered.InheritedTopology
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
 /-!
 # Inverse-image identification of small-étale restrictions

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.GlobalSections.ToposMorphism
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
 public import ReasLib.CategoryTheory.Sites.Topos.Abelian
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
 

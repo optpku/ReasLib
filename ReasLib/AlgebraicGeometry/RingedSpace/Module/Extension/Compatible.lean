@@ -11,7 +11,12 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Hom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Pushforward
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Extension
-public import ReasLib.AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
 
 /-!
 # Compatible maps of mixed-scalar module extensions

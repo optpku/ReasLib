@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.Graded.Finite.Abelian
+public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+public import Mathlib.RingTheory.Finiteness.Defs
+public import ReasLib.Algebra.Module.Graded.Left.Category
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Abelian.Subcategory
+public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.Algebra.Group.Action.NatInt
 public import ReasLib.RingTheory.GradedAlgebra.PositiveGenerators
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic

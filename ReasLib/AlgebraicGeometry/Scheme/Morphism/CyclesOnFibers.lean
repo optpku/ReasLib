@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Fiber
-public import ReasLib.AlgebraicGeometry.CycleGroup
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Support
 

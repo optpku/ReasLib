@@ -11,7 +11,14 @@ public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Order.DirectedInverseSystem
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Transport
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Effective
+public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
 public import ReasLib.Order.DirectLimit.Tail
 
 /-!

@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension.IntegralClosure
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Basic
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Ramification
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.TotalRamification
 import Mathlib.Tactic.CrossRefAttribute

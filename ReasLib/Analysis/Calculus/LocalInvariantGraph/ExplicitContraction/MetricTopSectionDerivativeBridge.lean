@@ -9,12 +9,14 @@ module
 -- Continuity of multilinear top-section values and finite-order regularity from derivative sections.
 -- The constructions use the canonical iterated-derivative packaging and holonomic successor
 -- criterion to connect scalar derivative data with multilinear top-section witnesses.
-public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionHolonomicAssembly
+public import ReasLib.Analysis.Calculus.DifferenceQuotient
+public import ReasLib.Analysis.Calculus.IteratedDeriv
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.FixedGraphContext
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricPicardCertificate
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.HolonomicTopSection
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+
 public section
 
 noncomputable section

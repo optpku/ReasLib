@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Data.Real.StarOrdered
 
 import ReasLib.Probability.ReinforcementLearning.Defs
-import ReasLib.Probability.ReinforcementLearning.MeasureTheory.MeasurableSpace.Constructions
+import ReasLib.MeasureTheory.MeasurableSpace.Prod
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Finite.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Trajectory

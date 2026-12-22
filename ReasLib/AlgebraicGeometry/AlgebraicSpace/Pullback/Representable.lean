@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 
 /-! # Represented pullbacks of representable morphisms of algebraic spaces -/

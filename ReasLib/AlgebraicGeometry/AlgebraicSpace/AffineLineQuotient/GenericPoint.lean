@@ -16,7 +16,6 @@ public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Spectrum
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.FieldPoints
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.GroupAction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient.Action
 
 /-!

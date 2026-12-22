@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.Pro.Sequential.CommonRefinement
+public import ReasLib.CategoryTheory.Pro.Sequential.Realization
 
 /-!
 # Inverse-limit maps from sequential pro-morphism representatives

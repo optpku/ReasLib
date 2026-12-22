@@ -10,7 +10,6 @@ public import Mathlib.Topology.Sheaves.LocallySurjective
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Kernel
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.IdealStalk
 public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 
 /-!

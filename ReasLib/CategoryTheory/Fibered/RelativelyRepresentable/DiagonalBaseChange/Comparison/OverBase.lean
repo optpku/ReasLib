@@ -9,11 +9,25 @@ module
 import Mathlib.Tactic.CrossRefAttribute
 -- `HasPullbacks` is public because `representableOfProduct` assumes it.
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
-public import ReasLib.CategoryTheory.Fibered.RelativelyRepresentable.DiagonalBaseChange.Comparison.SourceSquare
-public import ReasLib.CategoryTheory.Fibered.RelativelyRepresentable.DiagonalBaseChange.Diagonal
-public import ReasLib.CategoryTheory.Fibered.Representable.Slice
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.Groupoids.UnderlyingFunctorIso
+public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Comparison.Equivalence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import
+  ReasLib.CategoryTheory.Limits.CategoricalPullback.ProductSlice.RightVertical.Diagonal.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Base
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.ProductSlice.RightVertical
 public import ReasLib.CategoryTheory.Functor.OverIso
 
 /-!

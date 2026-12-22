@@ -6,9 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Properties
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Rows.Naturality
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Augmentation
+public import ReasLib.Algebra.Homology.HomologicalComplex.CanonicalRows
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Support
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages.PreservesHomology
+public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale
+public import Mathlib.CategoryTheory.Center.Linear
+public import ReasLib.Algebra.Homology.HomologicalComplex.DoubleComplex.PreservesHomology
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages
 
 /-!
 # Functorial row homology of Cartan--Eilenberg resolutions

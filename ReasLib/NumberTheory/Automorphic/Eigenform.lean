@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 
 /-! Hecke eigenvalue systems attached to unramified forms. -/
 

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.MappingCone.Bounded
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
 public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
 
 @[expose] public section

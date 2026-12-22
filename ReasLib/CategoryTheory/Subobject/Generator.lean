@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Abelian.Subobject
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 public import ReasLib.CategoryTheory.Generator.Subobject
-public import ReasLib.Order.Set.CardinalChain
+public import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

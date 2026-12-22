@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Category.Grp.Zero
-public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Adjunction
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 
 /-!
 # Restriction to objects for abelian presheaves

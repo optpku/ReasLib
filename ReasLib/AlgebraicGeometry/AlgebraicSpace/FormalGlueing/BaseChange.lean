@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FormalGlueing.Square
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
 
 /-! # Base change of closed complements and formal-glueing squares -/
 

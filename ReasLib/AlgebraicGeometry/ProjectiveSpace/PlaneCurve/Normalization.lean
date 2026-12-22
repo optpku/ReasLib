@@ -8,8 +8,13 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Normal
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Normalization.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.Objects
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus

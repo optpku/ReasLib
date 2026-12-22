@@ -10,7 +10,11 @@ public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Sites.Over.Adjunction
 

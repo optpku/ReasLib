@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Ideal.Pointwise
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Invariant.FixedPoints.Charpoly
-public import ReasLib.RingTheory.Invariant.Quotient
+public import ReasLib.RingTheory.Invariant.Ideal
 public import ReasLib.RingTheory.RingHom.ShiftPower
 
 @[expose] public section

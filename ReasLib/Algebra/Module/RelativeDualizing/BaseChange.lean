@@ -8,7 +8,10 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.LinearAlgebra.Dual.BaseChange
-public import ReasLib.Algebra.Module.RelativeDualizing
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
+public import ReasLib.LinearAlgebra.TensorProduct.RightModule
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
 
 /-!
 # The algebra map for base change of a finite model
@@ -23,7 +26,7 @@ algebra structure over `B ⊗[R] C'`.
 @[expose] public section
 
 open AlgebraicGeometry
-open scoped Algebra.DualModule TensorProduct TensorProduct.Right
+open scoped TensorProduct TensorProduct.Right
 
 universe u v
 

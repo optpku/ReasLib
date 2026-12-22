@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Shift.Adjunction
-public import ReasLib.CategoryTheory.Adjunction.Linear
+public import Mathlib.CategoryTheory.Adjunction.Additive
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

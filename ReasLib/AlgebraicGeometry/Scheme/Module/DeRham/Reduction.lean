@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Terms
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 
 /-!
 # Coefficient maps for de Rham reduction

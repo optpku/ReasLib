@@ -9,10 +9,14 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.LinearAlgebra.Quotient.Defs
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Stalk.Nagata
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Stalk.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Stalk.Quotient
 public import ReasLib.RingTheory.AdicCompletion.AlgebraMap
-public import ReasLib.RingTheory.Normalization.BaseChange.Henselian
+public import ReasLib.RingTheory.Henselian.Henselization
+public import ReasLib.RingTheory.Henselian.StrictHenselization
+public import ReasLib.RingTheory.Normalization.Basic
 
 @[expose] public section
 

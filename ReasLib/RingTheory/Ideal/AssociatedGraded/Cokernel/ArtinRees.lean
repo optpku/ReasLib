@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Filtration.ArtinRees.LinearMap
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Module
+public import Mathlib.Algebra.Module.GradedModule
+public import ReasLib.Algebra.DirectSum.NatToInt
+public import ReasLib.RingTheory.Ideal.AssociatedGraded.StageClass
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

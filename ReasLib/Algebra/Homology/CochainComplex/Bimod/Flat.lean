@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.Bimod.Admissible
+public import ReasLib.Algebra.Homology.CochainComplex.Admissible
+public import ReasLib.CategoryTheory.Monoidal.Bimod.ChangeOfScalars
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -8,7 +8,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
-public import ReasLib.CategoryTheory.Sites.Over.Precoverage
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
 public import ReasLib.CategoryTheory.Sites.Over.Adjunction
 public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
 public import ReasLib.CategoryTheory.Sites.Grothendieck.Fiberwise

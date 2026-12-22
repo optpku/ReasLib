@@ -9,10 +9,14 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude.FlatCokernel
-import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude.FlatRepresentative
+import ReasLib.Algebra.Category.ModuleCat.Flat
+import ReasLib.Algebra.Homology.CochainComplex.Bounded
+import ReasLib.Algebra.Homology.CochainComplex.Cokernel.Opcycles
+import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+import ReasLib.CategoryTheory.Monoidal.Flat.Exact
+import ReasLib.CategoryTheory.DerivedCategory.Monoidal.FlatRepresentative.LowerBounded
 
 /-!
 # Finite flat resolutions of modules

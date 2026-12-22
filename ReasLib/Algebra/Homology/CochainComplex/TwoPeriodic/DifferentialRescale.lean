@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic
-public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale.Linear
+public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale
+public import Mathlib.CategoryTheory.Center.Linear
 
 /-!
 # Scaling Differentials of Two-Periodic Endomorphisms

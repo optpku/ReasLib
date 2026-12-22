@@ -22,7 +22,7 @@ subscheme induces the morphism to `Spec A` defined by the algebra map
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.Scheme.Crystalline CrystallineModuleSheaf
+open CrystallineModuleSheaf
 
 universe u
 

@@ -8,7 +8,9 @@ module
 
 public import ReasLib.CategoryTheory.Filtration.Projective
 public import ReasLib.CategoryTheory.Filtration.Finite
-public import ReasLib.CategoryTheory.Filtration.FiniteBiproduct
+public import ReasLib.CategoryTheory.Filtration.Biproduct
+public import ReasLib.CategoryTheory.Filtration.FinitePreadditive
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.Abelian.Basic
 
 /-!

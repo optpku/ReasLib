@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import Mathlib.RingTheory.Ideal.Height
 public import Mathlib.RingTheory.KrullDimension.Module
 public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import ReasLib.RingTheory.Depth.Equiv
+public import ReasLib.RingTheory.Depth
 
 @[expose] public section
 

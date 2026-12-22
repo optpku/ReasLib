@@ -8,7 +8,11 @@ module
 
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.StrongTrans.Category
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.PointwiseEquivalence.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Calculus.Composition
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import
+  ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.PointwiseEquivalence.Components
 
 /-!
 # Associativity coherence for pseudofunctor composition

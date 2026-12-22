@@ -7,7 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.SliceSection
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Identity
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Basic arbitrary-slice computations for cartesian Yoneda evaluation

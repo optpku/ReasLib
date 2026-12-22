@@ -8,7 +8,10 @@ module
 
 public import Mathlib.Order.Lattice.Nat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Acyclicity
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Acyclicity
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology.MayerVietoris
 import Mathlib.Tactic.CrossRefAttribute
 

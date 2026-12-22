@@ -7,8 +7,23 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Noetherian.Defs
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.FlatOver.Locus
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Coherent.Category
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Square
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Spec.IdealSubobject
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.FieldPoints

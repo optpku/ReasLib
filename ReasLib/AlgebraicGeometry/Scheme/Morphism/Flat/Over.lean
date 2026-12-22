@@ -8,7 +8,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Epi
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
 /-!

@@ -11,13 +11,15 @@ public import Mathlib.FieldTheory.Galois.GaloisClosure
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import ReasLib.FieldTheory.Galois.IntegralClosure.ResidueField
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.RingTheory.Invariant.Profinite
+public import ReasLib.FieldTheory.Galois.KrullTopology
+public import Mathlib.RingTheory.Invariant.Galois
+public import ReasLib.Algebra.Group.Action.Stabilizer
+public import ReasLib.RingTheory.LocalRing.ResidueField.LiesOver
 public import ReasLib.FieldTheory.Galois.IntegralClosure.Tame
 public import ReasLib.FieldTheory.Galois.IntegralClosure.Tower
-public import ReasLib.FieldTheory.Galois.IntegralClosure.Tower.ResidueField
 public import ReasLib.RingTheory.Ideal.Inertia
-public import ReasLib.RingTheory.Invariant.ResidueField.RootsOfUnity
-public import ReasLib.RingTheory.RootsOfUnity.Limit
 public import ReasLib.Topology.Algebra.OpenNormalSubgroup
 
 /-!
@@ -37,7 +39,7 @@ orders of the finite tame quotients.
 @[expose] public section
 
 open scoped Pointwise
-open Ideal IsLocalRing Ideal.ResidueField.Invariant
+open Ideal IsLocalRing
 
 universe u v w
 

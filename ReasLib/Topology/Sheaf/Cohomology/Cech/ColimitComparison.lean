@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Topology.Presheaf.Cech.Colimit
-public import ReasLib.Topology.Sheaf.Cohomology.Bridge
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.Topology.Sheaves.Flasque
+public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

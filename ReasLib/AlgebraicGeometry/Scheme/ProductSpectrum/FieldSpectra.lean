@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Comma.Over.Mono
+public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.ProductSpectrum
 public import Mathlib.CategoryTheory.Subobject.Basic
 import Mathlib.Tactic.CrossRefAttribute

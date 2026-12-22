@@ -15,7 +15,6 @@ public import Mathlib.CategoryTheory.Abelian.LeftDerived
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
 public import Mathlib.RepresentationTheory.Rep.Iso
 public import ReasLib.RepresentationTheory.Coinvariants.Complex
-public import ReasLib.RepresentationTheory.Coinvariants.Functor
 public import ReasLib.RepresentationTheory.MonoidAlgebra.Trivial
 
 /-!

@@ -7,7 +7,12 @@ Authors: Chenyi Li
 /- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
 module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
-public import ReasLib.Analysis.Convex.Subdifferential.Sum
+public import ReasLib.Analysis.Convex.DirectionalDerivative
+public import ReasLib.Analysis.Convex.PartialInfimum
+public import ReasLib.Analysis.Convex.NormalCone
+public import ReasLib.Analysis.Convex.StrongDualSubdifferential
+public import ReasLib.Analysis.Convex.Subdifferential.DirectionalDerivative
+public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.Subdifferential.SupportContinuous
 
 /-!

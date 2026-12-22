@@ -8,7 +8,7 @@ module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Left.FullSubcategory
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
 
 @[expose] public section
 

@@ -16,7 +16,8 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import ReasLib.Algebra.Category.CommAlgCat.Module
 public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
 public import ReasLib.RingTheory.AdicCompletion.InverseSystem
-public import ReasLib.Algebra.Category.CommAlgCat.TopologicallyFiniteType.AdicSystem
+public import ReasLib.Algebra.Category.CommAlgCat.AdicQuotient
+public import ReasLib.Algebra.Category.CommAlgCat.TopologicallyFiniteType
 
 /-!
 # Inverse limits of finite-type adic algebra systems

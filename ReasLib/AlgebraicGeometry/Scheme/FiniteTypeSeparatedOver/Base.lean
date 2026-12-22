@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeOver.Base
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeOver
 
 /-!
 # Forgetting separatedness over a Noetherian base

@@ -8,10 +8,22 @@ module
 
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.LocalGeneration
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Subobject
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import Mathlib.AlgebraicGeometry.Modules.Presheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SectionsWithSupport
 

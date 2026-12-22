@@ -7,9 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.Equiv
-public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.DeltaOne.Comparison
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Cotensor.Base
 public import ReasLib.AlgebraicTopology.SimplicialSet.StdSimplexOne
-public import ReasLib.Algebra.Homology.Homotopy.Equiv
+public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import Mathlib.Tactic.CrossRefAttribute

@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
+public import ReasLib.CategoryTheory.Limits.ChangeOfIndex
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

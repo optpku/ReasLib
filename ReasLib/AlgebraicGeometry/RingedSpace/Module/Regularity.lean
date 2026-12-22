@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OverSections
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.IdealStalk
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
 public import ReasLib.AlgebraicGeometry.RingedSpace.SectionSequence.Regularity
 

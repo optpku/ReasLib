@@ -6,9 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Category.LCCat.Limits
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.FullSubcategory
+public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
+public import ReasLib.Topology.Category.LCCat.Objects
 public import ReasLib.CategoryTheory.Sites.Family.BaseChange
-public import ReasLib.CategoryTheory.MorphismProperty.Limits
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Tactic.CrossRefAttribute
 

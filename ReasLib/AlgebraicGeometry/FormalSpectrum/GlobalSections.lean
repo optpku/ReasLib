@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.StructureSheaf
+public import Mathlib.AlgebraicGeometry.Spec
+public import ReasLib.AlgebraicGeometry.LocallyTopologicallyRingedSpace
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.OpenPrime
+public import ReasLib.RingTheory.Topology.Adic.Complete
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.Algebra.Ring.Ideal
 

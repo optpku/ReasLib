@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
-public import ReasLib.CategoryTheory.Sites.Pullback.FiniteConnectedLimits
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 

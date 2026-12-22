@@ -6,7 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.LocalCohomology.MittagLeffler
+public import Mathlib.Algebra.Homology.LocalCohomology
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import Mathlib.Algebra.Category.ModuleCat.Subobject
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Presentation
+public import ReasLib.CategoryTheory.InverseSystem.Sequential.FGModuleCat
 public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Diagram
 
 /-!

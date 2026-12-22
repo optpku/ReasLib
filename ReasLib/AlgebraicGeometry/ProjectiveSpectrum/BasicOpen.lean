@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Map
-public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Module
+public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Away.Module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.StandardOpenCover
 
 /-!

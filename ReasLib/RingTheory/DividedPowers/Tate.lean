@@ -9,8 +9,7 @@ module
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.ChainAlgebra
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Free
+public import Mathlib.RingTheory.DividedPowers.Basic
 
 /-!
 # Tate resolutions

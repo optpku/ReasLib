@@ -10,7 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.LinearSystem
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.OverSpec
 
 /-!
 # Vanishing sections of ample modules

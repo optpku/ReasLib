@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.PolynomialSite.StandardResolution
+public import Mathlib.Algebra.Category.CommAlgCat.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import ReasLib.AlgebraicTopology.SimplicialObject.PolynomialAugmentation
 public import Mathlib.Data.List.TFAE
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv

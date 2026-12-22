@@ -6,12 +6,25 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.TangentSpace
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger.Types
+public import Mathlib.CategoryTheory.Elements
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Scheme
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.DualNumber
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.RimSchlessinger
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Local
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.Objects
 
 /-!
 # Tangent spaces of Type-valued functors on locally Noetherian schemes

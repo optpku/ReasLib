@@ -5,7 +5,7 @@ Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui
 -/
 import ReasLib.MeasureTheory.Integral.CoordinateAverage
 import ReasLib.StatisticalLearning.GaussianLSI.SubAddEnt.Decomposition
-import ReasLib.StatisticalLearning.GaussianLSI.DualEntApp
+import ReasLib.Probability.Entropy.Duality
 
 /-!
 # Tensorization of function entropy

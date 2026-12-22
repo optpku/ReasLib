@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Triangulated.TStructure.TruncGE.Sequence.Functoriality
+public import ReasLib.CategoryTheory.Triangulated.TStructure.TruncGE.Sequence
 
 @[expose] public section
 

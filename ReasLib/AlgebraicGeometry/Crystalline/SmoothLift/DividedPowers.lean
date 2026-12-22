@@ -11,7 +11,6 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.RingTheory.DividedPowers.Extension.Construction
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Crystalline.Object
-public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 
 /-!

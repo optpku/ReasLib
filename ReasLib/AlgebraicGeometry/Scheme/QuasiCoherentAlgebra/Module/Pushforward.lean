@@ -8,7 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Module
-public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSpace.Definition
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
 /-!

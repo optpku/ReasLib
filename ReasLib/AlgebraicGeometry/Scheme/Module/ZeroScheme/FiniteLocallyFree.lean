@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme

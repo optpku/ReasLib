@@ -8,7 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Small
 public import ReasLib.CategoryTheory.Sites.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.MayerVietoris
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts

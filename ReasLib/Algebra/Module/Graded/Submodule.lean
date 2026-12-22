@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Module.Graded.Action
+public import Mathlib.Algebra.GradedMulAction
 
 /-!
 # Internally graded homogeneous submodules

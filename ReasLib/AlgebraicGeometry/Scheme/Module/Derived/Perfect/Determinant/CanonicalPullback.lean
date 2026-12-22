@@ -6,9 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Functor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.AffineRestriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Sections.AffineBaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Basis.SectionFamilies
 
 /-!
@@ -31,7 +32,7 @@ universe u
 
 namespace ActualDeterminantPullback
 
-open ActualAffineRestriction ActualGlobalDeterminant
+open ActualAffineRestriction
 
 variable {X Y : Scheme.{u}}
 

@@ -8,7 +8,19 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantSpectrum.FiniteLocallyFree
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.RingTheory.Algebra.TensorProduct.RingHom
+import ReasLib.Algebra.Amitsur.Complex
+import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
+public import ReasLib.LinearAlgebra.Determinant.Projective
+public import ReasLib.RingTheory.Flatness.LocallyFree.Finite
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.FiniteLocallyFree
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantBaseChange
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
+public import ReasLib.RingTheory.RingHom.ShiftPower
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.SingletonCover
 
 /-!

@@ -9,12 +9,11 @@ module
 public import ReasLib.CategoryTheory.Sites.Cech.Total
 public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Bifunctor
 public import ReasLib.Algebra.Homology.Embedding.Bifunctor
-public import ReasLib.Algebra.Homology.Embedding.UpNatMonoidal
+public import ReasLib.Algebra.Homology.ComplexShapeSigns.Nat
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Cech
 public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.Algebra.Homology.Monoidal
 public import ReasLib.AlgebraicTopology.SimplexCategory.FrontBack
-public import ReasLib.Algebra.Homology.ComplexShapeSigns.Nat
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

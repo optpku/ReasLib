@@ -10,8 +10,10 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.CategoryTheory.IsomorphismClasses
-public import ReasLib.Algebra.Module.Graded.Shift.NatInt
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
+public import ReasLib.Algebra.Module.Graded.Shift
+public import ReasLib.Algebra.Module.Graded.NatToInt
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated
 public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace.Projectivization
 

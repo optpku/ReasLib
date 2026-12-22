@@ -8,7 +8,8 @@ module
 
 public import ReasLib.FieldTheory.Complex
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Quotient
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Sheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-! # A finite origin morphism with a nonrepresentable finite-part sheaf -/
 

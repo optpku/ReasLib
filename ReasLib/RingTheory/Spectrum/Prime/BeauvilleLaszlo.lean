@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
-public import ReasLib.RingTheory.AdicCompletion.Principal
+public import ReasLib.Algebra.Module.IdealPower.Predicate
+public import ReasLib.RingTheory.AdicCompletion.Congruence
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

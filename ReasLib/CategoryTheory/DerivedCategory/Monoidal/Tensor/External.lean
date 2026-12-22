@@ -6,7 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Presheaf.Tensor
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Abelian
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
+public import Mathlib.CategoryTheory.GradedObject.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Basic
+public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.CategoryTheory.Sites.Presheaf.InverseImage
 public import ReasLib.CategoryTheory.Monoidal.ExternalProduct.Presheaf
 import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor

@@ -10,12 +10,12 @@ public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.MeromorphicSection
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings.Stalk
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FunctionField
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.Topology.Presheaf.Localization
 public import ReasLib.Topology.Sheaves.Skyscraper
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
-public import Mathlib.AlgebraicGeometry.FunctionField
-public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
 /-!

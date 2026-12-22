@@ -24,7 +24,6 @@ import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Abel

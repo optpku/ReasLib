@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.LocalizedModule.Finite
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
+public import Mathlib.Algebra.Module.LocalizedModule.Away
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import ReasLib.RingTheory.Sequence.QuasiRegular.Basic
 
 /-!

@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Filtered.Antisymmetrization.Basic
+import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.Order.Category.PartOrd
 public import Mathlib.CategoryTheory.Opposites
 public import Mathlib.CategoryTheory.Thin
 

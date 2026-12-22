@@ -7,11 +7,17 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.Presheaf
-public import ReasLib.CategoryTheory.Fibered.Presheaf.FiberwiseColimit.LowerShriek
+public import ReasLib.CategoryTheory.Fibered.Presheaf.FiberwiseColimit.Adjunction
+public import Mathlib.CategoryTheory.Sites.Sheafification
+public import ReasLib.CategoryTheory.Fibered.InheritedPrecoverage.Basic
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.CategoryHomology.Bar
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
 public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

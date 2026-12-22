@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard.MorphismProperty
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Parasitic
 public import ReasLib.CategoryTheory.Sites.Cech.Cofinal

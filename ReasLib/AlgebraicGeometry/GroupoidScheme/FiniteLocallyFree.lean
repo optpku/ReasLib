@@ -9,7 +9,10 @@ module
 public import Mathlib.Data.PNat.Basic
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Finite
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Saturation
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Point
+public import ReasLib.Topology.CompactOpen.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations

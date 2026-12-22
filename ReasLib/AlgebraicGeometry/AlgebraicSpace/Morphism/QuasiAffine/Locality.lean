@@ -9,7 +9,7 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.QuasiAffine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import Mathlib.Data.List.TFAE
 
 /-!

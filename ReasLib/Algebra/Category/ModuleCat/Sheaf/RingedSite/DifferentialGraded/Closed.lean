@@ -9,8 +9,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntClosed
 public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Colimit
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Complex.Monoidal
+public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

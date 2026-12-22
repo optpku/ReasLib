@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Sites.Etale
-public import ReasLib.RingTheory.RingHom.FaithfullyFlat.Noetherian
+public import Mathlib.RingTheory.Finiteness.Descent
 
 /-!
 # Noetherian stalks at specializations of image points

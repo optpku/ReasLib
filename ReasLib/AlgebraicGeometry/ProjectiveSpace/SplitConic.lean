@@ -14,7 +14,9 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ExceptionalCurve.Contraction
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
 
 /-!
 # Coordinates for a split conic degeneration

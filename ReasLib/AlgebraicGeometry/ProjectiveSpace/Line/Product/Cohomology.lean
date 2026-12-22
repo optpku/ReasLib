@@ -8,8 +8,11 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Kunneth
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
 /-!
 # Cohomology of twists on a product of projective lines

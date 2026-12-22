@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomologicalComplex.Flat.Isomorphism
-public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat.Isomorphism
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict
-public import ReasLib.Algebra.Category.Ring.Sheaf.LocallySurjective
+public import ReasLib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Pushforward
 
 /-!

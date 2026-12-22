@@ -17,7 +17,11 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.CategoryTheory.Functor.FreeAbelian
 public import ReasLib.CategoryTheory.Sites.Sheafification.FreeAbelian
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Hom
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.AffineIndEtaleTopos
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint
+public import ReasLib.CategoryTheory.Sites.WeaklyContractible
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.AffineIndEtaleComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.AffineIndEtaleClosedImmersion
 
 /-!
 # Lower shriek along an affine closed immersion

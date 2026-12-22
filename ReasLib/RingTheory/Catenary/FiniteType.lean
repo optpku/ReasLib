@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Catenary.Localization
+public import Mathlib.RingTheory.Localization.Basic
+public import ReasLib.RingTheory.Catenary.Universally
 public import ReasLib.RingTheory.EssentialFiniteness.Basic
 
 @[expose] public section

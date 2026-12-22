@@ -8,7 +8,8 @@ module
 
 public import ReasLib.RingTheory.MvPolynomial.TensorPower
 public import ReasLib.RingTheory.AdicCompletion.Nat
-public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
+public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
+public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-!

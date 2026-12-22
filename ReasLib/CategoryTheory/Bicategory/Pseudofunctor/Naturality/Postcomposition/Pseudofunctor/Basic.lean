@@ -8,7 +8,7 @@ module
 
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.StrongTrans.Category
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Postcomposition.Hom
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Postcomposition.StrongTrans
 
 /-!
 # The postcomposition pseudofunctor

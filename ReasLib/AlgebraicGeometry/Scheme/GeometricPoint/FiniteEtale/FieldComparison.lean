@@ -6,7 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Fiber
+public import Mathlib.CategoryTheory.Limits.FintypeCat
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import Mathlib.Data.Fintype.Shrink
+public import ReasLib.CategoryTheory.Galois.Equivalence
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure

@@ -10,8 +10,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.AbelianComparison
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Square
-public import ReasLib.CategoryTheory.Sites.TopologyComparison.Consequences
 
 /-!
 # Bounded-below derived small-étale to ph comparison

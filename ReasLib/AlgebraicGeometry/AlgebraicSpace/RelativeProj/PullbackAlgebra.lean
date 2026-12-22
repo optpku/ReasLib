@@ -10,19 +10,32 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.Quadruple
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Tensor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemePullback
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IdentityChart
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Equivalence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Duality
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.Sites.Representability
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.Quadruple
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.FiniteDegreeCover
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 
 /-! # The graded algebra pulled back from an algebraic space to a scheme -/
 

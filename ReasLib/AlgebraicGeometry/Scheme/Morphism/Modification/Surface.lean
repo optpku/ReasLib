@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Modification
-public import ReasLib.RingTheory.Normal.Local
+public import ReasLib.RingTheory.Normal.Ring
 
 /-!
 # Surface modifications

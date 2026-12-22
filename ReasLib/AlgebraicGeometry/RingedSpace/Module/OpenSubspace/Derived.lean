@@ -7,9 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.TStructure
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.LeftDerived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback

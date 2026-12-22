@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Domain
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 public import Mathlib.Tactic.CrossRefAttribute
 

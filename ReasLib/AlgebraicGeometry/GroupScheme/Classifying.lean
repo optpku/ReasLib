@@ -12,7 +12,19 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.GroupScheme.RepresentableTorsor
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
 public import ReasLib.CategoryTheory.Sites.Torsor.Basic
 
 /-!

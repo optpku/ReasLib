@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.RingTheory.Localization.Algebra
 public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Algebra.Quotient.BaseIdeal
+public import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped
 
 /-!
 # Quotients by ideals in localizations

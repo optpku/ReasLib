@@ -6,10 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.Functor
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Computation
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Quotient
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded.Functor.Composition
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded.Functor.Naturality.Plus
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
 
 @[expose] public section
 

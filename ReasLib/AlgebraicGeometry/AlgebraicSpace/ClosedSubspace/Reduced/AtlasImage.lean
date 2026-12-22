@@ -10,7 +10,7 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.CategoryTheory.Sites.Subsheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-! # Reduced atlas and sheaf image of a closed subset
 

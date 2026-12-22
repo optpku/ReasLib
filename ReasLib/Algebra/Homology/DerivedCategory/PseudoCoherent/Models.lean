@@ -7,8 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded.Termwise.Minus
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Model
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Triangulated
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

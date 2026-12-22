@@ -8,7 +8,7 @@ module
 
 public import ReasLib.CategoryTheory.Fibered.Presheaf
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
-public import ReasLib.CategoryTheory.Fibered.Presheaf.Projective
+public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 public import ReasLib.CategoryTheory.Sites.CategoryHomology.Derived
 public import Mathlib.CategoryTheory.Sites.Abelian
 import Mathlib.Tactic.CrossRefAttribute

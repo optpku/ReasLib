@@ -22,7 +22,7 @@ public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Construction
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
-public import ReasLib.CategoryTheory.Fibered.InGroupoids.Cartesian
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

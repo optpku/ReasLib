@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Lift
-public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Ext
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -7,11 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Specialization
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsPullback.Derived
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import Mathlib.Algebra.Category.Grp.AB
 

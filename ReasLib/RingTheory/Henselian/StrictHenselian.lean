@@ -8,7 +8,6 @@ module
 
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.FieldTheory.IsSepClosed
-public import ReasLib.FieldTheory.IsSepClosed.Equiv
 
 @[expose] public section
 

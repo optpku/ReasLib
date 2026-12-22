@@ -13,7 +13,10 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import ReasLib.Algebra.Category.CommRingCat.IdealPower
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.Flattening
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
 
 /-!

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Associated.Adjunction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Stalk
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.PullbackStalk
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point.Stalk

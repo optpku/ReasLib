@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
-public import ReasLib.CategoryTheory.Adjunction.EpiMono
+public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

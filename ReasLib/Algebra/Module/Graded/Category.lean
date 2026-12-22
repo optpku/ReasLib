@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Module.Equiv.Opposite
 public import Mathlib.Algebra.Module.GradedModule
 public import ReasLib.CategoryTheory.Graded.DegreeZero
-public import ReasLib.Algebra.Module.Graded.HomogeneousMap.Translation
+public import ReasLib.Algebra.Module.Graded.HomogeneousMap
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

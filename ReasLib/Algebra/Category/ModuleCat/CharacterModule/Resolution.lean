@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.CharacterModule.Evaluation
-public import ReasLib.Algebra.Category.ModuleCat.CharacterModule.Functor.MonoEpi
 public import ReasLib.Algebra.Category.ModuleCat.Free.Adjunction
 public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Definition
 import Mathlib.Tactic.CrossRefAttribute

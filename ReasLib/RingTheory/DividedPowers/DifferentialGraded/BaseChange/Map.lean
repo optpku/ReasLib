@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Map
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange.Unit
+public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Semilinear
 
 /-!
 # Functoriality of divided-power chain-DGA base change

@@ -9,10 +9,11 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ClosedSubset.SectionsWithSupport
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

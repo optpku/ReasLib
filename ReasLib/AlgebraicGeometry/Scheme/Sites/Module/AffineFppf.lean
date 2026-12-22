@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AffineOver.Spec
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.TensorComplex
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
+public import Mathlib.Algebra.Homology.Additive
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.Algebra.Category.Grp.Abelian

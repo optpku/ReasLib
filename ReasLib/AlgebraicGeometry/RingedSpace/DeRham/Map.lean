@@ -8,9 +8,11 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham.Map
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite
+public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 public import ReasLib.Topology.Sheaves.Algebraic.DeRham.DirectImage
 public import Mathlib.CategoryTheory.CommSq
 import Mathlib.Tactic.CrossRefAttribute

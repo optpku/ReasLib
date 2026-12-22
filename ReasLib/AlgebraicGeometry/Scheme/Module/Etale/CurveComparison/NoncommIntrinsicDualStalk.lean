@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommFiniteCoefficient
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RootsStalkEvaluation
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearHomStalk
 
 /-!
 # The field map at a geometric point for dual stalks

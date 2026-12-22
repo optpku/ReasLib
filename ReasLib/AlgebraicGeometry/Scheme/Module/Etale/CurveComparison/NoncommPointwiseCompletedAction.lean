@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedRing
+public import ReasLib.RepresentationTheory.CompletedGroupRing.Basic
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 

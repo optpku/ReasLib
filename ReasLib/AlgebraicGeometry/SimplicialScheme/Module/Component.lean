@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.SimplicialScheme.QCoh.Basic
 public import ReasLib.AlgebraicGeometry.SimplicialScheme.Module.LocalPresentation
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 

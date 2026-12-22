@@ -8,7 +8,12 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Action
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Extension
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ScalarDescent

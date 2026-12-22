@@ -6,7 +6,8 @@ Authors: Shangtong Zhang
 import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 
 import ReasLib.Probability.ReinforcementLearning.Defs
-import ReasLib.Probability.ReinforcementLearning.Probability.Kernel.Composition.MapComap
+import ReasLib.Probability.Kernel.History
+import ReasLib.MeasureTheory.Measure.Prod
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Defs
 import ReasLib.Probability.ReinforcementLearning.MeasureTheory.Function.L1Space.Integrable
 

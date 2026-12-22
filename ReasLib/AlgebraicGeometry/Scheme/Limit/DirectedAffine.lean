@@ -8,7 +8,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
-import ReasLib.Topology.Category.TopCat.Limits.Recognition
 
 /-!
 # Explicit affine directed limits

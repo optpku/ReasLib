@@ -10,7 +10,6 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal.Cochain
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor.Monoidal
 public import ReasLib.CategoryTheory.Functor.Derived.TensorComparison
 public import ReasLib.CategoryTheory.Monoidal.Functor.TensorComparison
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction

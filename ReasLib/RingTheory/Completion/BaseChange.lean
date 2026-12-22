@@ -7,8 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
-public import ReasLib.RingTheory.AdicCompletion.Map
-public import ReasLib.RingTheory.Completion.FormallySmoothLift
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.RingTheory.Topology.Adic.Continuity
+public import ReasLib.RingTheory.Completion.LocalRing
+public import ReasLib.FieldTheory.GeometricRegularity
+public import ReasLib.RingTheory.LocalRing.ResidueField.ClosedFiber
+public import ReasLib.RingTheory.RingHom.Fiber.Quotient
+public import ReasLib.RingTheory.Smooth.Adic.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

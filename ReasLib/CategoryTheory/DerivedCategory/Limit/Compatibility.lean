@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle
-public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Presentation.Transport
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Presentation.Iso.Definition
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Presentation.Transport.Property
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

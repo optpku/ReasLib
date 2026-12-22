@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution.ExactMap
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.HigherDirectImage
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Mates

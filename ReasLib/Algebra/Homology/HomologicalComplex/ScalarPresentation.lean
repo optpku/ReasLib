@@ -11,7 +11,8 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.FittingIdeal
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import ReasLib.RingTheory.FittingIdeal.Basic
 
 /-!
 # Scalar presentations attached to differentials

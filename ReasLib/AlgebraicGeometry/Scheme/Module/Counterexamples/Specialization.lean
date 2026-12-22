@@ -9,7 +9,9 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Algebra.Field.ZMod
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.ExtensionByZero.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 
 /-!
 # Extension by zero of `𝒪_{D(2)}` on `Spec ℤ`

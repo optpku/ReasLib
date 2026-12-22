@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Composition
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
 
 /-!
 # Chosen-cleavage reindexing congruence and coherence

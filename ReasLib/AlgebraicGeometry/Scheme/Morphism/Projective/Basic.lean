@@ -6,8 +6,28 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Relative
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Scheme
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
 /-!

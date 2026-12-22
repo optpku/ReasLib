@@ -10,7 +10,7 @@ public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Chain
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.OfPredifferential
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Predifferential
 
 /-!
 # The extension-by-zero model of a nonnegative chain DGA

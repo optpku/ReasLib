@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import ReasLib.Algebra.Homology.ComplexShapeSigns
 public import ReasLib.Algebra.Homology.Embedding.Monoidal
-public import ReasLib.Algebra.Homology.Embedding.TruncLE
+public import Mathlib.Algebra.Homology.Embedding.TruncLE
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

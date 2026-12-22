@@ -10,7 +10,10 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.Topology
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 
 /-! # Finitely presented affine charts for the fppf topology -/
 

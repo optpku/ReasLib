@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Pullback
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
 public import ReasLib.AlgebraicTopology.Cech.Nerve.LowDegree
 public import ReasLib.AlgebraicGeometry.SimplicialScheme.CechNerve
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Nerve

@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.Category
-public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.DerivedCompletion
+public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.Cech
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.RingTheory.Ideal.FiniteGeneration.Family
 
 /-!
 # Local cohomology on derived-complete objects

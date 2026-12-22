@@ -6,12 +6,46 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Maps
-import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.Maps
-public import ReasLib.CategoryTheory.Fibered.Inertia.Projection.Objects.Construction
-public import ReasLib.CategoryTheory.Fibered.Stack.InSetoids
-public import ReasLib.CategoryTheory.Fibered.Stack.Over
-public import ReasLib.CategoryTheory.Fibered.Stack.Prestack
+import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Construction
+import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
+import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+import Mathlib.CategoryTheory.FiberedCategory.Fibered
+import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Map.Construction
+import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+import ReasLib.CategoryTheory.Fibered.Inertia.DiagonalComparison.Comparison.Construction.Basic
+import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Core
+import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Intrinsic
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+import ReasLib.CategoryTheory.Fibered.BasedCategory.Pseudofunctor
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.Inertia.Based.Construction
+public import
+  ReasLib.CategoryTheory.Fibered.Inertia.DiagonalComparison.Comparison.Construction.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Core
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Intrinsic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.InSetoids.Basic
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Elements
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Over
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Reindex
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

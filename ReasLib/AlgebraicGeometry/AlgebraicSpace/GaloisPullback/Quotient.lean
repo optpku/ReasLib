@@ -13,11 +13,15 @@ public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.GroupAction
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.GroupAction
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf
 public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.Representable.Slice.Map
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Representable
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GaloisPullback.Cover
 
 /-!

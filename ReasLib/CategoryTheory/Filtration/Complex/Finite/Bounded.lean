@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.FiniteCategory
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Quotient
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

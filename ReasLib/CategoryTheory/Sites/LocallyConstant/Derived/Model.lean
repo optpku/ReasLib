@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Inclusion
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology.Plus
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology.Minus
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology.Bounded
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Derived
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import Mathlib.RingTheory.Noetherian.Defs

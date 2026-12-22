@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+public import Mathlib.AlgebraicGeometry.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Relative
 

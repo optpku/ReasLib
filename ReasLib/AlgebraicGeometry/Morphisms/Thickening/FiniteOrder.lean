@@ -12,8 +12,11 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import ReasLib.AlgebraicGeometry.Morphisms.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 
 /-!
 # Local quasi-finiteness across finite-order thickenings

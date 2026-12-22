@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pushforward.Composition
-public import ReasLib.AlgebraicGeometry.RingedSpace.SquareZeroExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt
 
 /-!
 # Splittings of first-order thickenings of ringed spaces

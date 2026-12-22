@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.H.Stability
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.H
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
+public import ReasLib.CategoryTheory.Sites.Family.Covering
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Singleton.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
 public import ReasLib.CategoryTheory.Sites.PrecoverageStability
 

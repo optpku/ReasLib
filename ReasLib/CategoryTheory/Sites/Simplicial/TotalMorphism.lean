@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 public import ReasLib.CategoryTheory.Sites.Simplicial.Morphism
-public import ReasLib.CategoryTheory.Sites.Simplicial.Stage
+public import Mathlib.Algebra.Category.Grp.Basic
 
 /-!
 # Total topos morphisms of covariant simplicial sites

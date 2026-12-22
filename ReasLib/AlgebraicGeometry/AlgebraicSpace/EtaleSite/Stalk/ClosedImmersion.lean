@@ -8,7 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.DirectImage
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
 
 /-!
 # Stalk comparison for a closed immersion of algebraic spaces

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Homology.Localization
 public import Mathlib.CategoryTheory.Localization.Monoidal.Braided
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Symmetric
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
 
 /-!
 # Symmetric monoidal homotopy categories of cochain complexes

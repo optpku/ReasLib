@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Derived.Triangulated
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

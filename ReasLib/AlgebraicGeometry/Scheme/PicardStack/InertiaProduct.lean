@@ -7,9 +7,32 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.MultiplicativeGroup
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
-public import ReasLib.CategoryTheory.Fibered.Representable.Stack
-public import ReasLib.CategoryTheory.Fibered.Stack.Inertia.Groupoids.Objects
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Fibered.Setoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Setoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Elements
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Over
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Reindex
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.FiberObject.Basic
+public import ReasLib.CategoryTheory.Fibered.InSets.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.InSets.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Map.Construction
+public import ReasLib.CategoryTheory.Fibered.Stack.Inertia.Basic.Objects
 public import ReasLib.CategoryTheory.Inertia.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.PicardStack
 

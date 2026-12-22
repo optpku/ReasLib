@@ -5,7 +5,6 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomTranspose
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomComplex
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 

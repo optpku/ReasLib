@@ -10,7 +10,6 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.Trace
-public import ReasLib.Algebra.Group.Torsion.Map
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
 public import ReasLib.AlgebraicGeometry.GroupScheme.RationalPoints
 

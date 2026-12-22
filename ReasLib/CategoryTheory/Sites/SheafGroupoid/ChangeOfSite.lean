@@ -6,10 +6,25 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.SheafGroupoid.Quotient
+public import ReasLib.CategoryTheory.Sites.SheafGroupoid
+public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Comparison
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalConditions
+public import ReasLib.CategoryTheory.Sites.TypeSheafification
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.FullSubbicategory
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
 public import ReasLib.CategoryTheory.Fibered.Pushforward.InGroupoids
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Existence
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Stackification
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Map
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Unit
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
 public import Mathlib.CategoryTheory.Localization.Construction
 

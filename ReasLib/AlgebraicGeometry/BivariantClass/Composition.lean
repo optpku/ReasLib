@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.ComponentRestriction
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Reindex
 public import Mathlib.Algebra.DirectSum.Ring
 
 /-!

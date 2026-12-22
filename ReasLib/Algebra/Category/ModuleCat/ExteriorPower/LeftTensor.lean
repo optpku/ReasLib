@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars
-public import ReasLib.LinearAlgebra.ExteriorPower.Exact
+public import ReasLib.LinearAlgebra.ExteriorPower.LeftTensor
 
 /-!
 # Left tensor maps for exterior powers in `ModuleCat`

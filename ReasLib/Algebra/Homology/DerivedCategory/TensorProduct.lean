@@ -15,10 +15,8 @@ public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Model
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Source
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Monoidal
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Closed
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.KFlat
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.KFlat.Closed
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 import Mathlib.Tactic.CrossRefAttribute
 

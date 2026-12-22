@@ -9,8 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.AffineSpace.AdditiveGroup
-public import ReasLib.AlgebraicGeometry.CycleGroup.Point
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Equidimensional
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
+public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Operations
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers
 
 /-!
 # A non-equidimensional relative cycle on the affine line over the affine plane

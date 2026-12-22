@@ -7,10 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AdditiveForget
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.DirectImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.DirectImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.Hom
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 
 /-!
 # Additive comparisons on the étale sites of algebraic spaces
@@ -22,8 +26,7 @@ and compare inverse images on the small and spaces étale sites.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ConcreteCategory AlgebraicGeometry Opposite
-open AlgebraicGeometry.AlgebraicSpace.Thickening
-open Sheaf.InternalModule RingedSite.ToposHom
+open Sheaf.InternalModule
 noncomputable section
 
 universe u

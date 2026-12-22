@@ -9,14 +9,13 @@ module
 
 public import ReasLib.Order.Rearrangement
 public import ReasLib.Analysis.Matrix.Diag
-public import ReasLib.LinearAlgebra.Matrix.Diag
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Order.Monotone.Monovary
 
 public import ReasLib.Analysis.Matrix.Symmetric
-public import ReasLib.LinearAlgebra.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Tactic.Linarith

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Cech.Additive
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+public import ReasLib.CategoryTheory.Sites.Cech.Basic
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.Monoidal
 public import Mathlib.CategoryTheory.Limits.Lattice

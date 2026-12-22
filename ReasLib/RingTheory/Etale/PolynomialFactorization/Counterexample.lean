@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Etale.PolynomialFactorization
+public import Mathlib.RingTheory.Etale.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

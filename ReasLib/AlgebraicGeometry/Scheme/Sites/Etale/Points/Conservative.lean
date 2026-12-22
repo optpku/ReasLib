@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk.Big
-public import ReasLib.CategoryTheory.Sites.Point.Universe
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Small
+public import Mathlib.CategoryTheory.Sites.Point.Map
 public import Mathlib.CategoryTheory.Sites.Point.Conservative
 
 /-!

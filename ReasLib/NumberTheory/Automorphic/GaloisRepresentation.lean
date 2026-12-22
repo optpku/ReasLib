@@ -17,7 +17,9 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Topology.Algebra.IntermediateField
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Frobenius
-public import ReasLib.NumberTheory.Automorphic.UnramifiedHecke
+public import ReasLib.NumberTheory.Automorphic.CuspForm
+public import ReasLib.NumberTheory.Automorphic.Eigenform
+public import ReasLib.NumberTheory.Automorphic.Hecke
 public import ReasLib.RepresentationTheory.Matrix
 
 /-!

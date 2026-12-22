@@ -8,7 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.MorphismProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
 
 /-!
@@ -22,8 +29,6 @@ residue object at a finite-type point.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Functor
-open AlgebraicGeometry.Groupoids
-open AlgebraicGeometry.Groupoids.Hom
 open scoped Bicategory
 
 noncomputable section

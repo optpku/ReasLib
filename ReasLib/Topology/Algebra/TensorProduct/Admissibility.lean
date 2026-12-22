@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.Topology.WeaklyAdmissible
-public import ReasLib.RingTheory.Topology.TopologicalNilradical.Quotient
+public import Mathlib.Topology.Algebra.Ring.Ideal
 public import ReasLib.Topology.Algebra.TensorProduct.CompletedRing
 
 /-!

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ModuleSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 
 /-!

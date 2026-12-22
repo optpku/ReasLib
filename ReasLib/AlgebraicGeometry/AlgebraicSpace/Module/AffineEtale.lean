@@ -11,8 +11,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.CategoryTheory.EssentialImage
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.BaseChange
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AffineStructureSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

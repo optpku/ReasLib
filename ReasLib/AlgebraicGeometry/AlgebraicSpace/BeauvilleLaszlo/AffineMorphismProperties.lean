@@ -11,8 +11,12 @@ public import Mathlib.RingTheory.RingHom.Finite
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.TensorProduct.Maps
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszlo.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszlo
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BeauvilleLaszlo.ModuleCech
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite

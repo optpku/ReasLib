@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.AutEmbedding
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.CategoryTheory.Types.Basic
+public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Connected.TotallyDisconnected

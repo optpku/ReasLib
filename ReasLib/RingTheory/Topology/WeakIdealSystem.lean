@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Topology.WeakIdealBasis
+public import ReasLib.RingTheory.Topology.WeaklyAdmissible
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.WeakIdeal
 
 /-!

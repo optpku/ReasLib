@@ -8,7 +8,6 @@ module
 
 public import ReasLib.Algebra.PolynomialTower
 public import ReasLib.AlgebraicGeometry.RingedSite.PolynomialAugmentation
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfCocontinuous
 public import ReasLib.CategoryTheory.Sites.Chaotic
 
 /-!

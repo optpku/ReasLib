@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
-public import ReasLib.AlgebraicGeometry.RingedSite.Simplicial.Operators
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.LowerShriek
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.Algebra.Category.Module.Internal.ChangeOfRings
+public import ReasLib.CategoryTheory.Sites.Simplicial.MorphismDiagram
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Comparison
 
 /-!

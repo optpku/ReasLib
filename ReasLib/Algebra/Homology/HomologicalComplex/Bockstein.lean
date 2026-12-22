@@ -11,8 +11,9 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.Regular
 public import ReasLib.Algebra.Homology.HomologicalComplex.HomologyMaps
-public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Change
-public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Homology
+public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Homology
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
 public import ReasLib.CategoryTheory.Homology.ShortComplex.Cycles
 public import ReasLib.RingTheory.Ideal.Principal
 

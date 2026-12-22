@@ -9,9 +9,12 @@ module
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Topology.Sets.Compacts
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.FiniteLocallyFree
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Hom
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteKernel
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 
 /-!

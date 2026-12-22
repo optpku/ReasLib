@@ -11,7 +11,6 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProper
 public import ReasLib.CategoryTheory.Fibered.FullSubcategory.Stack
-public import ReasLib.CategoryTheory.Fibered.Stack.Over.Projection
 
 /-!
 # The stack of finite-type algebraic spaces

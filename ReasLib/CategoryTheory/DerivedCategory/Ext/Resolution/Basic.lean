@@ -9,10 +9,16 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
-public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution
-public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.Horseshoe
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
-public import ReasLib.CategoryTheory.Preadditive.HomCongr
 
 @[expose] public section
 

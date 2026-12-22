@@ -11,7 +11,7 @@ public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.Topology.Sheaves.Abelian
 public import ReasLib.Algebra.Category.Ring.Sheaf.Additive
-public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Evaluation
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
 public import ReasLib.AlgebraicGeometry.RingedSpace.Skyscraper
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField

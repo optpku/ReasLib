@@ -7,9 +7,31 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import ReasLib.CategoryTheory.Fibered.InGroupoids.Cartesian
-public import ReasLib.CategoryTheory.Fibered.Stack.Stackification
-public import ReasLib.AlgebraicGeometry.FiniteHilbertStack.Base
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Comparison
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
+public import ReasLib.AlgebraicGeometry.FiniteHilbertStack.Basic
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import ReasLib.AlgebraicGeometry.FreeDimensionalAlgebra.Quotient
 
 /-!
@@ -26,7 +48,6 @@ open CategoryTheory AlgebraicGeometry Opposite Limits CartesianMonoidalCategory
 open AlgebraicGeometry.FiniteHilbertStack
 open AlgebraicGeometry.GroupoidAlgebraicSpace
 open AlgebraicGeometry.GLFixOne
-open Functor.IsFibered.InGroupoids.Stackification
 open Finset
 open scoped AlgebraicGeometry Bicategory
 

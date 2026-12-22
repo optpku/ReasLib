@@ -7,7 +7,9 @@ import ReasLib.MeasureTheory.Measure.CharacteristicFunction
 import ReasLib.Probability.Distributions.RealRademacher
 import ReasLib.Probability.Entropy.Functional
 import ReasLib.StatisticalLearning.GaussianPoincare.TaylorBound
-import ReasLib.StatisticalLearning.GaussianPoincare.LevyContinuity
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+import Mathlib.MeasureTheory.Measure.TightNormed
+import Mathlib.MeasureTheory.Measure.LevyConvergence
 import ReasLib.StatisticalLearning.GaussianLSI.Entropy
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Probability.Distributions.Gaussian.Real

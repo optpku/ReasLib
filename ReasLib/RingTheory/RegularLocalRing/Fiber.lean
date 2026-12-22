@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import ReasLib.RingTheory.KrullDimension.GoingDown
+public import ReasLib.RingTheory.KrullDimension.Fiber
 public import ReasLib.RingTheory.RingHom.Fiber.Quotient
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.LinearProjection
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 

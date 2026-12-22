@@ -6,9 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Transitivity
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Transitivity
+public import ReasLib.Algebra.Homology.CochainComplex.MappingCone.SixTerm
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.SourceChange
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent.InverseImage
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Derivation.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

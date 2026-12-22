@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Kaehler.DeRham.Descent
+public import ReasLib.Algebra.Module.DifferentialOperator.DeRham
+public import ReasLib.LinearAlgebra.Quotient.Descent
+public import Mathlib.RingTheory.Kaehler.Basic
 public import ReasLib.LinearAlgebra.ExteriorPower.Forms
 public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Homology.HomologicalComplex

@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Sheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Iso
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-! # Base change of finite-part sheaves -/

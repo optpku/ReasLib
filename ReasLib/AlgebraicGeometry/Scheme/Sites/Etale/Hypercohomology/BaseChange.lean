@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Hypercohomology.InverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
+public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
 /-!

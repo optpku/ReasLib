@@ -6,10 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.FiniteLimits
-public import ReasLib.CategoryTheory.MorphismProperty.Hypercovering
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Singleton
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Constructors
+public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Covering
 public import ReasLib.CategoryTheory.Sites.MorphismProperty.Covering
 import Mathlib.Tactic.CrossRefAttribute
 

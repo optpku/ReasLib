@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Associativity
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 import Lean
 
 /-! The four specified composition comparisons of the compactification tower.

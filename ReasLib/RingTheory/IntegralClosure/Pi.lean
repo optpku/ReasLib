@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Algebra.Pi
 public import ReasLib.RingTheory.Localization.TotalQuotient
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.Tactic.CrossRefAttribute

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.ExtendNat
+public import Mathlib.Algebra.Homology.CochainComplexPlus
 public import ReasLib.CategoryTheory.Sites.Cohomology.Presheaf.Derived
 public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Cech.Refinement
 

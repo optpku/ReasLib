@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Module.End.Nilpotent
+public import Mathlib.RingTheory.Nilpotent.Basic
 
 /-!
 # Nilpotent Perturbations of Multivariate Polynomial Endomorphisms

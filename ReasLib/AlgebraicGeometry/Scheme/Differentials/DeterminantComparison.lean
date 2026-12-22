@@ -6,16 +6,54 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.ExteriorPower.BaseChange
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
+public import Mathlib.AlgebraicGeometry.Scheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.BaseChange.Derived
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.RingTheory.PicardGroup.Invertible
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Composition
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.BaseChange
+public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Pushout
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 
@@ -44,7 +82,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.RelativeDifferentials
 
-open PerfectDerived.TorNegOneZero.Determinant
 open Scheme.Hom.NaiveCotangent.BaseChange
 
 /-- The canonical comparison between the two iterated pullbacks around a commutative square. -/

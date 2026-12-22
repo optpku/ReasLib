@@ -6,10 +6,21 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DividedPower.ExteriorCalculus
-public import ReasLib.AlgebraicGeometry.Crystalline.FirstOrder
-public import ReasLib.AlgebraicGeometry.Crystalline.SecondOrder
-public import ReasLib.AlgebraicGeometry.Crystalline.Module.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Derivation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DividedPower.DeRham
+public import ReasLib.AlgebraicGeometry.Scheme.DeRham.FormComparison
+public import ReasLib.AlgebraicGeometry.Crystalline.Module
+public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.SquareZeroExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt
+public import ReasLib.RingTheory.DividedPowers.FirstOrder
+public import ReasLib.RingTheory.DividedPowers.BilinearExtension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 

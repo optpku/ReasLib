@@ -6,9 +6,23 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.InternalHom.Bifunctor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
+public import Mathlib.Algebra.Homology.DerivedCategory.Linear
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Comparison
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.Algebra.Homology.CochainComplex.KInjective.FunctorialResolution
+public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Construction
+public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.InternalHom
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Pullback.Monoidal
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom.Complex
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import ReasLib.CategoryTheory.Monoidal.Closed.Source
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 
 /-! # Exact pullback and derived sheaf internal Hom -/
@@ -16,7 +30,7 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open SheafOfModules.RingedSite SheafOfModules.RingedSite.RingedSiteDerived
+open SheafOfModules.RingedSite
 
 noncomputable section
 

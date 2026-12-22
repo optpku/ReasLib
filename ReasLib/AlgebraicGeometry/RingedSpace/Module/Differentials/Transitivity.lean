@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials.Composition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 import Mathlib.Tactic.CrossRefAttribute
 

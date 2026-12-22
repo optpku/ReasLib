@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.Homology.Localization
 public import Mathlib.CategoryTheory.Localization.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Multifunctor
-public import ReasLib.Algebra.Homology.Homotopy.Equiv
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

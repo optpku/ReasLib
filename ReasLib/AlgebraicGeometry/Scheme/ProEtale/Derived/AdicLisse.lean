@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.Connected.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Constructible
+public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.ProEtaleComparison
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.DerivedAdicSheaf
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Monoidal
 

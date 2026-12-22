@@ -8,7 +8,10 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.CategoryTheory.Localization.Monoidal.Braided
-public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso.Monoidal
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat
+public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
 
 /-!
 # Derived tensor products from K-flat localization

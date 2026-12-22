@@ -10,7 +10,7 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.OrderOfVanishing.Basic
 public import ReasLib.RingTheory.KrullDimension.HeightOne
-public import ReasLib.RingTheory.LocalRing.TameSymbol.TotalFractionRing
+public import ReasLib.RingTheory.LocalRing.TameSymbol.TotalFractionRing.Factorization
 
 @[expose] public section
 

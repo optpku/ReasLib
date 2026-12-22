@@ -12,8 +12,7 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.LocalTarget
 public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.Ideal.MinimalPrime.Flat
-public import ReasLib.RingTheory.Spectrum.Prime.TensorProduct
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import ReasLib.RingTheory.Localization.AtPrime.LocalTarget
 
 /-!

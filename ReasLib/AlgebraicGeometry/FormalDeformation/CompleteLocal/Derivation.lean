@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.Derivation.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroMap
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZero
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.ResidueMap
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber

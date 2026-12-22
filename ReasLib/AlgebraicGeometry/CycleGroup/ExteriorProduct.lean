@@ -7,13 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
-public import ReasLib.AlgebraicGeometry.CycleGroup.Total
+public import Mathlib.Algebra.DirectSum.Basic
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
-public import ReasLib.RingTheory.Catenary.Field
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.RingTheory.Catenary.Universally
 
 /-!
 # Exterior products of cycles over a field

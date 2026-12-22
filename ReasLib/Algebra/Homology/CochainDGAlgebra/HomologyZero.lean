@@ -12,7 +12,6 @@ public import Mathlib.Algebra.Ring.MinimalAxioms
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.Hom
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.Homology
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.Homology.Multiplication
 
 /-!
 # Zeroth Cohomology Algebra of a Cochain DGA

@@ -8,8 +8,11 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import ReasLib.Algebra.Module.Reflexive
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.Algebra.Module.LocalizedModule.AtPrime
 public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 
 /-!
 # A reflexive module over a ring which is not `(S₂)`

@@ -12,7 +12,13 @@ public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint
 public import ReasLib.CategoryTheory.Functor.Derived.Model
 
 /-!

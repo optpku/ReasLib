@@ -11,18 +11,34 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-public import ReasLib.AlgebraicGeometry.CycleGroup
-public import ReasLib.AlgebraicGeometry.CycleGroup.Point
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedCycle
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiberSupportDimension
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.ResidueField
-public import ReasLib.RingTheory.Catenary.DimensionOne
-public import ReasLib.RingTheory.Catenary.Field
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.RingTheory.Catenary.FiniteType
+public import ReasLib.RingTheory.CohenMacaulay.Ring
 
 /-!
 # Specialization of cycles over a discrete valuation ring

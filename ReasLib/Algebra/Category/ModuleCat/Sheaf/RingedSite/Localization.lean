@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.Exact
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.LocalProperties
 import Mathlib.Tactic.CrossRefAttribute
 

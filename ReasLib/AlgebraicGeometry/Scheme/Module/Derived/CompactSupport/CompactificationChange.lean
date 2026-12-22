@@ -6,9 +6,44 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.SourceRestriction
+public import Mathlib.CategoryTheory.Localization.Monoidal.Functor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat.Coproduct
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat.TermwiseFlat
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.Algebra.Homology.BifunctorShift
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
+public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal.Cochain
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Pullback.Monoidal
+public import Mathlib.Topology.Sheaves.CommRingCat
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Bounded.Local
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TorDimension.Morphism
+public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.IdealPowerDuality
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
+public import ReasLib.CategoryTheory.Limits.ChangeOfIndex
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.TensorPresentation
+public import ReasLib.CategoryTheory.Pro.RepresentedHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Compactification
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint.Composition
 
 /-!
 # Common refinements of compactifications
@@ -29,7 +64,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived.CompactSupport
-open Cohomology DeligneSystem
+open DeligneSystem
 variable {k : Type u} [Field k] {X Y U : Scheme.{u}}
 variable [IsNoetherian X] [IsNoetherian Y] [IsNoetherian U]
 variable (f : X ⟶ Y) [IsProper f]
@@ -38,7 +73,7 @@ variable (q : Y ⟶ Spec (CommRingCat.of k)) [IsProper q]
 end AlgebraicGeometry.Scheme.ModuleDerived.CompactSupport
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived.CompactSupport
-open Scheme.Compactification Cohomology DeligneSystem
+open Scheme.Compactification DeligneSystem
 variable {k : Type u} [Field k]
 variable (U : Scheme.FiniteTypeSeparatedOver (Spec (CommRingCat.of k)))
 
@@ -71,7 +106,7 @@ def denseCommonToRight (P Q : Of (Spec (CommRingCat.of k)) U.obj) :
   Functor.Initial.homToLift (DenseOf.inclusion (Spec (CommRingCat.of k)) U.obj)
       (IsCofiltered.min P Q) ≫ IsCofiltered.minToRight P Q
 
-open RingedSpace.ModuleDerived.KFlat CategoryTheory.MonoidalClosed
+open CategoryTheory.MonoidalClosed
 
 variable (U' : Scheme.FiniteTypeSeparatedOver (Spec (CommRingCat.of k)))
 

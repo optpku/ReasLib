@@ -10,7 +10,9 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.Topology.Sheaves.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Sites.Sheaf
-public import ReasLib.CategoryTheory.Sites.EnoughObjects.Presentation
+public import ReasLib.CategoryTheory.Sites.EnoughObjects
+public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable
+import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Cover
 public import ReasLib.CategoryTheory.Sites.FiniteRefinement
 public import ReasLib.CategoryTheory.Sites.FilteredColimit.GlobalSections
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Coproduct

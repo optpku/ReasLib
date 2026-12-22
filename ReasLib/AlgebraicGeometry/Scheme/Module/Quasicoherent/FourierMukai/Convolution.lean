@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.UniversalVanishing
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.ExactAdmissible
 
 /-!
 # The middle projection of a triple fiber product

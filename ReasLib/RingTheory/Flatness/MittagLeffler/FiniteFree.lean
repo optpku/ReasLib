@@ -7,9 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Category.ModuleCat.FiniteFree.FinitePresentation
+public import ReasLib.Algebra.Category.ModuleCat.FiniteFree
 public import ReasLib.RingTheory.Flatness.MittagLeffler.Presentation
-import ReasLib.Algebra.Module.FinitePresentation.Exact
 import ReasLib.LinearAlgebra.TensorProduct.Domination.Surjective
 
 /-!

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Precoverage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fpqc.Stability
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fpqc
 
 /-!
 # Fpqc precoverage on algebraic spaces

@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.RingHom.Flat
-public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.Formal
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.OfModule
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 import Mathlib.Tactic.CrossRefAttribute
 

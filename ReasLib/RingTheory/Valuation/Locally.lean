@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Flat.Localization.AtPrime
-public import ReasLib.RingTheory.Valuation.Characterization
+public import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

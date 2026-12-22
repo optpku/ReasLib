@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Category.Factorisation.Composition
+public import Mathlib.CategoryTheory.Category.Factorisation
 
 @[expose] public section
 

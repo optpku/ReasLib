@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Module.IdealPower.Predicate
-public import ReasLib.RingTheory.AdicCompletion.Evaluation
 
 /-!
 # The adic completion action on ideal-power-torsion modules

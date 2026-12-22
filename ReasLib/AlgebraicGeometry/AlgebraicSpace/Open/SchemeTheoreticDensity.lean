@@ -9,7 +9,7 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import Mathlib.Data.List.TFAE

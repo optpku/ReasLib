@@ -12,7 +12,8 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.RingTheory.Ideal.Pointwise
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Invariant.Quotient
+public import ReasLib.RingTheory.Invariant.FixedPoints
+public import ReasLib.RingTheory.Invariant.Ideal
 
 @[expose] public section
 

@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
-public import ReasLib.CategoryTheory.Adjunction.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
+public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
 import Mathlib.Tactic.CrossRefAttribute
 

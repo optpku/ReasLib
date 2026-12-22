@@ -9,7 +9,6 @@ module
 public import Mathlib.SetTheory.Cardinal.Order
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.Separation.Hausdorff
-public import ReasLib.Topology.Separation.Cardinal
 
 /-!
 # Minimal surjections

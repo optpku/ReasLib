@@ -8,7 +8,8 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import ReasLib.RingTheory.Sequence.Koszul.Homology.First
-public import ReasLib.RingTheory.Sequence.Koszul.Regularity
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

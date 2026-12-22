@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded
-public import ReasLib.Algebra.Homology.CochainComplex.KFlat.ModuleCat.BoundedAbove
+public import Mathlib.Algebra.Category.ModuleCat.AB
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Coefficients

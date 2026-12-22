@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Topos.InternalModule
+public import ReasLib.Algebra.Category.Module.Internal.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.Morphism
+public import Mathlib.Algebra.Homology.Additive
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 
 /-!

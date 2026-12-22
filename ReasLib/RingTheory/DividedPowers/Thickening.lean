@@ -9,7 +9,8 @@ module
 public import Mathlib.RingTheory.DividedPowers.Basic
 public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import ReasLib.RingTheory.DividedPowers.Category.Quotient
+public import ReasLib.RingTheory.DividedPowers.Category
+public import ReasLib.RingTheory.RingHom.Quotient
 
 /-!
 # Divided-power thickenings

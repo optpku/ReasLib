@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import Mathlib.Algebra.Homology.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.RightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.TStructure
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import ReasLib.CategoryTheory.Abelian.Injective.Enough

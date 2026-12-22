@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.Iso
+public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo
 
 /-!
 # Mapping bicategorical arrows

@@ -6,9 +6,37 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FourierMukai.RelativeEquivalence
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.FourierMukai.Restriction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant
+public import ReasLib.AlgebraicGeometry.Scheme.FourierMukai.KernelCategory
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Composition
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Basic
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.CategoryTheory.Functor.FullyFaithful.Target
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent
+public import ReasLib.RingTheory.RingHom.Perfect.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.Comparison
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.RingTheory.PicardGroup.Invertible
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
 /-!
 # Smoothness and properness of Fourier–Mukai objects

@@ -10,7 +10,6 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.LocalRing.Localization
 public import ReasLib.RingTheory.RingHom.AtPrime
 
 @[expose] public section

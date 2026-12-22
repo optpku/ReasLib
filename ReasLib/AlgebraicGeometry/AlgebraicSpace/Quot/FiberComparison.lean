@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 
 /-!
 # Comparison of fibres along a morphism of algebraic spaces

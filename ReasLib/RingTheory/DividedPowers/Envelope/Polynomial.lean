@@ -8,7 +8,7 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import ReasLib.RingTheory.DividedPowers.Polynomial
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+public import ReasLib.RingTheory.DividedPowers.Envelope
 
 /-!
 # Polynomial rings over divided-power envelopes

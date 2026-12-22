@@ -8,7 +8,11 @@ module
 
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Bicategory.Equivalence.OnHom
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Bilimit.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.ObjectProperty
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
 
 /-!
 # Left-leg equivalences and pseudopullback projections

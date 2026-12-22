@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import ReasLib.Algebra.Homology.CochainComplex.Filtration.Truncation
-public import ReasLib.Algebra.Homology.CochainComplex.Filtration.Truncation.Step
+public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.TwoStep
 
 @[expose] public section
 

@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.MeromorphicFunction.Affine
+public import Mathlib.AlgebraicGeometry.Scheme
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction
 
 /-!
 # The complex line with square-zero fibers

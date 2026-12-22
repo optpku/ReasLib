@@ -8,7 +8,12 @@ module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.Topology.Sheaves.Sheafify
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.BaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.ChangeOfPresentation
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict

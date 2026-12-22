@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Projections
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Iso
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Limits.Final

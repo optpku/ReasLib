@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.ClosureShift
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.ObjectProperty.FiniteCoproductClosure
-public import ReasLib.CategoryTheory.Pretriangulated.Extension.Coproduct
+public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
 @[expose] public section
 

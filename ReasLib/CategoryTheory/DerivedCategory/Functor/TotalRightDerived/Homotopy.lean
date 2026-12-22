@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomotopyCategory.Naturality
+public import Mathlib.Algebra.Homology.HomotopyCategory
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Cochain
 public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Right
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived

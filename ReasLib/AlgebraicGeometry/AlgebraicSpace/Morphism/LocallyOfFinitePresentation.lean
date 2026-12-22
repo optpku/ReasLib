@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSquare
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Square
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 

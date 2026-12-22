@@ -15,7 +15,6 @@ public import Mathlib.Data.Finite.Defs
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
-public import ReasLib.AlgebraicGeometry.Crystalline.Thickening
 public import ReasLib.RingTheory.Kaehler.DeRham.PadicPolynomial
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex

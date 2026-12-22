@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
-public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Stability
 public import ReasLib.CategoryTheory.Functor.FullyFaithful.Source
 public import ReasLib.CategoryTheory.Functor.FullyFaithful.Target
 public import Mathlib.Tactic.CrossRefAttribute

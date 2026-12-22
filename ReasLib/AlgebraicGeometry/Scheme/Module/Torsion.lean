@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FunctionField
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Skyscraper
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
 public import Mathlib.Algebra.Module.Torsion.Basic

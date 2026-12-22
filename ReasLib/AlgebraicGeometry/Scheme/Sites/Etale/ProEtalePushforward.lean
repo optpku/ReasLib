@@ -17,9 +17,10 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Square
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.Functor.Exactness.Composition
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ModulePullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProEtaleComparison

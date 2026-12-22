@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Family.Simplicial.HomComplex
-public import ReasLib.CategoryTheory.Sites.Family.Simplicial.Cech
+public import ReasLib.CategoryTheory.Sites.Family.Simplicial.Comparison
 
 /-!
 # Canonical comparison of internal-Hom and Čech complexes

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearSheafHom
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.SiteExtComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Point.FiniteLinearLift

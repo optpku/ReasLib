@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Finiteness
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import ReasLib.Algebra.Module.Length
+public import ReasLib.RingTheory.Ideal.AssociatedGraded.Basic
+public import ReasLib.RingTheory.Ideal.HilbertSamuel
+public import ReasLib.RingTheory.Ideal.OfDefinition
+public import ReasLib.RingTheory.LocalRing.Quotient
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.Polynomial
-public import ReasLib.RingTheory.Polynomial.EventualOrder
+public import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

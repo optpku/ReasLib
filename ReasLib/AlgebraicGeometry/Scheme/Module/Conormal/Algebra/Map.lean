@@ -6,10 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.GradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Algebra
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Algebra.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Functoriality
 
 /-!
 # Pullback maps of conormal algebras

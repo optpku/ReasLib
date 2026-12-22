@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.SerreQuotient
+public import ReasLib.CategoryTheory.Abelian.SerreQuotient
+public import Mathlib.CategoryTheory.Triangulated.Subcategory
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
 /-!

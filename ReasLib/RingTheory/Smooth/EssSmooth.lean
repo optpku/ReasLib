@@ -11,7 +11,9 @@ public import Mathlib.RingTheory.RingHom.Smooth
 public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.RingTheory.Smooth.Flat
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.EssentialFiniteness.RingHom
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import ReasLib.RingTheory.Algebra.TensorProduct.RightMap
+public import ReasLib.RingTheory.EssentialFiniteness.Basic
 
 /-!
 # Essentially smooth algebras

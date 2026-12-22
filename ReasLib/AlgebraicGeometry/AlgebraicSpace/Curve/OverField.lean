@@ -7,7 +7,23 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Category
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.Topology.KrullDimension.Local
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Germ
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
+public import Mathlib.RingTheory.QuasiFinite.Basic
+public import ReasLib.RingTheory.KrullDimension.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Fiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt
+public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.ResidueFieldTrdeg
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProper
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 

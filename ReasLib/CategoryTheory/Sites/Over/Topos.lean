@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
-public import ReasLib.CategoryTheory.Sites.Pullback.FiniteConnectedLimits
+public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
 
 /-!
 # Sheaf functors on slice sites

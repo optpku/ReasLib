@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.CategoryTheory.Fibered.PseudoPullback.CostructuredArrow
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Symmetry.Swap.Construction
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
+
 /-!
 # The pointwise diagram for right Kan base change
 

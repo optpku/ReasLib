@@ -6,15 +6,25 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.InGroupoids
-public import ReasLib.CategoryTheory.Fibered.InGroupoids.Cartesian
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Closure
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Fiber
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Groupoid
-import ReasLib.CategoryTheory.Fibered.PseudoPullback.Cartesian
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Core
+import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Intrinsic
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
 import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids
-import ReasLib.CategoryTheory.Fibered.PseudoPullback.Symmetry.Swap.Computations
-import ReasLib.CategoryTheory.Fibered.PseudoPullback.Symmetry.Swap.Involution
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

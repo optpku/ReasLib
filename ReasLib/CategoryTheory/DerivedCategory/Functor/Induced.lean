@@ -8,9 +8,11 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive.Computation
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

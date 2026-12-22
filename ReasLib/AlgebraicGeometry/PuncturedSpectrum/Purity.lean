@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
 
 /-!
 # Purity for finite étale covers of a punctured spectrum

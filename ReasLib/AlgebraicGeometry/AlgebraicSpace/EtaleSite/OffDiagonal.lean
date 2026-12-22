@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Abelian
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FibrePower.OffDiagonal
+public import Mathlib.Algebra.Group.ULift
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FibrePower
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FreeQuotient
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
 public import ReasLib.RepresentationTheory.PermutationSign
 

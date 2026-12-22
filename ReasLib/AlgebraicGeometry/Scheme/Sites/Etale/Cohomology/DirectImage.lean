@@ -11,7 +11,6 @@ public import ReasLib.CategoryTheory.Sites.HigherDirectImage
 public import ReasLib.CategoryTheory.Sites.Presheaf.InverseImage
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 

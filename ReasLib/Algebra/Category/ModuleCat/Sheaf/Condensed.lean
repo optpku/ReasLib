@@ -20,7 +20,8 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafify
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections
 
 /-!

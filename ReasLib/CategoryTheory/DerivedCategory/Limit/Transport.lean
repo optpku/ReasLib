@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Uniqueness
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle
 public import ReasLib.CategoryTheory.InverseSystem.Milnor.Transport
 public import Mathlib.Tactic.CrossRefAttribute
 

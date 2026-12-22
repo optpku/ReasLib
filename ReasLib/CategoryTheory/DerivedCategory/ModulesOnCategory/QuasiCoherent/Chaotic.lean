@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections.Chaotic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections.BaseChange
+public import ReasLib.Algebra.Category.Ring.Presheaf.Flat
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre.NaturalTransformation
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition.ExactFirst

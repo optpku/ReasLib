@@ -19,7 +19,7 @@ public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.FMap
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 
 /-!
 # Geometric base change on étale sites

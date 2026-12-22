@@ -11,8 +11,8 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.Galois.Notation
 public import Mathlib.FieldTheory.IsSepClosed
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.ConnectedComponents
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.IrreducibleComponents
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
 
 /-!
 # Comparisons between separable-closure base changes

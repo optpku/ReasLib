@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Map.Zero
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Preadditive
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Map
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Basic
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

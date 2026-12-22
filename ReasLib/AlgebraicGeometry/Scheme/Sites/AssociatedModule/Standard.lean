@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Sheafification
 
 /-!
 # Associated modules on the standard scheme sites

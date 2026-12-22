@@ -11,9 +11,14 @@ module
 --   `ObjectProperty.IsClosedUnderEquivalences`.
 -- * `Groupoids.Basic` is public because `toGroupoids` exposes its owner.
 -- * `InSetoids` is public because it supplies the intrinsic projection predicate.
-public import ReasLib.CategoryTheory.Bicategory.Equivalence
+import ReasLib.CategoryTheory.Bicategory.Equivalence.Calculus.Equality
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.OnHom
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.ObjectProperty
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
-public import ReasLib.CategoryTheory.Fibered.InSetoids
+public import ReasLib.CategoryTheory.Fibered.InSetoids.Basic
+public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Comparison
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

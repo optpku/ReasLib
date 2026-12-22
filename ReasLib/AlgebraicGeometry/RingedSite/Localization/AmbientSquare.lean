@@ -6,10 +6,18 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Localization.Ambient
-public import ReasLib.AlgebraicGeometry.RingedSite.Localization.Induced
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Square
-public import ReasLib.CategoryTheory.Sites.BeckChevalley
+public import Mathlib.Algebra.Category.Ring.Limits
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Over.Topos
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
+public import ReasLib.CategoryTheory.Sites.Topos.Composition
+public import Mathlib.CategoryTheory.Comma.LocallySmall
+public import ReasLib.CategoryTheory.Sites.Topos.TwoMorphism
+public import ReasLib.CategoryTheory.Sites.Over.Square
 public import ReasLib.CategoryTheory.Sites.Over.Cocontinuity
 public import Mathlib.CategoryTheory.Adjunction.Mates
 import Mathlib.Tactic.CrossRefAttribute

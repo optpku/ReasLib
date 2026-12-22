@@ -6,8 +6,20 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Restriction
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Associated
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.Module.Internal.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SmallEtaleComparison
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.CategoryTheory.Fibered.Presheaf.Sheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.SmallEtale
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Sheafification.Sites
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasCharts
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous

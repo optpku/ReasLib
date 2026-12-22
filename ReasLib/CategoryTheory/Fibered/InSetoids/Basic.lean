@@ -8,7 +8,8 @@ module
 
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
-public import ReasLib.CategoryTheory.Groupoid.Thin
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.CategoryTheory.Groupoid.Basic
 
 /-!
 # Categories fibred in setoids

@@ -8,7 +8,10 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
-public import ReasLib.LinearAlgebra.Trace.Coinvariants
+public import Mathlib.Algebra.BigOperators.Finprod
+public import ReasLib.LinearAlgebra.Trace.GroupAlgebra
+public import ReasLib.RepresentationTheory.Coinvariants
+public import ReasLib.RepresentationTheory.MonoidAlgebra.Restriction
 
 /-!
 # Coinvariants complexes and their degree-one endomorphisms

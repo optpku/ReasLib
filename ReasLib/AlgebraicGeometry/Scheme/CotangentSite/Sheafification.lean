@@ -9,10 +9,19 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.AffineRealization
-public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Fibered
+public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.FunctionSheaves
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.CategoryTheory.Fibered.InheritedPrecoverage.Basic
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Fibered.InheritedTopology
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 
 /-!
 # Associated structure sheaves of polynomial affine diagrams

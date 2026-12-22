@@ -14,7 +14,15 @@ public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.ZMod.Basic
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.ChosenFppf.TypeConditions
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.RingTheory.Topology.WeaklyAdmissible
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFppf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
+public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Full
 

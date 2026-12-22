@@ -8,11 +8,26 @@ module
 
 public import Mathlib.CategoryTheory.Category.ULift
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import ReasLib.AlgebraicGeometry.FormalDeformation.SmoothCategory
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Versal
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger.FiberIsoClass
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.Tensor
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import Mathlib.CategoryTheory.IsomorphismClasses
+public import Mathlib.CategoryTheory.PUnit
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
+public import Mathlib.CategoryTheory.Elements
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Functor.OfSequence
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
 
 /-!
 # Identity categories and their formal truncation objects

@@ -8,9 +8,13 @@ module
 
 public import Mathlib.CategoryTheory.CommSq
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Support
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.OpenImmersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 
 /-! # Open complements of closed immersions of algebraic spaces -/
 

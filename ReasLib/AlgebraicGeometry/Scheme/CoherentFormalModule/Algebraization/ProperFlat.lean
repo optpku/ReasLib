@@ -10,9 +10,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.Algebra.Module.Flat.Relative
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.ModuleProRealization
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 public import ReasLib.AlgebraicGeometry.Scheme.Depth
 public import ReasLib.AlgebraicGeometry.Scheme.InfinitesimalFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank

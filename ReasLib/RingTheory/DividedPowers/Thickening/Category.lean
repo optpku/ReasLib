@@ -8,7 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import ReasLib.RingTheory.DividedPowers.Category.Quotient
+public import Mathlib.Algebra.Category.Ring.Constructions
+public import ReasLib.RingTheory.DividedPowers.Category
+public import ReasLib.RingTheory.RingHom.Quotient
 public import ReasLib.RingTheory.DividedPowers.Thickening
 
 /-!

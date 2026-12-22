@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
-public import ReasLib.AlgebraicGeometry.GroupScheme.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
 
 /-!
 # Dimensions of abelian varieties

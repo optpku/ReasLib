@@ -6,10 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Bimod.Linear
-public import ReasLib.Algebra.Category.ModuleCat.Bimod.RelativeTensor
+public import ReasLib.Algebra.Category.ModuleCat.Bimod.Equivalence
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
+public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
+public import ReasLib.Algebra.Module.Bimodule.RelativeTensor.Map
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.TensorHom
-public import ReasLib.CategoryTheory.Monoidal.Bimod.Tensor.Linear
+public import ReasLib.CategoryTheory.Monoidal.Bimod.Tensor
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

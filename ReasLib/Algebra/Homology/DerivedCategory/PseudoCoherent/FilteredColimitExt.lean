@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 public import ReasLib.Algebra.Homology.DerivedCategory.Ext.Functor
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Above.Inclusion
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

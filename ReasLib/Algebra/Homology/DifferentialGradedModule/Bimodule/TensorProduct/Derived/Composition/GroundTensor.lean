@@ -7,7 +7,26 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorProduct.Derived.Composition.Basic
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.Hom
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.Algebra.Category.ModuleCat.Transport
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.TensorProduct
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Opposite
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import ReasLib.Algebra.Category.DifferentialGraded.Endomorphism
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorProduct
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
+public import ReasLib.CategoryTheory.Functor.Derived.Composition.Left
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
 
 /-!
 # Ground-Ring Tensor Models for Composed Derived Tensor Functors

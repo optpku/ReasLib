@@ -8,7 +8,13 @@ module
 
 public import Mathlib.Topology.Algebra.Algebra
 public import ReasLib.Topology.Algebra.TensorProduct.CompletedRing
-public import ReasLib.RingTheory.Topology.Noetherian.LocalMorphismProperty
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import ReasLib.RingTheory.Topology.Adic.Complete
+public import ReasLib.RingTheory.Topology.CountablyIndexed
+public import ReasLib.RingTheory.Topology.WeakIdealCompletion
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import ReasLib.RingTheory.Topology.LocalizeSquare
 
 /-!
 # Stability of Noetherian adic morphism properties under completed base change by Q

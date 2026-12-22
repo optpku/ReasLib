@@ -12,14 +12,29 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Curve
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Boundary
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Pullback
 
 /-!
 # A non-killable H¹ class on the projective line

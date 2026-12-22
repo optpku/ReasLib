@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Composition
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
+public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

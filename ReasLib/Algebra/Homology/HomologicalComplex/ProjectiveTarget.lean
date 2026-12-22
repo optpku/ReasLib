@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
-public import ReasLib.Algebra.Homology.HomologicalComplex.Admissible
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import ReasLib.CategoryTheory.Homology.DegreewiseSplit
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
 public import ReasLib.Algebra.Homology.HomologicalComplex.TermwiseSplit
 public import Mathlib.Tactic.CrossRefAttribute
 

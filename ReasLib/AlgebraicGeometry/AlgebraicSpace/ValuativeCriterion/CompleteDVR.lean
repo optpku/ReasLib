@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.ExtensionDense
+public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Dense
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 
 /-!
 # Complete DVR valuative criteria for morphisms of algebraic spaces

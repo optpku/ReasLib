@@ -8,7 +8,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.ENat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
-public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Germ
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 
 /-!
 # Residue field transcendence degree for scheme germ representatives

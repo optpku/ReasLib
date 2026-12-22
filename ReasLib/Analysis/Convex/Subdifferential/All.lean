@@ -6,20 +6,17 @@ Authors: Chenyi Li
 
 module
 
-public import ReasLib.Analysis.Convex.Subdifferential.Affine
-public import ReasLib.Analysis.Convex.Subdifferential.Basic
-public import ReasLib.Analysis.Convex.Subdifferential.Bounded
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousSum
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import ReasLib.Analysis.Convex.Subdifferential.DirectionalDerivative
-public import ReasLib.Analysis.Convex.Subdifferential.Existence
-public import ReasLib.Analysis.Convex.Subdifferential.Gradient
+public import ReasLib.Analysis.Convex.SubdifferentialAffine
+public import ReasLib.Analysis.Convex.SubdifferentialBounded
+public import ReasLib.Analysis.Convex.Subdifferential.ContinuousSum
+public import ReasLib.Analysis.Convex.SubdifferentialGradient
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Abs
 public import ReasLib.Analysis.Convex.Subdifferential.Lipschitz
-public import ReasLib.Analysis.Convex.Subdifferential.Predicate
 public import ReasLib.Analysis.Convex.Subdifferential.Spectral
-public import ReasLib.Analysis.Convex.Subdifferential.Sum
 public import ReasLib.Analysis.Convex.Subdifferential.SupportContinuous
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Calculus
@@ -29,8 +26,6 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.Existence
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProductExistence
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
-public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
-public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 
 /-!
 # Subdifferential calculus

@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 public import Mathlib.Topology.Sheaves.Functors
-public import ReasLib.Topology.Sheaf.Skyscraper
+public import ReasLib.Topology.Sheaves.Skyscraper
 
 /-!
 # The two-closed-points sheaf system

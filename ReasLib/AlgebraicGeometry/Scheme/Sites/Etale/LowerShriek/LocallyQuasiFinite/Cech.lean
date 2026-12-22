@@ -14,7 +14,9 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.Topology.Sets.OpenCover
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite
+public import Mathlib.Algebra.Category.Grp.Colimits
+public import Mathlib.AlgebraicGeometry.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Admissible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.OpenImmersion
 

@@ -7,10 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.RingHom.Fiber.PurelyInseparable
-public import ReasLib.RingTheory.RingHom.ShiftPower.BaseChange
-public import ReasLib.RingTheory.RingHom.ShiftPower.Spectrum.Homeomorph
-public import ReasLib.RingTheory.RingHom.ShiftPower.PowerSurjective
+public import ReasLib.RingTheory.RingHom.ShiftPower
 public import ReasLib.RingTheory.Ideal.LocallyNilpotent
+public import ReasLib.RingTheory.RingHom.PowerImage.Surjective
+public import ReasLib.RingTheory.RingHom.Spectrum.PowerRange
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic

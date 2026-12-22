@@ -12,8 +12,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Topology.LocallyConstant.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Weighting
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Presheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Admissible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
 

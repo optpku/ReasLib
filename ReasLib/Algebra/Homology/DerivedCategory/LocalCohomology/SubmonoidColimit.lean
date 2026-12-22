@@ -10,7 +10,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import ReasLib.Algebra.Group.Submonoid.Divisibility
-public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.SupportRestriction
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Inclusion
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.IdealComplement
 
 /-!

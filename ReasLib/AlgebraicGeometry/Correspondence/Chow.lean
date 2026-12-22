@@ -9,12 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
 public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
-public import ReasLib.AlgebraicGeometry.BivariantClass.Rationalization
-public import ReasLib.AlgebraicGeometry.ChowGroup.ExteriorProduct
-public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
+public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Point
 public import ReasLib.LinearAlgebra.BilinearMap
 

@@ -6,9 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Hom.Determinant.ShortExact
-public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.ModuleEnd
+public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Hom
+public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Determinant
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ThreeByThree
 
 /-!
 # Complementary diagonal two-periodic complexes

@@ -9,7 +9,8 @@ module
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
-public import ReasLib.RingTheory.FormalFiber.FieldProperty
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Basic
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Laws
 
 @[expose] public section
 

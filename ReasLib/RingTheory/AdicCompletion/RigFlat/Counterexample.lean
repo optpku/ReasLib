@@ -9,7 +9,7 @@ module
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Nilpotent.Lemmas
-public import ReasLib.RingTheory.AdicCompletion.AnalyticallyUnramified.Counterexample
+public import ReasLib.RingTheory.AdicCompletion.AnalyticallyUnramified
 public import ReasLib.RingTheory.AdicCompletion.RigFlat
 
 /-!

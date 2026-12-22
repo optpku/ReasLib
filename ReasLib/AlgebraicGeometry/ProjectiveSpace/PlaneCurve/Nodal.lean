@@ -12,7 +12,9 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.PlaneCurve.CanonicalDivisor
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.FieldPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 
 /-!
 # Split nodes on normalized plane curves

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Monoidal.Bimod.Map
+public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import ReasLib.CategoryTheory.Monoidal.Bimod.Module
 import Mathlib.Tactic.CrossRefAttribute
 

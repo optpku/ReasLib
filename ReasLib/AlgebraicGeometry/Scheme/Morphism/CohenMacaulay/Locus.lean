@@ -9,7 +9,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
-public import ReasLib.RingTheory.CohenMacaulay.Fiber.BaseChange
+public import ReasLib.RingTheory.Algebra.TensorProduct.PrimeSpectrum
+public import ReasLib.RingTheory.CohenMacaulay.Fiber.Locus
+public import ReasLib.RingTheory.RingHom.Fiber.BaseChange
 
 /-!
 # The Cohen--Macaulay locus of a scheme morphism

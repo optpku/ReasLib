@@ -7,9 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Grothendieck
-public import ReasLib.CategoryTheory.MorphismProperty.Limits
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Products
-public import ReasLib.CategoryTheory.Limits.Over.Products
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Over
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct
 import Mathlib.Tactic.CrossRefAttribute
 

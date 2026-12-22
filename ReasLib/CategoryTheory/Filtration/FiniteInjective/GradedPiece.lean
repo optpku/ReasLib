@@ -9,8 +9,6 @@ module
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite
 public import ReasLib.CategoryTheory.Filtration.FiniteInjective
 public import ReasLib.CategoryTheory.Filtration.GradedPiece.Comparison
-public import ReasLib.CategoryTheory.Filtration.Map.Preadditive
-public import ReasLib.CategoryTheory.Preadditive.Injective.Split
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.Tactic.CrossRefAttribute
 

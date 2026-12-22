@@ -8,8 +8,12 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OpenSubsetExtensionByInitial
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.Restrict
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.OpenSubsetExtensionByInitial
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OpenSubset
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Restriction
 public import ReasLib.Topology.Sheaves.Ring.Pullback
 import Mathlib.Tactic.CrossRefAttribute

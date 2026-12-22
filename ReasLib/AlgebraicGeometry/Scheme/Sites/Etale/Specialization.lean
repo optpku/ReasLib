@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.StrictHenselianSections
 

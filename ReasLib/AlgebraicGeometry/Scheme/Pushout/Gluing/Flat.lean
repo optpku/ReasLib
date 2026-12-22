@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Over
-public import ReasLib.AlgebraicGeometry.Scheme.Pushout.Gluing.MorphismProperties
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Pushout.Gluing
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 
 /-!

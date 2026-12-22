@@ -7,8 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Domain
-public import ReasLib.CategoryTheory.Localization.Lifting.Computation
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Invariance
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

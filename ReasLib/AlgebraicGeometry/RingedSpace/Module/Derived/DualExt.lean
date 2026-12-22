@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.FiniteFree
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 

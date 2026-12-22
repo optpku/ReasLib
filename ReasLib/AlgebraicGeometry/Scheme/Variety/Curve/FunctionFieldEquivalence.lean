@@ -9,12 +9,13 @@ module
 public import Mathlib.CategoryTheory.Widesubcategory
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Curve.Nonconstant
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.Integral
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.FunctionField
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
 /-!
 # Curve categories for the function-field correspondence

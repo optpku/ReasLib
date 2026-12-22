@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Noetherian.Basic
-public import ReasLib.Algebra.Homology.DerivedCategory.Ext.Linear
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.StageMaps
 import Mathlib.Tactic.CrossRefAttribute
 

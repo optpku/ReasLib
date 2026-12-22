@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Category.Cat.Colimit
-public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Colimit
+public import Mathlib.Algebra.Category.Ring.Colimits
+public import Mathlib.AlgebraicGeometry.Modules.Presheaf
+public import Mathlib.CategoryTheory.Functor.OfSequence
+public import ReasLib.Algebra.CharP.Frobenius
+public import ReasLib.AlgebraicGeometry.Scheme.Characteristic.Prime
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 

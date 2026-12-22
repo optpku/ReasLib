@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
-public import ReasLib.CategoryTheory.Sites.Pullback.FiniteConnectedLimits
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 

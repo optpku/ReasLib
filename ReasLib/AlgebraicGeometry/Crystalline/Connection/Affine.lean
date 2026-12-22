@@ -9,7 +9,18 @@ public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.SquareZero
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
-public import ReasLib.AlgebraicGeometry.Crystalline.Module.Coefficients
+public import ReasLib.AlgebraicGeometry.Crystalline.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.Algebra.Category.CommRingCat.ULift
 
 /-!
 # Square-zero geometry for affine crystalline connections

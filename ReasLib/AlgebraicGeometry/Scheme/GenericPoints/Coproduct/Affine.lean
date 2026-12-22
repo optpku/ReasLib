@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Coproduct.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
 public import ReasLib.RingTheory.Localization.TotalQuotient
 import Mathlib.Tactic.CrossRefAttribute
 

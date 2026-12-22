@@ -6,9 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.BaseChange
-public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.DimensionZero
-public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.GradedCycleClass
+public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Degree
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction

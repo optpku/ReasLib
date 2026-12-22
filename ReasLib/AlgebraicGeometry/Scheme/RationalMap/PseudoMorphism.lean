@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
-public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
 
 /-!
 # Pseudo-partial maps of schemes

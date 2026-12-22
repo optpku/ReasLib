@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Restriction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 
 /-!
 # Ratio opens for twisting sheaves on projective spectra

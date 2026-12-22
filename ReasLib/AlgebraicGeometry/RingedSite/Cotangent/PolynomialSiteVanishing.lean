@@ -9,7 +9,19 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.TensorProduct.Basic
-public import ReasLib.RingTheory.CotangentComplex.AbelianComparison
+public import ReasLib.Algebra.PolynomialSite.AbelianPresheaves
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.Embedding.Extend
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import ReasLib.AlgebraicTopology.SimplicialObject.PolynomialAugmentation
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
+public import ReasLib.CategoryTheory.Functor.Derived.Model
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

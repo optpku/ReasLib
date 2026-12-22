@@ -8,8 +8,22 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.KernelPair
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictionComposition
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 
 /-!
 # The atlas sequence of module pushforwards
@@ -21,7 +35,7 @@ of restrictions computing pushforward of arbitrary structure-sheaf modules.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.Modules CategoryTheory.Limits
+open CategoryTheory.Limits
 
 noncomputable section
 

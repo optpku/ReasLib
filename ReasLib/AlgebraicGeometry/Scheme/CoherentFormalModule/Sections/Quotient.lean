@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections
+public import ReasLib.Algebra.Module.IdealPower.Quotient
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.PullbackSections
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
 public import ReasLib.Algebra.Category.ModuleCat.Topology.Limit
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 

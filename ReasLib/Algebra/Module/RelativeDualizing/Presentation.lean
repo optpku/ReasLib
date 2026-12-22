@@ -6,8 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.RelativeDualizing
-public import ReasLib.Algebra.Module.RelativeDualizing.Comparison
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
+public import ReasLib.LinearAlgebra.TensorProduct.RightModule
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
 public import ReasLib.Algebra.Module.RelativeDualizing.Localization
 public import ReasLib.RingTheory.RingHom.FiniteType.QuasiFinite
 

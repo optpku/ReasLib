@@ -9,9 +9,9 @@ module
 public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Quotient
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.OfPredifferential
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Predifferential
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Scalar
-public import ReasLib.RingTheory.Algebra.Quotient.BaseIdeal
+public import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped
 
 /-!
 # Quotients of augmented chain differential graded algebras

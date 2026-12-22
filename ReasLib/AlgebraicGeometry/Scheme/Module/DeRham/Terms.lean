@@ -6,13 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeZero
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeOne
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 
 /-!
 # Relative de Rham forms over an affine base

@@ -7,8 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Ring.Subring.Intersection
-public import ReasLib.RingTheory.Localization.FractionRing.SubringPair.DimensionOne
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
+public import Mathlib.RingTheory.LocalRing.LocalSubring
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import ReasLib.RingTheory.Localization.FractionRing.SubringPair
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic

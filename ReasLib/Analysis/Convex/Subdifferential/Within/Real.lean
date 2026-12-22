@@ -6,7 +6,7 @@ Authors: Wanyi He, Chenyi Li, Zichen Wang
 /- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
 module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
+public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 
 /-!
 # Whole-space specialization of the within subdifferential

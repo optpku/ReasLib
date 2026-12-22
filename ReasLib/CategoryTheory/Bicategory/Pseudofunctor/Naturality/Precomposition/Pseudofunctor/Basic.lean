@@ -8,7 +8,8 @@ module
 
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.StrongTrans.Category
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Precomposition.Hom
+public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 
 /-!
 # The precomposition pseudofunctor

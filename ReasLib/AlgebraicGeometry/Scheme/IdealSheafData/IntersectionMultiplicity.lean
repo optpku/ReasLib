@@ -9,7 +9,7 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Intersection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Lattice
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular

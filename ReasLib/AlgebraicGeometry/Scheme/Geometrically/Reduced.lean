@@ -10,7 +10,8 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
-public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.Perfect
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 
 /-!
 # Geometrically reduced schemes over a field

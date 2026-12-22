@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.Admissible.Decomposition
-public import ReasLib.CategoryTheory.ObjectProperty.Orthogonal.Retract
+public import ReasLib.CategoryTheory.Pretriangulated.Admissible
+public import ReasLib.CategoryTheory.Pretriangulated.Extension
+public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
+public import Mathlib.CategoryTheory.Triangulated.Orthogonal
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
 public import Mathlib.Tactic.CrossRefAttribute
 

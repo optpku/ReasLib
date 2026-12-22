@@ -13,7 +13,9 @@ public import ReasLib.LinearAlgebra.TensorProduct.Domination
 public import ReasLib.RingTheory.Flatness.MittagLeffler.KernelFactorization.ULift
 public import ReasLib.RingTheory.Flatness.MittagLeffler.TailFactorization
 import ReasLib.LinearAlgebra.TensorProduct.Domination.FinitePresentation
-import ReasLib.LinearAlgebra.TensorProduct.Domination.Pushout
+import ReasLib.Algebra.Category.ModuleCat.PushoutQuotient
+import ReasLib.LinearAlgebra.UniversallyInjective
+import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Criteria
 import Mathlib.CategoryTheory.Presentable.Directed
 
 @[expose] public section

@@ -8,7 +8,9 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Base
 public import ReasLib.AlgebraicGeometry.Crystalline.Object
-public import ReasLib.AlgebraicGeometry.Crystalline.Site
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 

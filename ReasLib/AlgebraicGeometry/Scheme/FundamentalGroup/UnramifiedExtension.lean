@@ -9,7 +9,12 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.IsSepClosed
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Normalization
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.GeometricallyUnibranch
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Local
+public import ReasLib.AlgebraicGeometry.Scheme.Unibranch
+public import ReasLib.RingTheory.RingHom.Local.AtPrime
+public import ReasLib.RingTheory.Unramified.Basic
 
 /-!
 # Unramified extensions of a scheme's function field

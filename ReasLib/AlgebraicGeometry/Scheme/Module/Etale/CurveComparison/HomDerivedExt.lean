@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution
+public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
 /-!

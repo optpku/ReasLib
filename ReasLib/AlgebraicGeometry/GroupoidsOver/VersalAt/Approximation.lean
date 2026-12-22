@@ -7,12 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Versal
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Completion
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.ResiduePredeformation
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Approximation
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Effective
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Completion
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Base
+public import ReasLib.CategoryTheory.Category.ULift
 public import ReasLib.RingTheory.Regular.GRing
 
 /-! # Finite-type versal approximations of formal objects -/

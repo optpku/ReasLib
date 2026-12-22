@@ -13,9 +13,19 @@ public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.Connected.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.UniversalHomeomorphism
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.TopologicalInvariance
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.AffineSpace.SquareMap
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.SquareMorphism
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
 /-!

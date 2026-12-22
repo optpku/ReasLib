@@ -9,7 +9,9 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!

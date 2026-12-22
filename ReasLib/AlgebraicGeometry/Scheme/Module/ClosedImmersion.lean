@@ -9,7 +9,6 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Pushforward
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Scheme
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 
 /-!

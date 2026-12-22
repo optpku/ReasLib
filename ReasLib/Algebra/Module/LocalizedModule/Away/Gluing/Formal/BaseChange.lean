@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange.Square
-public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.Formal.OfModule
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Square
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange
+public import ReasLib.RingTheory.Localization.Away.Map
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.OfModule
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

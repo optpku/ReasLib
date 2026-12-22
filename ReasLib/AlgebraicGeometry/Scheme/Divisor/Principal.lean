@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.OrderOfVanishing
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Weil
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Stalk
-import ReasLib.AlgebraicGeometry.Noetherian.IrreducibleComponents
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

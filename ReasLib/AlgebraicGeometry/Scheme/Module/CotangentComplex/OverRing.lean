@@ -8,7 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Module.CotangentComplex
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.CotangentComplex
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.Functoriality
 

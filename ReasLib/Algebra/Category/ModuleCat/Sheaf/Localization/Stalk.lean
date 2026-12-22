@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.Underlying
-public import ReasLib.CategoryTheory.Sites.Point.Localization.LowerShriek
+public import Mathlib.CategoryTheory.Sites.Point.Over
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

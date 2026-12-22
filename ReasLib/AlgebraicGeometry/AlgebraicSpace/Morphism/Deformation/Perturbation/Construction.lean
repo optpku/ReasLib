@@ -6,11 +6,26 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.Perturbation.Chart
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SquareZeroExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.SquareZeroExtension
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Conormal.SchemeComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AdditiveComparison
+public import ReasLib.LinearAlgebra.TensorProduct.Annihilated
+public import Mathlib.RingTheory.FreeRing
+public import Mathlib.CategoryTheory.Sites.Point.Map
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleAtlasLift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.HomSmall
-public import ReasLib.CategoryTheory.Sites.LocalSectionDescent
 
 /-!
 # Actual perturbations obtained on a common scheme atlas

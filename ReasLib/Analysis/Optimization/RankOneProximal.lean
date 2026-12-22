@@ -7,7 +7,10 @@ Authors: ReasBook Team
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
-public import ReasLib.Analysis.Optimization.ScalarProximal
+public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValue
+public import ReasLib.Optimization.Proximal.Scalar.Cubic
+public import ReasLib.Optimization.Proximal.Scalar.Linear
+public import ReasLib.Optimization.Proximal.Scalar.LogBarrier
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith

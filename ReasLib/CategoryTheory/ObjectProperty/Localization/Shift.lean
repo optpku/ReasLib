@@ -8,8 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Shift
-public import ReasLib.CategoryTheory.MorphismProperty.Shift.InverseImage
+public import Mathlib.CategoryTheory.Shift.Localization
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Computation
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.FullSubcategory
 
 @[expose] public section

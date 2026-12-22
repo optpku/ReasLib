@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.Stalk
-public import ReasLib.RingTheory.CotangentComplex.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
 public import ReasLib.Algebra.Category.CommRingCat.Under.FreeAlgebra
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 import Mathlib.Algebra.Homology.HomologicalComplex

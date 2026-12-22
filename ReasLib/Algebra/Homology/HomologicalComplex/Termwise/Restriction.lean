@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.Algebra.Module.Flat.Relative
-public import ReasLib.Algebra.Homology.HomologicalComplex.Flat.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
 public import ReasLib.Algebra.Homology.HomologicalComplex.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 

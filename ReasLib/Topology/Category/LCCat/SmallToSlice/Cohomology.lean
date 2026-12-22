@@ -6,8 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Category.LCCat.SmallToSlice.Derived
-public import ReasLib.CategoryTheory.Sites.TopologyComparison.Hypercohomology
+public import ReasLib.Topology.Category.LCCat.SmallToSlice.Abelian
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
+public import ReasLib.Topology.Maps.Proper.QuasiProper
+public import ReasLib.Topology.Sheaves.BaseChange
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Derived
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Cohomology
+public import ReasLib.CategoryTheory.DerivedCategory.Preimage.Homology
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

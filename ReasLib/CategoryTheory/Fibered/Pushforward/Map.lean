@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Basic
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import ReasLib.CategoryTheory.Fibered.Pushforward
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

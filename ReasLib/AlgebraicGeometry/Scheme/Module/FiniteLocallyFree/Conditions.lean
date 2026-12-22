@@ -8,8 +8,13 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Flat
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.StalkwiseFree
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiberRank
 
 /-!

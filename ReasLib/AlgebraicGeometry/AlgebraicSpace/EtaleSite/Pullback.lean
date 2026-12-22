@@ -8,8 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import Mathlib.CategoryTheory.Sites.CoverLifting
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 
 /-!

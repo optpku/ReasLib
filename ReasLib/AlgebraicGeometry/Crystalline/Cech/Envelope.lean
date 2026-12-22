@@ -12,7 +12,6 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Polynomial
 public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 
 /-!
 # Reindexing crystalline Čech envelope data

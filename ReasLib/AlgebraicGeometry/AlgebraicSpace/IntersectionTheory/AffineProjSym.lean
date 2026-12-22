@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.QuotientChart
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.CanonicalAlgebra
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Associated.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient
 
 /-! Actual affine Proj(Sym Γ(E)) and its generator-to-O(1) quotient map. -/

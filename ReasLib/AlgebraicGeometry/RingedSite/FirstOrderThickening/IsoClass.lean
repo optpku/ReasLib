@@ -7,10 +7,17 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Torsor.Defs
-public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Difference
-public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Translate
+public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Solution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Derived
+public import ReasLib.CategoryTheory.DerivedCategory.Ext
+public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Functoriality
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.MapObstruction
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Identity
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
+public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Left
 
 /-!
 # Isomorphism classes and translations of fixed square-zero extensions

@@ -10,9 +10,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.SliceSection
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Identity
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Smooth
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Yoneda
 
 /-!

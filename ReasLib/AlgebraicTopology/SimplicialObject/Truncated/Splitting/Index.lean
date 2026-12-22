@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Split
-public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.EpiMono
+public import Mathlib.AlgebraicTopology.SimplexCategory.Truncated
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

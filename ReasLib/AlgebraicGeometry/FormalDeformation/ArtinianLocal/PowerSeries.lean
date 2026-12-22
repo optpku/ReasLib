@@ -12,7 +12,6 @@ public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.PowerSeries.Ideal
 public import ReasLib.AlgebraicGeometry.FormalDeformation.SmallExtension
-public import ReasLib.AlgebraicGeometry.FormalDeformation.EssentialSurjection
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Cotangent
 

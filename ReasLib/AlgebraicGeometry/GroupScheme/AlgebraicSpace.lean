@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization.Tensor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
 /-! # Realization of group schemes as group algebraic spaces -/
 

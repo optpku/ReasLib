@@ -9,7 +9,7 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
 
 /-!
 # Finite parts of morphisms of algebraic spaces

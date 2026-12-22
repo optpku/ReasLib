@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.AdicCompletion.Algebra
-public import ReasLib.RingTheory.AdicCompletion.Finite
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -9,7 +9,8 @@ module
 public import Mathlib.RingTheory.Localization.Module
 public import Mathlib.RingTheory.Spectrum.Prime.Module
 public import ReasLib.LinearAlgebra.TensorProduct.Surjective
-public import ReasLib.RingTheory.Module.Support.Fiber
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

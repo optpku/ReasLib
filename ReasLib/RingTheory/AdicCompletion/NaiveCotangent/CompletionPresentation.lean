@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Noetherian.Defs
-public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType.Noetherian
+public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType
+public import ReasLib.RingTheory.AdicCompletion.Noetherian
 public import ReasLib.RingTheory.AdicCompletion.Polynomial.Evaluation
 public import ReasLib.RingTheory.AdicCompletion.NaiveCotangent
 

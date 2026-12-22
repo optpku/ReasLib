@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Evaluation
+public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Envelope
+public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.RingTheory.Ideal.Prod
 

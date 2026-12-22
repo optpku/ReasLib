@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Functor.OfSequence
-public import ReasLib.Algebra.Homology.ShortComplex.Noetherian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.Noetherian.Basic
 public import ReasLib.Algebra.Module.IdealPower.Submodule
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.CategoryTheory.Pro.Sequential.Isomorphism

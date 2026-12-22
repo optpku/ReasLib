@@ -12,8 +12,6 @@ public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtalePrecoverage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening
 
 /-!
 # Étale-local lifting for smooth morphisms of algebraic spaces

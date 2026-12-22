@@ -11,8 +11,9 @@ public import ReasLib.LinearAlgebra.Exact.DivisionRing
 public import ReasLib.LinearAlgebra.ExteriorPower.Forms
 public import ReasLib.LinearAlgebra.ExteriorPower.LeftTensor
 public import ReasLib.LinearAlgebra.ExteriorPower.RestrictScalars
-public import ReasLib.LinearAlgebra.ExteriorPower.RestrictScalars.Presentation
-public import ReasLib.LinearAlgebra.Matrix.MinorIdeal
+public import ReasLib.LinearAlgebra.TensorPower.Insertion.Exterior
+public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Basic
+public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Operations
 public import ReasLib.LinearAlgebra.Matrix.SmithNormalForm
 public import ReasLib.LinearAlgebra.Matrix.UnimodularRow
 public import ReasLib.LinearAlgebra.LinearMap.CoefficientIdeal
@@ -20,21 +21,15 @@ public import ReasLib.LinearAlgebra.LinearMap.Pullback
 public import ReasLib.LinearAlgebra.PiTensorProduct.RestrictScalars
 public import ReasLib.LinearAlgebra.Quotient.Pair
 public import ReasLib.LinearAlgebra.QuotientByIdeal
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Exact
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Finsupp
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Projective
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Projective.Patching
+import ReasLib.LinearAlgebra.QuotientByIdeal.Endomorphism
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Reduction
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Span
 public import ReasLib.LinearAlgebra.ProductRange
 public import ReasLib.LinearAlgebra.ProductRange.SplittingLocus
 public import ReasLib.LinearAlgebra.RestrictScalars
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Free
 public import ReasLib.LinearAlgebra.TensorPower.Symmetric.LeftTensor
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Map
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Reindex
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.UFin
-public import ReasLib.LinearAlgebra.TensorProduct.PushoutQuotient
+public import ReasLib.Algebra.Category.ModuleCat.PushoutQuotient
 public import ReasLib.LinearAlgebra.TensorProduct.Quotient
 public import ReasLib.LinearAlgebra.TensorProduct.Surjective
 public import ReasLib.LinearAlgebra.Trace.RestrictScalars

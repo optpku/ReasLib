@@ -9,7 +9,6 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.LocalTarget
-public import ReasLib.RingTheory.LocalRing.Localization
 public import ReasLib.RingTheory.RingHom.Local.Map
 
 /-!

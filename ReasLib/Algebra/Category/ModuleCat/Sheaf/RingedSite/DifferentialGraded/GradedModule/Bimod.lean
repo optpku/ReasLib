@@ -6,9 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.Algebra.GradedMonoid
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.GradedModule
-public import ReasLib.CategoryTheory.GradedObject.Monoidal.Colimit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.Algebra
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Component
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.CategoryTheory.GradedObject.Instances
 public import ReasLib.CategoryTheory.Monoidal.Bimod.Module
 import Mathlib.Tactic.CrossRefAttribute
 

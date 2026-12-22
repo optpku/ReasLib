@@ -6,7 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.GlobalFlattening
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.SmallCharts
+public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.Reduction
+public import ReasLib.Algebra.Homology.HomologicalComplex.Bockstein
+public import ReasLib.LinearAlgebra.ProductRange
+public import ReasLib.RingTheory.Flatness.LocallyFree
+public import ReasLib.LinearAlgebra.QuotientByIdeal.Projective
+public import ReasLib.RingTheory.Flatness.LocallyFree.Finite
+public import ReasLib.LinearAlgebra.ProductRange.SplittingLocus
+public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.AlternatingRank
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
+public import ReasLib.Algebra.Homology.HomologicalComplex.Bockstein.Localization
+public import ReasLib.RingTheory.Ideal.Localization
+public import ReasLib.RingTheory.Ideal.Quotient.Prime
 
 /-!
 # The actual clopen rank locus inside the displayed flattening subscheme

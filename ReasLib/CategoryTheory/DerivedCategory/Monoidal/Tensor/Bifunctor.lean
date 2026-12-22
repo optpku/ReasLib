@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal
-public import ReasLib.CategoryTheory.MorphismProperty.Product
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

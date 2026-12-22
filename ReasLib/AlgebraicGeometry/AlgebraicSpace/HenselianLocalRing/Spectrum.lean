@@ -8,11 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.Scheme.Stalk.Henselization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood.Decent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedPoints.Complement
+public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ResidueField
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Extension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
 
 /-!
 # Henselization of a decent algebraic space at a point

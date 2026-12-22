@@ -7,12 +7,21 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Torsion
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import Mathlib.CategoryTheory.Subobject.Limits
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Kernel
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
-public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Sections
-public import ReasLib.CategoryTheory.Functor.OfSequence.Colimit
+public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Quotient
 
 /-!
 # Ideal-power Hom colimits and sections on an open complement

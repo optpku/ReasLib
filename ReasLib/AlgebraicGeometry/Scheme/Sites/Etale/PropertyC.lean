@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.OpenImmersion
-public import ReasLib.CategoryTheory.Sites.DenseSubsite.Reflection
+public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 
 /-!

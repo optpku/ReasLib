@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution.IsoClass
+public import Mathlib.Algebra.Torsor.Defs
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.MapObstruction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
 
 /-!
 # Identity fillings and coefficient transport for compatible automorphisms

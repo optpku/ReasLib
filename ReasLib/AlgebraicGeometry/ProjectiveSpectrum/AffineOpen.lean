@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import ReasLib.RingTheory.MvPolynomial.StandardGrading
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Submodule

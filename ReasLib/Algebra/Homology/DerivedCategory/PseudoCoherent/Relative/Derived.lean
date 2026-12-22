@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Presentation
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

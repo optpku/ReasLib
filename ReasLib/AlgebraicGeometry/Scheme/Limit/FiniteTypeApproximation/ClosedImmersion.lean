@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.ClosedSubscheme
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Factorization
+public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Operations
 
 /-!

@@ -8,7 +8,10 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.RingTheory.LocalRing.Unibranch
-public import ReasLib.RingTheory.LocalRing.Unibranch.Henselization
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import ReasLib.RingTheory.Henselian.Henselization
+public import ReasLib.RingTheory.Henselian.StrictHenselization
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

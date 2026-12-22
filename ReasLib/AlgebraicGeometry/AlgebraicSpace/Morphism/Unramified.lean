@@ -10,7 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyUnramified.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 
 /-!

@@ -9,10 +9,10 @@ module
 public import Mathlib.Data.List.TFAE
 import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 import Mathlib.RingTheory.Flat.Tensor
-public import ReasLib.RingTheory.Flat.Ideal
+public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.RingTheory.Valuation.Locally
-public import ReasLib.RingTheory.WeakDimension
-import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude.Triangulated
+public import ReasLib.Algebra.Category.ModuleCat.FlatResolution
+public import ReasLib.RingTheory.GlobalDimension.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import ReasLib.CategoryTheory.Filtration.Strict.Subquotient
-public import ReasLib.CategoryTheory.Filtration.Strict.Abelian
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

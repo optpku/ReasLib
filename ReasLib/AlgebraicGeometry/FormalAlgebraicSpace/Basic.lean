@@ -17,7 +17,7 @@ public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Order.Directed
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
 /-!

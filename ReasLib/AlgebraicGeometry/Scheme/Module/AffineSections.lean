@@ -7,9 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 public import ReasLib.LinearAlgebra.ExteriorPower.FormWedge
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 

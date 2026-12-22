@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.Int.Range
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Model
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
 public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Basic
 
 /-!

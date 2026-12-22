@@ -6,8 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution
-public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedAbove
+public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedBelow
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

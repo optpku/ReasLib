@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Module.Projective
-public import ReasLib.Algebra.Module.CountablyGenerated.BaseChange
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import ReasLib.Algebra.Module.CountablyGenerated.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

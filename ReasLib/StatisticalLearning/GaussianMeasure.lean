@@ -3,7 +3,15 @@ Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
-import ReasLib.StatisticalLearning.MeasureInfrastructure
+import Mathlib.MeasureTheory.Integral.Layercake
+import Mathlib.Analysis.Calculus.Monotone
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Probability.Moments.Basic
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import ReasLib.Analysis.Real.FiniteSum
+import ReasLib.MeasureTheory.Measure.FinsetSup
+import ReasLib.Probability.Concentration.Chernoff
+import ReasLib.Probability.Concentration.ExpectedMaximum
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Distributions.Gaussian.Multivariate

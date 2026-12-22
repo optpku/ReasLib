@@ -7,13 +7,20 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.CatCommSq
-public import ReasLib.CategoryTheory.Sites.TopologyComparison
+public import Mathlib.CategoryTheory.Sites.Continuous
+public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Over.Topos
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BigTopos
+public import Mathlib.CategoryTheory.Sites.JointlySurjective
+public import Mathlib.CategoryTheory.Sites.MorphismProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IdentityRelocalization
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Ph.Site
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 
 /-!
 # Comparison of ph and étale topoi

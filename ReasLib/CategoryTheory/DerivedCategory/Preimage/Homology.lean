@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
-public import ReasLib.CategoryTheory.DerivedCategory.Truncation.Homology
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

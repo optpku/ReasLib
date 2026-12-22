@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Differentials
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Basic
 
 /-!
 # Maps on relative tangent spaces

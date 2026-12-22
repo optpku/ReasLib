@@ -7,10 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Normal.Components
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Coproduct.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.CompactOpens
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Normalization
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

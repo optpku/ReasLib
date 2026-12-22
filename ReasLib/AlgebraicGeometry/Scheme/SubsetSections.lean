@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.Topology.Opens.SectionComparison
+public import ReasLib.Topology.Opens.Subspace
 public import ReasLib.Topology.Sheaf.CompactOpen.Intersection
 public import ReasLib.Topology.Sheaf.OpenSubset
 

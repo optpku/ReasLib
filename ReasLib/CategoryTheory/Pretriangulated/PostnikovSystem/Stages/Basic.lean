@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Recursive.Computation
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Recursive
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

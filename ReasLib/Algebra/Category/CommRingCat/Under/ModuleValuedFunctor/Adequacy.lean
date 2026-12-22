@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.TensorExtension
+public import Mathlib.Algebra.Category.Ring.Under.Basic
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 
 /-!
 # Adequacy and linear adequacy

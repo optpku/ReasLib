@@ -11,7 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Cones
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import ReasLib.RingTheory.AdicCompletion.Quotient
 public import ReasLib.RingTheory.DividedPowers.Category
-public import ReasLib.RingTheory.DividedPowers.Quotient
+public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
+public import ReasLib.RingTheory.DividedPowers.Extension
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
 @[expose] public section

@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Invertible
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingLocus
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!
 # Nonvanishing Opens of Sections of Invertible Module Sheaves

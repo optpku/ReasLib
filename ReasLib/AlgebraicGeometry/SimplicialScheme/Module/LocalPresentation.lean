@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.SimplicialScheme.QCoh.Basic
+public import ReasLib.AlgebraicGeometry.SimplicialScheme.Zariski
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PullbackMixedUniverse
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.Topology.Category.TopCat.DiagramOpens.Component
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Colimits
 public import Mathlib.CategoryTheory.Sites.Over

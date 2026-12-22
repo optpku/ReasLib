@@ -19,8 +19,9 @@ public import ReasLib.Algebra.Category.CommRingCat.IdealPower
 public import ReasLib.Algebra.Category.ModuleCat.Sequential.Restriction
 public import ReasLib.Algebra.Homology.ChainComplex.FreeResolution
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
-public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Change
-public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Homology
+public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Homology
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
 public import ReasLib.Algebra.Homology.ShortComplex.IdealPower
 public import ReasLib.Algebra.Module.IdealPower.Quotient
 public import ReasLib.Algebra.Module.IdealPower.System

@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Whiskering
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ConstantSections
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Units
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve

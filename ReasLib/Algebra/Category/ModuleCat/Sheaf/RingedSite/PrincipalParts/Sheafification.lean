@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PrincipalParts.BaseChange
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialOperator.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PrincipalParts
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialOperator
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.PrincipalParts.Construction
 
 /-!

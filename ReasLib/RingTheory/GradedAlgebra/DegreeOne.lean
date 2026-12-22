@@ -8,7 +8,10 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.Noetherian
 public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
-public import ReasLib.RingTheory.GradedAlgebra.Irrelevant
+public import Mathlib.RingTheory.GradedAlgebra.FiniteType
+public import Mathlib.RingTheory.GradedAlgebra.Radical
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

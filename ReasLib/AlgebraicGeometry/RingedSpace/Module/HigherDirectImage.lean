@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Abelian.RightDerived
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pushforward.Additive
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Grothendieck
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Flasque
 import Mathlib.Tactic.CrossRefAttribute
 

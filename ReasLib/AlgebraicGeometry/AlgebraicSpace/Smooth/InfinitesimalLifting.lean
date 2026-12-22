@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.Data.List.TFAE
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.RingTheory.RingHom.SmallExtension
 
 /-!

@@ -9,7 +9,10 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import Mathlib.Algebra.Category.Grp.Ulift
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
 
 /-! # Global sections as morphisms from the constant integer sheaf -/
 

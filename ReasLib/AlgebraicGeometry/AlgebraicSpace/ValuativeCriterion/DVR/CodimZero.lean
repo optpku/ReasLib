@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Dimension.LocalRing
+public import ReasLib.Topology.KrullDimension.Local
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.FieldPoints
 
 /-!

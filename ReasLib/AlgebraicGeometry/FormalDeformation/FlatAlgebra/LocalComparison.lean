@@ -6,9 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Product
+public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.AdicCompletion
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Localization
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Henselization.Smooth
+public import Mathlib.RingTheory.Smooth.Locus
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.Henselian.Pair.Category
+public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.DualNumber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.HenselCompletion
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.LocalRing

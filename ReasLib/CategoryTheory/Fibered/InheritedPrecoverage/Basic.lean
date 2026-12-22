@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Pullback.Stability
+public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Pullback.Basic
 public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Property
 
 /-!

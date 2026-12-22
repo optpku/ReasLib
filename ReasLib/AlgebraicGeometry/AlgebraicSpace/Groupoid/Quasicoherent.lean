@@ -9,7 +9,8 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Glueing
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 
 /-!
 # Quasi-coherent modules on groupoids in algebraic spaces

@@ -6,10 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Associated
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
+public import ReasLib.Algebra.Module.Graded.TensorProduct.NatInt
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Sheafification
+public import ReasLib.RingTheory.Localization.TensorProduct
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
-public import ReasLib.Algebra.Module.Graded.Shift.NatInt
 
 /-!
 # Multiplication of twists on projective space

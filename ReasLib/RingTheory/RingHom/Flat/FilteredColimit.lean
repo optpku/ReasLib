@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.Under.Basic
 public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.Algebra.Category.CommRingCat.Under.Module
-public import ReasLib.Algebra.Category.ModuleCat.FilteredColimit.Flat
+public import Mathlib.Algebra.Category.ModuleCat.EpiMono
+public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 
 /-!
 # Flat maps and filtered colimits

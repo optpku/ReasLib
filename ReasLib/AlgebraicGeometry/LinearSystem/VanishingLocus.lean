@@ -6,10 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Coordinate
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingLocus
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Tensor
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ExternalTensor
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Sections
 

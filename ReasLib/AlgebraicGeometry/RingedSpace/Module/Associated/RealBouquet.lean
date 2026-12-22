@@ -9,8 +9,16 @@ module
 public import Mathlib.Topology.ContinuousMap.Lattice
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Coproduct.Sections
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sections
-public import ReasLib.AlgebraicGeometry.RingedSpace.ContinuousFunctions.Real.Bouquet
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Associated.Presentation
+public import ReasLib.AlgebraicGeometry.RingedSpace.ContinuousFunctions.Real.Sections
+public import ReasLib.Topology.MetricSpace.RealBouquet
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Associated.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Restriction
+public import ReasLib.CategoryTheory.Functor.MorphismPreimage
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point.Free
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import ReasLib.Algebra.Module.FiniteFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

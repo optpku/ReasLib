@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Etale.Weakly.Field
+public import Mathlib.Data.List.TFAE
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.RingTheory.Etale.Weakly
+public import ReasLib.RingTheory.RingHom.IndEtale.Basic
+public import ReasLib.RingTheory.Etale.Weakly.TensorSquare
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

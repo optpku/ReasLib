@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.Pro.Sequential.Functoriality
 public import ReasLib.CategoryTheory.Pro.Sequential.Realization
 public import Mathlib.Tactic.CrossRefAttribute
 

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Smooth.Basic
-public import ReasLib.RingTheory.RingHom.QuotientLift.LocallyNilpotent
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 
 /-!
 # Strong lifting for algebras

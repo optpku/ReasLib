@@ -10,8 +10,13 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.LinearAlgebra.UniversallyInjective
-public import ReasLib.RingTheory.Flatness.MittagLeffler.Pi
-import ReasLib.RingTheory.Flatness.MittagLeffler.Exact
+public import ReasLib.RingTheory.Coherent.Basic
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.RingTheory.Flatness.MittagLeffler
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact
+import Mathlib.LinearAlgebra.TensorProduct.Pi
+import ReasLib.RingTheory.Flatness.MittagLeffler.Properties
 
 /-!
 # Adic completions of free modules of arbitrary rank

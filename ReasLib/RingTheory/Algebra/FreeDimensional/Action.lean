@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Action
 public import Mathlib.LinearAlgebra.BilinearMap
 public import ReasLib.RingTheory.Algebra.FreeDimensional.UnitFixing
-public import ReasLib.AlgebraicGeometry.FreeDimensionalAlgebra
+public import Mathlib.AlgebraicGeometry.Scheme
 
 /-!
 # Action groupoid of unit-fixing automorphisms on free algebras

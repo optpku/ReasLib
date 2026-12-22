@@ -9,8 +9,10 @@ module
 public import ReasLib.AlgebraicGeometry.DividedPowers.Affine
 public import ReasLib.AlgebraicGeometry.Crystalline.Object
 public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
-public import ReasLib.RingTheory.DividedPowers.LocallyNilpotent
-public import ReasLib.AlgebraicGeometry.Crystalline.Site
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Module.TransferInstance

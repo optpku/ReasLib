@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.GaloisAction
-public import ReasLib.FieldTheory.Galois.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisFiber
+public import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.RingTheory.Etale.Field
 

@@ -11,14 +11,18 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Sites.Limits
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.CategoryTheory.Functor.Derived.Model
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SquareZeroExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Derived
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Map
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.FittingMap
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.KernelMap
 
 /-!
 # Canonical Ext¹ obstruction of a relative first-order thickening diagram

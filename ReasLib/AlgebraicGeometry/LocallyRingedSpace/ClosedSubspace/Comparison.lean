@@ -8,8 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.ClosedSubspace.Basic
-public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealQuotient.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealQuotient.Factorization
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.SupportedQuotient
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Pullback
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

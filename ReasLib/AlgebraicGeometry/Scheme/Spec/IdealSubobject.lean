@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Exact
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
 /-!
 # Ideal subobjects on affine spectra

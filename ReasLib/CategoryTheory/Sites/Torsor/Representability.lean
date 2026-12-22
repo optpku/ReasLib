@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Presheaf.Representability
-public import ReasLib.CategoryTheory.Sites.Torsor.GlobalSections
+public import Mathlib.CategoryTheory.IsomorphismClasses
+public import Mathlib.CategoryTheory.RepresentedBy
+public import ReasLib.CategoryTheory.Sites.Torsor.Basic
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
 
 /-!
 # The underlying sheaf of a torsor

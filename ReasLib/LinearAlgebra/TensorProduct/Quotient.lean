@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Ideal.OfList
+public import Mathlib.RingTheory.Regular.RegularSequence
 
 /-!
 # Tensor Base Change of List Quotients

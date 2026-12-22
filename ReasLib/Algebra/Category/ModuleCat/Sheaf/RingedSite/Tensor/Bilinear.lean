@@ -8,7 +8,9 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Bilinear
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 public import Mathlib.CategoryTheory.HomCongr
 public import Mathlib.Tactic.CrossRefAttribute
 

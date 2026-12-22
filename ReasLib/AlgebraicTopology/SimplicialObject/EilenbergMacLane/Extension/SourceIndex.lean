@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.Index
-public import ReasLib.AlgebraicTopology.SimplexCategory.Snoc
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

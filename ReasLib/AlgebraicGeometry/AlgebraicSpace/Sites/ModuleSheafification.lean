@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.RingTheory.FreeRing
-public import ReasLib.CategoryTheory.Sites.Over.SheafCompose
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.Comparison
 

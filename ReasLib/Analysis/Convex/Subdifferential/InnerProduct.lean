@@ -6,7 +6,7 @@ Authors: Wanli Ma
 
 /- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
 module
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
+public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
 import Mathlib.Topology.MetricSpace.HausdorffDistance

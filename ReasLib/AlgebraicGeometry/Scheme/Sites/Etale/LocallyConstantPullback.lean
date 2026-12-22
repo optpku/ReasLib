@@ -10,7 +10,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import Mathlib.CategoryTheory.Action.Continuous
-public import ReasLib.CategoryTheory.Sites.LocallyConstant.Pullback
 public import ReasLib.CategoryTheory.Sites.Pullback.SliceComparison
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal

@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.CommRingCat.IdealPower.Limits
+public import Mathlib.Algebra.Category.Ring.Limits
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.Algebra.Category.CommRingCat.IdealPower
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.Tactic.CrossRefAttribute
 

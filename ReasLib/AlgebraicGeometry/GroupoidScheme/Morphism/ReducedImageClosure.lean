@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Morphism.Range
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Morphism
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Composition.Open
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Subset
 

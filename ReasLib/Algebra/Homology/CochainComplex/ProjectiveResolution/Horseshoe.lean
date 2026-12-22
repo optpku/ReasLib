@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.Map
-public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.Map.Zero
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Horseshoe.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Horseshoe
 
 /-!
 # Horseshoes for projective resolutions of cochain complexes

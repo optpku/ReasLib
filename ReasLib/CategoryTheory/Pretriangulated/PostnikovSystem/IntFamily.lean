@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.ComposableArrows.IntFamily.Vanishing
+public import ReasLib.CategoryTheory.ComposableArrows.IntFamily
+public import ReasLib.CategoryTheory.Shift.ShiftedHom.Vanishing
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Stages.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

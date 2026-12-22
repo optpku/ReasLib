@@ -12,7 +12,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkGaloisAction
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.FiniteField
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.FinitePoints
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
 /-!
 # Geometric stalks above rational points

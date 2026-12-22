@@ -9,9 +9,9 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Irreducible
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-!
 # Minimal nonscheme algebraic spaces

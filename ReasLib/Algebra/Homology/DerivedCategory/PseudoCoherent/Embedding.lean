@@ -8,8 +8,11 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle
-public import ReasLib.Algebra.Homology.CochainComplex.Cokernel.FinitePresentation
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Model
+public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation.Cokernel
+public import ReasLib.Algebra.Homology.CochainComplex.Cokernel.Opcycles
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FinitePresentation
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

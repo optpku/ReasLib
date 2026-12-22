@@ -7,12 +7,22 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Predicate
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Map
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Map.Preadditive
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
 public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded
 public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedBelow
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Right
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

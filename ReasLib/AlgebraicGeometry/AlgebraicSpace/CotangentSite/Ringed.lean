@@ -8,12 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CotangentSite.Sheafification
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRing
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfCocontinuous
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfSite
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
 
 /-!
 # Forgetting ring structure on the cotangent site

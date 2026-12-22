@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Injective
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 public import ReasLib.CategoryTheory.Sites.Cohomology.Presheaf.Comparison
 import Mathlib.Tactic.CrossRefAttribute
 

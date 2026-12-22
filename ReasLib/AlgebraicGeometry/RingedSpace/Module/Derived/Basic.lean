@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Stalk
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Stalk
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.Geometry.RingedSpace.Basic
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 
 /-!
 # Derived categories of modules on ringed spaces

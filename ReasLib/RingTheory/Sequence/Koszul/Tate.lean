@@ -13,7 +13,13 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.LinearAlgebra.StdBasis
 public import ReasLib.RingTheory.DividedPowers.Tate
 public import ReasLib.RingTheory.Ideal.FiniteGeneration.PowerFamily
-public import ReasLib.RingTheory.Sequence.Koszul.ChainDGA
+public import Mathlib.CategoryTheory.Monoidal.CommMon_
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
+public import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Component
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
+public import ReasLib.RingTheory.Sequence.Koszul.Power
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -6,7 +6,25 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoidsOver.Basic
+public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import Mathlib.CategoryTheory.Sites.Grothendieck
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Torsor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Over
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Action.BaseChange

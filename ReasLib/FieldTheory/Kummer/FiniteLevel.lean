@@ -10,7 +10,6 @@ public import ReasLib.RingTheory.RootsOfUnity.KummerArtinSchreier
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Algebra.CharP.MixedCharZero
 public import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.FieldTheory.Kummer.Generator
 
 /-!
 @stack 09F4

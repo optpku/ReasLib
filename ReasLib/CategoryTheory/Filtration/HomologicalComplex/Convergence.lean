@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Representatives
-public import ReasLib.CategoryTheory.Filtration.Lattice
+public import ReasLib.Order.Filtration
 public import ReasLib.CategoryTheory.Filtration.Morphism.LimitRepresentatives
 
 /-!

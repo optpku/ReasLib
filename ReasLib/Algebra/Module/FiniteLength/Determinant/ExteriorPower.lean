@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Dimension
-public import ReasLib.Algebra.Module.Length.ResidueField
+public import ReasLib.Algebra.Module.FiniteLength.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 
 /-!

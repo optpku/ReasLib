@@ -16,9 +16,8 @@ public import ReasLib.Analysis.Calculus.FiniteTaylorJet.TopCoefficientProjection
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.SectionContraction
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.UniformLimit
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.FixedSectionDerivativeBridge
-public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.PredecessorSecantLowOrder
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineCocycle
-public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineFiniteJet
+public import ReasLib.Analysis.Calculus.FiniteTaylorJet.ContDiff
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Normed.Group.Bounded
 

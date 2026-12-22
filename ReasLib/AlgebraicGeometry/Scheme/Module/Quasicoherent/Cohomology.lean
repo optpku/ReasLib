@@ -7,8 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.AffinePushforward
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
 public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Effaceable
 

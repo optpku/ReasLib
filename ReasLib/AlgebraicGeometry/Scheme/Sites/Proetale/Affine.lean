@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardProetale
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
 
 /-!
 # Affine objects of the small pro-étale site

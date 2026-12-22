@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup.Additivity
+public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup
+public import Mathlib.CategoryTheory.Abelian.Exact
 public import ReasLib.CategoryTheory.Pretriangulated.Homological.ShiftVanishing
 public import ReasLib.CategoryTheory.Pretriangulated.K0.GrothendieckGroup
 public import Mathlib.Algebra.BigOperators.Finprod

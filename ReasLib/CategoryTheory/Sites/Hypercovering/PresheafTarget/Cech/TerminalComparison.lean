@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Cech.ColimitComparison
-public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Cech.Representatives
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

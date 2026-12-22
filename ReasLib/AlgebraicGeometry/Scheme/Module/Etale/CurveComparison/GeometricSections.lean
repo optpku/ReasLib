@@ -8,7 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualInvariants
+public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.OverField
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualGaloisModule
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Basic
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
-public import ReasLib.FieldTheory.GeometricRegularity.FaithfullyFlat
+public import ReasLib.FieldTheory.GeometricRegularity
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.RingTheory.RingHom.Fiber.BaseChange
 public import ReasLib.RingTheory.Regular.RingMap

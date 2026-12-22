@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.ChowMotive
-public import ReasLib.AlgebraicGeometry.Correspondence.GradedCategory.Linear
+public import ReasLib.CategoryTheory.Graded
+public import ReasLib.AlgebraicGeometry.Correspondence.GradedCategory
 
 /-!
 # Degree invariance under a Tate twist

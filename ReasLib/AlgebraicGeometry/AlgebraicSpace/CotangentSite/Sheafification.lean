@@ -9,10 +9,15 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CotangentSite.AffineRealization
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 
 /-!
 # The cotangent topology and sheafification

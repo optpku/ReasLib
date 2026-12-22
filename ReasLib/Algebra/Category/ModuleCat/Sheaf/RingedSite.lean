@@ -13,7 +13,6 @@ public import Mathlib.CategoryTheory.Sites.Continuous
 public import ReasLib.Algebra.Category.Ring.Sheaf
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.CommAlg.Linear
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Internal
-public import ReasLib.CategoryTheory.Sites.Over.SheafCompose
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-! # Modules on a Ringed Site

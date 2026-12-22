@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Immersion
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
 /-!
 # Operations on finite-type scheme morphisms

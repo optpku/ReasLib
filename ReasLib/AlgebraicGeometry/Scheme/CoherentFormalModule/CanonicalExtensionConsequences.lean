@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.CanonicalExtension
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
 public import ReasLib.RingTheory.AdicCompletion.CompleteModule
 public import ReasLib.RingTheory.Topology.Adic.InverseLimit

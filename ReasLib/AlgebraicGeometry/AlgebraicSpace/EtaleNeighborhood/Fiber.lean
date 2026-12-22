@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldFiber.Comparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood.Decent
+public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ResidueField
 
 /-!
 # Fibres along étale neighbourhoods

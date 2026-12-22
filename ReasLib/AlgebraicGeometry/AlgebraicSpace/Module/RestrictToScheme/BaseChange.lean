@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.PresentationComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.DirectImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import Mathlib.AlgebraicGeometry.Restrict
 
 /-!
@@ -22,7 +22,6 @@ inverse-image comparison without equating differently presented objects.
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf.InternalModule
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Opposite
-open RingedSite.ToposHom
 noncomputable section
 universe u
 

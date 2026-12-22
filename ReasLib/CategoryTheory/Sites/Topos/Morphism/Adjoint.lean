@@ -10,7 +10,8 @@ public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Hom
 public import ReasLib.CategoryTheory.Sites.Topos.Morphism
 public import ReasLib.CategoryTheory.Sites.Topos.Embedding
-public import ReasLib.CategoryTheory.Sites.EnoughObjects.Presentation
+public import ReasLib.CategoryTheory.Sites.EnoughObjects
+import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Cover
 
 /-!
 # Adjoint criteria for morphisms of topoi

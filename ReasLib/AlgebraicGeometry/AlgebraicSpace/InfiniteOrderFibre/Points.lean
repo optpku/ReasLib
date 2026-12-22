@@ -9,7 +9,6 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.GroupTheory.OrderOfElement
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.PairFiber
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.InfiniteOrderFibre.Quotient
 
 /-!

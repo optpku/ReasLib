@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactRepresentationDuality
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactModules
+public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInvariants
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 
 /-!

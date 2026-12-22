@@ -9,8 +9,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.PreRelation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.CategoricalQuotient
+public import ReasLib.CategoryTheory.Limits.Shapes.Cofork.BaseChange
 
 /-!
 # Invariant base change of groupoids in algebraic spaces

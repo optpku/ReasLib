@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Truncation.Piece
+public import ReasLib.CategoryTheory.DerivedCategory.Concentrated.Basic
 public import Mathlib.CategoryTheory.Triangulated.TStructure.ETrunc
 public import Mathlib.Tactic.CrossRefAttribute
 

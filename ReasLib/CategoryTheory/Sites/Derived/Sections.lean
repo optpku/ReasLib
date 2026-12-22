@@ -14,7 +14,7 @@ public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
-public import ReasLib.CategoryTheory.Sites.GlobalSections.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 
 /-!
 # Derived Sections of Abelian Sheaves

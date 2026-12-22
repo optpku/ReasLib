@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import ReasLib.CategoryTheory.Filtration.Complex.Representatives
-public import ReasLib.CategoryTheory.Filtration.Lattice
 
 /-!
 # Representative Criteria for Filtered-Complex Convergence

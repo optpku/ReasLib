@@ -10,7 +10,11 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
-public import ReasLib.CategoryTheory.Sites.Simplicial.Cartesian
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
+public import Mathlib.Algebra.Category.Grp.Basic
+public import ReasLib.CategoryTheory.Sites.Simplicial.MorphismDiagram
+public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedMorphism
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 
 /-!
 # Face-descent data for cartesian sheaves on a simplicial site

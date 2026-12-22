@@ -6,8 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.Reflexive
-public import ReasLib.Algebra.Module.LocalizedModule.Quotient
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.Algebra.Module.LocalizedModule.AtPrime
+public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 
 /-!
 # Generic fibers of reflexive hulls

@@ -8,7 +8,10 @@ module
 
 public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedAbove
 public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
-public import ReasLib.Algebra.Homology.DerivedCategory.KProjective.Bounded
+public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.ProjectiveResolution.Horseshoe
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
 
 /-!
 # Bounded-above complexes of projectives in the derived category

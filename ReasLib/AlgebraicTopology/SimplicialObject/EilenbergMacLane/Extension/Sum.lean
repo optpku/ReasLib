@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.Index
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
-public import ReasLib.CategoryTheory.Limits.Shapes.Coproducts.Diagonal
 
 /-!
 @stack 0192

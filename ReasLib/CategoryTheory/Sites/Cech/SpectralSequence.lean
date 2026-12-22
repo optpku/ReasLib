@@ -8,7 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.Abutment
-public import ReasLib.CategoryTheory.Sites.Cech.Cohomology
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import ReasLib.CategoryTheory.Sites.Cech.Basic
 public import ReasLib.CategoryTheory.Sites.Cech.Sheaf
 public import ReasLib.CategoryTheory.Sites.Cohomology.Objectwise
 import Mathlib.Tactic.CrossRefAttribute

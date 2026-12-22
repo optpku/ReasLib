@@ -14,7 +14,7 @@ public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.BraidedClosed
 public import ReasLib.CategoryTheory.Adjunction.RightIso
 public import ReasLib.CategoryTheory.Adjunction.Parametrized.Generated
 public import ReasLib.CategoryTheory.Monoidal.Closed.Source
-public import ReasLib.CategoryTheory.Monoidal.Closed.Duality.Source
+public import ReasLib.CategoryTheory.Monoidal.Closed.Duality
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

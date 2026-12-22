@@ -8,7 +8,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
-import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Pullback
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 
 /-!
 # Proper closed subsets over a base scheme

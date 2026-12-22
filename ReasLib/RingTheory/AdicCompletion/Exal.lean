@@ -9,9 +9,11 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.FiniteType
-public import ReasLib.RingTheory.AdicCompletion.Exactness.ShortComplex
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import ReasLib.RingTheory.AdicCompletion.FilteredAdditive
-public import ReasLib.RingTheory.AdicCompletion.Map
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.RingTheory.Topology.Adic.Continuity
 public import ReasLib.RingTheory.Extension.SquareZero
 public import Mathlib.RingTheory.Smooth.Locus
 

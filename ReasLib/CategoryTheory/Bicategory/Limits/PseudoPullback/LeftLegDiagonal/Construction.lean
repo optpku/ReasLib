@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.MapCospan.Projections
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Hom.Construction
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
 
 /-!
 # Left-leg diagonal squares in a bicategory

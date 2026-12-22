@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.Taylor
-public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Equivalence
+public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.BaseChange
+public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
+public import ReasLib.AlgebraicGeometry.Crystalline.Connection
+public import ReasLib.RingTheory.AdicCompletion.Filtration
+public import ReasLib.Algebra.Module.IdealPower.Quotient.Hom
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 
 /-!

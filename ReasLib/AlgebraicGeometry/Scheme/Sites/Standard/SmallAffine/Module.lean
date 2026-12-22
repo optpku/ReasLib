@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Equivalence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.SmallAffine
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 

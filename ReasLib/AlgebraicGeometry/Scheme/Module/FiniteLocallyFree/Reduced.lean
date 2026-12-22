@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Properties
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.TFAE
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Conditions
 import ReasLib.RingTheory.Flatness.LocallyFree.Reduced
 
 /-!

@@ -11,7 +11,8 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.CommAlgCat.Finite
-public import ReasLib.RingTheory.QuasiFinite.Fiber.Dimension
+public import Mathlib.RingTheory.QuasiFinite.Basic
+public import ReasLib.RingTheory.KrullDimension.Fiber.MinimalPrime
 
 @[expose] public section
 

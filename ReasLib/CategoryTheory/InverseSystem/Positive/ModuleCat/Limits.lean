@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Limits
-public import ReasLib.CategoryTheory.InverseSystem.Positive.Limits
 public import ReasLib.CategoryTheory.InverseSystem.Positive.ModuleCat
 public import ReasLib.CategoryTheory.InverseSystem.OrderDual.ModuleCat.Limits
 

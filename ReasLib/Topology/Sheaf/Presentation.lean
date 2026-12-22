@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.QuasiCompact.Basis.Presentation
-public import ReasLib.Topology.Opens.Basis
+public import Mathlib.CategoryTheory.Sites.Spaces
 public import ReasLib.Topology.Sheaf.Notation
 import Mathlib.Tactic.CrossRefAttribute
 

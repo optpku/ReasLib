@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Associated.Adjunction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
 import Mathlib.Tactic.CrossRefAttribute
 

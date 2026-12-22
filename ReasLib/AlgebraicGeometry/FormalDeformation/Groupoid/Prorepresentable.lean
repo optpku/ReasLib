@@ -8,7 +8,12 @@ module
 
 public import Mathlib.CategoryTheory.Elements
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Prorepresentable
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Inclusion
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
 public import ReasLib.CategoryTheory.Groupoid.InFunctors
 public import ReasLib.CategoryTheory.Groupoid.InFunctors.Representability
 public import ReasLib.CategoryTheory.Groupoid.InFunctors.Restriction

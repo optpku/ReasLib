@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Ideal.Cotangent
-import ReasLib.RingTheory.Ideal.Nakayama.Basic
+import Mathlib.Algebra.Module.LocalizedModule.Submodule
+import ReasLib.LinearAlgebra.QuotientByIdeal
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

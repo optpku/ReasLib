@@ -6,10 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.AlgebraExtension
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Ext
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
-public import ReasLib.CategoryTheory.Sites.AlgebraicSheaf.FreeAlgebra.Evaluation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening
+public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.IsoClass
 
 /-!
 # Polynomial presentations of square-zero algebra extensions on ringed sites

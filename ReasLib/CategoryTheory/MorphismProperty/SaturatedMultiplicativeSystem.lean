@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.CategoryTheory.Localization.CalculusOfFractions.OfAdjunction
-public import ReasLib.CategoryTheory.MorphismProperty.Saturation
+public import Mathlib.Order.Closure
+public import ReasLib.CategoryTheory.MorphismProperty.SaturationAxiom
 
 /-!
 # Saturated multiplicative systems

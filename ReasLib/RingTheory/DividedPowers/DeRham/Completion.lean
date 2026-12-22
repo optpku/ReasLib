@@ -9,7 +9,12 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
-public import ReasLib.RingTheory.DividedPowers.DeRham
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.DividedPowers.Basic
+public import ReasLib.RingTheory.DividedPowers.Polynomial
+public import ReasLib.RingTheory.Kaehler.DeRham
 
 /-!
 # Adic completions for divided-power de Rham theory

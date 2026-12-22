@@ -14,7 +14,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent.Closure
+import Mathlib.CategoryTheory.ObjectProperty.Extensions
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 import Mathlib.CategoryTheory.Abelian.FunctorCategory
 
 /-!

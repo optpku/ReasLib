@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.Topology.Sheaves.LocallySurjective
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.LocallySurjective
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Kernel
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
 public import Mathlib.Tactic.CrossRefAttribute

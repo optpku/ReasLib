@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Acyclic
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient.Kernel
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import Mathlib.CategoryTheory.Localization.Triangulated

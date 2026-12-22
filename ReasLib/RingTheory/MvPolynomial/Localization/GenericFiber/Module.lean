@@ -9,7 +9,7 @@ module
 public import Mathlib.RingTheory.Localization.Module
 public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.MvPolynomial.Localization.GenericFiber
+public import ReasLib.RingTheory.MvPolynomial.Localization
 
 /-!
 # Modules on Polynomial Generic Fibers

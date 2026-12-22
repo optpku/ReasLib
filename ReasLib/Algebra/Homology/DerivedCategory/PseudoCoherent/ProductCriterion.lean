@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.AB
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Products
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Above.Inclusion
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 public import ReasLib.CategoryTheory.DerivedCategory.Limit.Products
 import Mathlib.Tactic.CrossRefAttribute
 

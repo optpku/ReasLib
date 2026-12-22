@@ -12,8 +12,10 @@ public import Mathlib.CategoryTheory.PUnit
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfCocontinuous
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Chaotic
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.MvPolynomial.Eval

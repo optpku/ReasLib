@@ -6,9 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Existence
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
 public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
+public import Mathlib.CategoryTheory.Localization.Resolution
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.FullSubcategory
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

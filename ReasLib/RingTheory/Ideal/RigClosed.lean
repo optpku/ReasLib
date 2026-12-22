@@ -16,7 +16,8 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Algebra.Ring.Ideal
 public import ReasLib.RingTheory.Completion.LocalRing
-public import ReasLib.RingTheory.Topology.Adic.Nilradical
+public import Mathlib.Topology.Algebra.TopologicallyNilpotent
+public import ReasLib.RingTheory.Topology.Adic.Complete
 
 /-!
 # Rig-closed primes of Noetherian adic rings

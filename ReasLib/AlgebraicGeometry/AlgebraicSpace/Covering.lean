@@ -10,8 +10,7 @@ public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Standard
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtalePrecoverage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fppf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 
 /-!
 # Standard precoverages of algebraic spaces

@@ -9,8 +9,7 @@ module
 public import ReasLib.CategoryTheory.Filtration.FiniteInjective
 public import ReasLib.CategoryTheory.Filtration.FiniteInjective.GradedPiece
 public import ReasLib.CategoryTheory.Filtration.FinitePreadditive
-public import ReasLib.CategoryTheory.Filtration.Map.Preadditive
-public import ReasLib.CategoryTheory.Preadditive.LeftExact
+public import Mathlib.CategoryTheory.Preadditive.LeftExact
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Abelian.Basic
 import Mathlib.Tactic.CrossRefAttribute

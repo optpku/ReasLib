@@ -6,9 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Connection.DeRham
+public import Mathlib.Algebra.Homology.HomologicalComplex
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Derivation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
 public import ReasLib.CategoryTheory.Sites.Derived.GlobalSectionsRestriction
-public import ReasLib.AlgebraicGeometry.Crystalline.DeRham
+public import ReasLib.AlgebraicGeometry.Crystalline.Connection
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Category.Grp.Ulift
 public import ReasLib.Algebra.Homology.Embedding.Functor

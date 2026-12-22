@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.PrecoverageSite
 public import ReasLib.CategoryTheory.Sites.ExactMorphismOfSites
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SmallToBig
 public import ReasLib.CategoryTheory.Sites.Simplicial.SliceAugmentation
 public import Mathlib.CategoryTheory.Category.Cat

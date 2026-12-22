@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.SmallToBig
-public import ReasLib.CategoryTheory.Sites.Over.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
+public import ReasLib.CategoryTheory.Sites.Over.Square
 
 /-!
 # Base change for Zariski topoi

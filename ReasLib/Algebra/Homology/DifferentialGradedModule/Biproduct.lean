@@ -9,7 +9,9 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Preadditive
+public import Mathlib.Algebra.Homology.Additive
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Transport
 
 /-!
 # Binary Biproducts of Differential Graded Modules

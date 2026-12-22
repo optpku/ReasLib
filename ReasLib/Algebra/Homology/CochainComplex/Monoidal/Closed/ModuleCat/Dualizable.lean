@@ -8,9 +8,11 @@ module
 
 public import Mathlib.Data.Int.Interval
 public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed.ModuleCat.Iterated.Finite
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed.ModuleCat.Iterated
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FiniteProjective
 public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
-public import ReasLib.CategoryTheory.Monoidal.Closed.Duality.Source
 
 /-!
 # Dualizability of bounded finite-projective module complexes

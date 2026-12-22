@@ -8,7 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.StandardAffine
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 
 /-!
 # Syntomic site infrastructure

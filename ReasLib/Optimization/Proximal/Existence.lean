@@ -10,7 +10,7 @@ public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Analysis.Normed.Coercive
 public import ReasLib.Topology.Semicontinuity.EReal
-public import ReasLib.Analysis.Convex.Subdifferential.Existence
+public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.AffineMinorant
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Tactic.FunProp

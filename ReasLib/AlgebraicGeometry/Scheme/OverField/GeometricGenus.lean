@@ -9,9 +9,31 @@ module
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.GeometricallyIrreducible
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.GeometricGenus
+public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.PointwiseRegular
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Birational
 
 /-!
 # One-dimensional components for geometric genus

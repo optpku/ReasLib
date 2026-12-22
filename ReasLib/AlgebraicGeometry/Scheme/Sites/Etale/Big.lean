@@ -8,7 +8,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
-public import ReasLib.CategoryTheory.Sites.Pullback.FiniteConnectedLimits
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 
 /-!

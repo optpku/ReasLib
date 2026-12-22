@@ -6,9 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Algebra.TensorProduct.RightAction.FixedPoints
+public import Mathlib.RingTheory.Invariant.Basic
+public import ReasLib.RingTheory.Algebra.TensorProduct.RightAction
 public import ReasLib.RingTheory.Invariant.FixedPoints
-public import ReasLib.RingTheory.Invariant.TensorProduct
 
 @[expose] public section
 

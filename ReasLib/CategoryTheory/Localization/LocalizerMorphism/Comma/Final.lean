@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Comparison
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Basic
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.Denominator.Comma
 public import ReasLib.CategoryTheory.MorphismProperty.Localization.Denominator.Final
 
 /-!

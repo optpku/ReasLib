@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsSupportedIn
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 
 /-!
 # Excision for supported étale sections

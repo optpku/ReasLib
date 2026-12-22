@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
 
 /-!
 # Restriction of fibre objects along a base morphism

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Splitting
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Splitting.Monic
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Splitting.Index
 public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Componentwise
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct
 import Mathlib.Tactic.CrossRefAttribute

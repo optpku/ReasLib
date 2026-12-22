@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.Sheaves.Functors
-public import ReasLib.Topology.Sheaves.OpenSubset.Restriction
+public import ReasLib.Topology.Opens.Subspace
+public import ReasLib.Topology.Sheaves.Pullback.Composition
 
 /-!
 # Gluing sheaves along an open family

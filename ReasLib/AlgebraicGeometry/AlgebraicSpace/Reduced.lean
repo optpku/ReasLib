@@ -10,7 +10,6 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeFunctor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
-public import ReasLib.AlgebraicGeometry.Scheme.Reduced.Etale
 
 /-!
 # Reduced algebraic spaces

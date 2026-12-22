@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.CommRingCat.Under.FinitePresentation
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.FilteredColimit
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Filtered
 
 /-!
 # Module-valued functors on finitely presented algebras

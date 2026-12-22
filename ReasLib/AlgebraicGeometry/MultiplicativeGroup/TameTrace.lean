@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.MultiplicativeGroup.TameDegreeExtension
-public import ReasLib.Topology.Algebra.Category.ProfiniteGrp.AbstractTrace
+public import ReasLib.Topology.Algebra.Category.ProfiniteGrp.ContinuousTrace
 
 /-!
 # Continuous trace data for the tame multiplicative group over a prime field

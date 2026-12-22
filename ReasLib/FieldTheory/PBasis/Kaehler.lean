@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.FieldTheory.PBasis
-public import ReasLib.FieldTheory.Frobenius.Kaehler
-import ReasLib.FieldTheory.PBasis.Derivation
+public import Mathlib.RingTheory.Kaehler.Basic
+import ReasLib.FieldTheory.Frobenius.Derivation
 import ReasLib.RingTheory.Kaehler.Dual
 import Mathlib.Tactic.CrossRefAttribute
 

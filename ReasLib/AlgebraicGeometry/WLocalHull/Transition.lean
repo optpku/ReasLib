@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.WLocalHull.Transition
+public import Mathlib.Algebra.Category.Ring.Basic
+public import Mathlib.CategoryTheory.Category.Preorder
+public import ReasLib.Algebra.WLocalHull.WLocalization
 public import ReasLib.AlgebraicGeometry.WLocalHull.Stage
 
 /-!

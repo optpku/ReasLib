@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.CohomologyProduct
+public import ReasLib.Algebra.Homology.DerivedCategory.TensorProduct
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Notation
 public import ReasLib.Algebra.Category.ModuleCat.Tor.TensorAction

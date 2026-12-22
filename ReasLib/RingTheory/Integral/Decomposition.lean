@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
-public import ReasLib.RingTheory.Ideal.Over
+public import Mathlib.RingTheory.Ideal.GoingUp
 public import ReasLib.RingTheory.LocalRing.Product
 public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 

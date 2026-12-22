@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Truncation.Lower.Tower.Functoriality
+public import ReasLib.CategoryTheory.DerivedCategory.Truncation.Lower.Tower
 public import ReasLib.CategoryTheory.Triangulated.TStructure.TruncGE.Sequence.Cone
 
 @[expose] public section

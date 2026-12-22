@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Etale.Finite
-public import ReasLib.RingTheory.RingHom.IndEtale.BaseChange
+public import ReasLib.RingTheory.RingHom.IndEtale.Basic
 
 /-!
 # The category of ind-étale algebras

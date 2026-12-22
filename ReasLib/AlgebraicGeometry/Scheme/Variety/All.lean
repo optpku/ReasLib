@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.AffinePresentation
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.ProjectivePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
 /-!

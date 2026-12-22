@@ -11,11 +11,10 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.Data.ZMod.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProperSupport
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Representable
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Boolean
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Basic
 
 /-!
 # Finite-part restriction of étale compactly supported 𝐅₂

@@ -12,7 +12,8 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 
 /-!
 # Derived extension by zero along étale open immersions

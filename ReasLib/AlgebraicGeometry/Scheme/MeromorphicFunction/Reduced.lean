@@ -8,7 +8,9 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.MeromorphicFunction.FiniteComponents
-public import ReasLib.AlgebraicGeometry.Scheme.WeaklyAssociatedPoints.GenericPoints
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
 
 /-!
 # Meromorphic functions on reduced schemes

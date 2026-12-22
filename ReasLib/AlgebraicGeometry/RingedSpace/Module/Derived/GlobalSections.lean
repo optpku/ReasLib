@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Grothendieck
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Basic

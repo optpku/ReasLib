@@ -6,13 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.ChernCharacter
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton.Evaluation
-public import ReasLib.AlgebraicGeometry.ChowCohomology.Restriction
+public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton
 public import ReasLib.AlgebraicGeometry.BivariantClass.OpenRestriction.Completion
-public import ReasLib.AlgebraicGeometry.ChowCohomology.Completion
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.RankDecomposition
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Reanchor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Biproduct
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.ChowGroup.ProjectiveBundle.FormulaMap
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Conditions
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Representative.LocallyFree
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse

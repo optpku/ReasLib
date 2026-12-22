@@ -7,7 +7,7 @@ Authors: the contributors to this file
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
-public import ReasLib.Analysis.Convex.Subdifferential.Predicate
+public import ReasLib.Analysis.Convex.Subgradient
 
 /-!
 # Continuity of algebraic supporting functionals

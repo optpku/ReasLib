@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.SchemesOver
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.QuotientSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.QuotientPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf
 public import Mathlib.CategoryTheory.Sites.LeftExact
 
 /-!

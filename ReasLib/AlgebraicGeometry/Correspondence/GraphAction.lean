@@ -7,9 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Correspondence.Chow
-public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.AlgebraicGeometry.Correspondence.Transpose.Graph
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Proper
 
 /-!
 # Degrees for actions of transposed graphs

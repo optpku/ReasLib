@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.DifferentialOperator
-public import ReasLib.Algebra.Module.PrincipalParts.RingHom.BaseChange
+public import ReasLib.Algebra.Module.PrincipalParts.BaseChange
+public import ReasLib.Algebra.Module.PrincipalParts.RingHom
 
 import all ReasLib.Algebra.Module.PrincipalParts.Basic
 import all ReasLib.Algebra.Module.PrincipalParts.RingHom

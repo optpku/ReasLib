@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv
 public import ReasLib.AlgebraicTopology.SimplicialSet.DeltaOne.Endpoint
-public import ReasLib.AlgebraicTopology.SimplicialSet.TrivialKanFibration
+public import Mathlib.AlgebraicTopology.SimplicialSet.CategoryWithFibrations
 public import ReasLib.CategoryTheory.MorphismProperty.LiftingProperty.Splitting
 
 /-!

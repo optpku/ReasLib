@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.SetTheory.Ordinal.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Limits.Colimit.Representable
+public import Mathlib.CategoryTheory.Limits.Types.Filtered
 
 /-!
 # Ordinal-indexed small objects relative to a morphism property

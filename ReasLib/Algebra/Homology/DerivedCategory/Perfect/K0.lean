@@ -9,7 +9,6 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Basic
 public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective.K0
 public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.K0.GrothendieckGroup
 import Mathlib.Tactic.CrossRefAttribute
 

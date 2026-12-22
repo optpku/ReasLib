@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Cover.Basic
+public import Mathlib.CategoryTheory.Sites.Grothendieck
 public import ReasLib.CategoryTheory.Sites.Family
 public import Mathlib.Tactic.CrossRefAttribute
 

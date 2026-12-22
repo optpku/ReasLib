@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
-public import ReasLib.AlgebraicGeometry.AffineSpace.MorphismProperties
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
 /-!
 # The square map on the affine line

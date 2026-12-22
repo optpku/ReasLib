@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.LeftDerived.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition
 
 @[expose] public section

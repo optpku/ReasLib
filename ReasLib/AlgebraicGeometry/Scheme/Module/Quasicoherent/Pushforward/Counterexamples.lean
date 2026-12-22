@@ -17,7 +17,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -9,7 +9,9 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PrincipalParts.FirstOrder
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.PrincipalParts.Construction
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 
 /-!
 # The first principal-parts sequence on a ringed site

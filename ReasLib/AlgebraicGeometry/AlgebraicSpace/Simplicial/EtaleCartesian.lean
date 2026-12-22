@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleAugmentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleSite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.Sites.Whiskering
 

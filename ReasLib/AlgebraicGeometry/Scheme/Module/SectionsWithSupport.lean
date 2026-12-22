@@ -8,8 +8,8 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ClosedSubset.SectionsWithSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
-public import ReasLib.AlgebraicGeometry.Scheme.Topology.Retrocompact
-public import ReasLib.RingTheory.Module.Support.IdealPower
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
+public import Mathlib.RingTheory.Support
 public import ReasLib.RingTheory.Support.Cyclic
 
 /-!

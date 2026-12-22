@@ -11,7 +11,7 @@ public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 public import Mathlib.CategoryTheory.Category.Cat
-public import ReasLib.AlgebraicGeometry.EllipticCurve.HomOver
+public import ReasLib.AlgebraicGeometry.EllipticCurve.Family
 
 /-!
 # The category fibred in groupoids of elliptic curves

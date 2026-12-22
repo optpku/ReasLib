@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 public import Mathlib.CategoryTheory.Sites.Equivalence
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

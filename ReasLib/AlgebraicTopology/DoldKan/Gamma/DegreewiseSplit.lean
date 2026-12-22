@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.DoldKan.Gamma.Additive
+public import Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
 public import ReasLib.CategoryTheory.Homology.DegreewiseSplit
 public import ReasLib.CategoryTheory.ShortComplex.FunctorCategory
 public import Mathlib.Tactic.CrossRefAttribute

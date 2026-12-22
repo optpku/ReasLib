@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic
-public import ReasLib.CategoryTheory.Monoidal.FunctorCategory
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import ReasLib.CategoryTheory.Sites.Presheaf.InverseImage
 import Mathlib.Tactic.CrossRefAttribute
 

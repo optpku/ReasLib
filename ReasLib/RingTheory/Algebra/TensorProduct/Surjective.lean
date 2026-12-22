@@ -9,9 +9,9 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Algebra.TensorProduct.Flat
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.RingTheory.KrullDimension.Fiber
-public import ReasLib.RingTheory.KrullDimension.GoingDown
 
 @[expose] public section
 

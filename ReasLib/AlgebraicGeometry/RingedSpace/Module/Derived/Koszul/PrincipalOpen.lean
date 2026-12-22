@@ -13,7 +13,7 @@ public import ReasLib.Algebra.Homology.Koszul.PowerTower
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Exact
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.AlgebraicGeometry.Scheme.PrincipalOpen.Cech.Product
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.InverseSystem.Sequential

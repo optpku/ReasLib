@@ -8,8 +8,9 @@ module
 
 -- The basic layer owns the ordinary slice model and fixed-owner representability property.
 -- The discrete-fibration ULift layer makes the lifted projection compositional by typeclass search.
-public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.ULift
-public import ReasLib.CategoryTheory.Fibered.Representable.Slice
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

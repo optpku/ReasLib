@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Hom
-public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Predifferential
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Category
+public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Derivation
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
 
 /-!
 # Chain differential graded algebras as graded algebras with a predifferential

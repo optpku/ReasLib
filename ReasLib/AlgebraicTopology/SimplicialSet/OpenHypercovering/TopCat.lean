@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.Topology.Category.TopCat.Opens
 public import ReasLib.AlgebraicTopology.SimplicialSet.OpenHypercovering.Definition
-public import ReasLib.AlgebraicTopology.SimplicialSet.OpenHypercovering.ULift
+public import Mathlib.Topology.Category.TopCat.ULift
 
 /-!
 # Simplicial topological spaces from simplicial families of opens

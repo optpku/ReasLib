@@ -8,8 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Presheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Admissible
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProperSupport
 
 /-!
 # Finite-support and compact-support lower shriek

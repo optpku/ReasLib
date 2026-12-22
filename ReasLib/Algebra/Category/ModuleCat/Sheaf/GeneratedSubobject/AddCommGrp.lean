@@ -10,7 +10,6 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Internal
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import Mathlib.CategoryTheory.Subobject.Lattice
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 
 /-!
 # Local sections of additive sheaf subobjects

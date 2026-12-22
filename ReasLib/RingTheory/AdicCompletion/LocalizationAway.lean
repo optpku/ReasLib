@@ -8,7 +8,6 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Localization.Away.Basic
-public import ReasLib.RingTheory.AdicCompletion.Cofinal
 public import ReasLib.RingTheory.Topology.Adic.Basic
 
 /-!

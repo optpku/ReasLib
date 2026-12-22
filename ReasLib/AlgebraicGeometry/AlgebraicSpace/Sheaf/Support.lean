@@ -8,7 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.Stalk
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AdditiveAdjunction
 
 /-!

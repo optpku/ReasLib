@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Algebra.FreeDimensional.Action
-public import ReasLib.AlgebraicGeometry.FreeDimensionalAlgebra
 public import ReasLib.AlgebraicGeometry.Scheme.UniversalFiniteFree.Points
 public import Mathlib.CategoryTheory.NatIso
 

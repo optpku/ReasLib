@@ -6,8 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.Assembly
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.LocalEquivalence
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.Groupoids
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.FiberTransport
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 
 /-!

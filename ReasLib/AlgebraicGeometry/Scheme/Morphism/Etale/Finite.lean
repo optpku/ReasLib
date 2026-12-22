@@ -8,9 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.EtaleNeighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.OpenImmersion
+public import Mathlib.RingTheory.RingHom.PurelyInseparable
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Opens
+import Mathlib.RingTheory.Etale.QuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Local
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 
 /-!
 # The rank-one locus of a finite étale morphism

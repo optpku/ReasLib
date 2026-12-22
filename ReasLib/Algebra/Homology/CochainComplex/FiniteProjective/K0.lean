@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Basic
-public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective.Triangulated
+public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
+public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective
 public import Mathlib.Algebra.BigOperators.Group.Finset.Interval
 import Mathlib.Tactic.CrossRefAttribute
 

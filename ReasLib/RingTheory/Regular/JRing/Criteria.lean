@@ -10,8 +10,9 @@ public import Mathlib.Data.List.TFAE
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import ReasLib.RingTheory.Regular.JRing.FiniteFractionModel
-public import ReasLib.RingTheory.Regular.JRing.FiniteTypeDomain
-public import ReasLib.RingTheory.Regular.JRing.Quotient
+public import ReasLib.RingTheory.Localization.FractionRing.Separable
+public import ReasLib.RingTheory.Ideal.Quotient.PrimeSpectrum
+public import ReasLib.Topology.LocallyClosed.FiniteUnion
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -6,8 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.LocalizedModule.Quotient
-public import ReasLib.Algebra.Module.LocalizedModule.Kernel
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Tactic.CrossRefAttribute
 

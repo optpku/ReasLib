@@ -11,7 +11,12 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Ext
+public import Mathlib.Algebra.Homology.DerivedCategory.Linear
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.CategoryTheory.DerivedCategory.Ext
+public import ReasLib.CategoryTheory.Shift.ShiftedHom.ModuleCat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
 /-!

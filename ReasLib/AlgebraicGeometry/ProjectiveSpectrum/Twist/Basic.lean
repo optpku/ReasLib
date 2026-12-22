@@ -9,7 +9,9 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import Mathlib.CategoryTheory.Monoidal.Category
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!
 # Integral families of module sheaves on projective spectra

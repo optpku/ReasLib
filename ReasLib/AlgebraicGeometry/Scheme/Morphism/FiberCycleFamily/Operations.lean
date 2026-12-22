@@ -7,12 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import ReasLib.AlgebraicGeometry.CycleGroup.FlatBaseChange
-public import ReasLib.AlgebraicGeometry.CycleGroup.FlatPullback.Along
-public import ReasLib.AlgebraicGeometry.CycleGroup.FlatPullback.Composition
-public import ReasLib.AlgebraicGeometry.CycleGroup.Localization
-public import ReasLib.AlgebraicGeometry.CycleGroup.Reindex
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Over
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Over.Composition
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Comparison
 
 /-!

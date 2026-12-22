@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.SmallAcyclic.Bounds
-public import ReasLib.Algebra.Homology.HomotopyCategory.KInjective.Characterization
+public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

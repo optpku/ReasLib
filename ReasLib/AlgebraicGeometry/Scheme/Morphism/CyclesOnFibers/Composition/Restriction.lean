@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers.Restriction
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Operations
 
 /-!
 # Compatibility of composition of fibre-cycle families with open restriction

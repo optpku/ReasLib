@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Coproduct
+public import Mathlib.AlgebraicGeometry.Limits
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

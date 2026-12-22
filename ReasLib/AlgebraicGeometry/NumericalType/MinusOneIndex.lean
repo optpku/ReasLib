@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.NumericalType
-public import ReasLib.AlgebraicGeometry.NumericalType.Diagonal
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 public import Mathlib.Data.Rat.Defs
 
 /-!

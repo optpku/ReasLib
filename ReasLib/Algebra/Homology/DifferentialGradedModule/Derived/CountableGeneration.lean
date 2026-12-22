@@ -6,7 +6,25 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Derived.Generator
+public import Mathlib.CategoryTheory.Localization.Predicate
+public import Mathlib.CategoryTheory.Shift.Linear
+public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Transport
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Limits.Coproduct
+public import ReasLib.CategoryTheory.Limits.EssentiallySurjective
+public import ReasLib.CategoryTheory.Preadditive.CompactObject
+public import ReasLib.CategoryTheory.Pretriangulated.Generation.Localizing
+public import ReasLib.CategoryTheory.Pretriangulated.Generation.Orthogonal
 public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.CountableGeneration
 public import Mathlib.Tactic.CrossRefAttribute
 

@@ -9,8 +9,16 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.DirectImage
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 
 /-!
 # Base-change comparison for étale restriction of small étale sheaves

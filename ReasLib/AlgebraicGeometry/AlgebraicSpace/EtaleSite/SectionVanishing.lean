@@ -10,14 +10,20 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 public import Mathlib.CategoryTheory.Sites.Whiskering
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Openness
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.OpenSubspace
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces.AffineCover
+public import Mathlib.Topology.Defs.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import Mathlib.CategoryTheory.Subterminal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk.Spaces
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeighborhood.Cofiltered
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.Lift
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Factorization
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.InverseImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Monomorphism
 

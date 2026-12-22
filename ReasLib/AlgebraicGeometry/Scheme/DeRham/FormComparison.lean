@@ -8,9 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Gysin.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.Map
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham.Wedge
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationMonoidal
 
 /-!
 # Commutative squares for absolute and relative differential forms

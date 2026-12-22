@@ -5,7 +5,10 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.DerivedResolutionComparison
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
+public import ReasLib.Algebra.Homology.Embedding.Functor
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 
 /-!
 # The comparison map to a bounded-below right derived functor

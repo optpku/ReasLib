@@ -8,7 +8,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.OpenImmersion
-public import ReasLib.RingTheory.Localization.Away.Int
 
 /-!
 # The basic open `D(2)` in `Spec ℤ`

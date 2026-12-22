@@ -9,8 +9,7 @@ module
 public import ReasLib.Algebra.Module.RelativeDualizing.Presentation
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Local
-
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
 /-!
 # Affine sections for relative dualizing sheaves

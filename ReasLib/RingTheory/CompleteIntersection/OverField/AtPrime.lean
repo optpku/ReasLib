@@ -9,7 +9,13 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.CompleteIntersection.Basic
-public import ReasLib.RingTheory.CompleteIntersection.OverField.Localization
+public import ReasLib.RingTheory.CompleteIntersection.OverField
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import ReasLib.RingTheory.LocalRing.ResidueField.Transcendence
+public import ReasLib.Topology.KrullDimension.Equidimensional
+public import ReasLib.Topology.KrullDimension.Local
 
 @[expose] public section
 

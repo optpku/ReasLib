@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Family
-public import ReasLib.CategoryTheory.Sites.Sheaf.Types.Colimits
+public import Mathlib.CategoryTheory.Sites.Limits
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Hom
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 

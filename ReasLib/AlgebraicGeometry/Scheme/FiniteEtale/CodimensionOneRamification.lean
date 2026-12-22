@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Prime
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification

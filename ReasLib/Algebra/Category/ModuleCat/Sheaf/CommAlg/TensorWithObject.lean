@@ -8,11 +8,19 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Algebra.Category.Ring.Limits
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Homotopy
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.CommAlg.DifferentialGraded
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction.Complex
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.TensorProduct.Unit
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Transport
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.TensorProduct
 
 /-!
 # Tensoring with a complex over a commutative algebra sheaf

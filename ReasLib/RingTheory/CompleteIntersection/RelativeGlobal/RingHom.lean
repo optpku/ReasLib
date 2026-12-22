@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Basic
-public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Stability
 public import ReasLib.RingTheory.RingHom.AtPrime
 
 @[expose] public section

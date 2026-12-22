@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale.Localization
+public import ReasLib.Algebra.Category.CommAlgCat.Over.Target
+public import ReasLib.RingTheory.LocalRing.ResidueField.Map
+public import ReasLib.RingTheory.LocalRing.ResidueField.MaximalIdeal
+public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale
+public import ReasLib.RingTheory.RingHom.IndEtale.Basic
+public import ReasLib.RingTheory.Etale.Essential
 public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale.Neighborhood
 import Mathlib.Tactic.CrossRefAttribute
 

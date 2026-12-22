@@ -10,12 +10,17 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.Topology.Sober
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Dimension.LocalRing
+public import Mathlib.AlgebraicGeometry.Properties
+public import ReasLib.Topology.KrullDimension.Local
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
 
 /-!
 # DVR-or-field valuative squares of algebraic spaces

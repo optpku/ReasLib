@@ -11,7 +11,9 @@ public import Mathlib.Topology.Constructible
 public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective
 public import ReasLib.AlgebraicGeometry.Scheme.LocallyClosedReduction
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.DerivedCompletion
-public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.DerivedRestriction
+public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ModulePullback
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import ReasLib.Topology.Stratification.Partition
 
 /-!

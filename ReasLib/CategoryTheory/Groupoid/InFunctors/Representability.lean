@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Groupoid.InFunctors.Iso
+public import ReasLib.CategoryTheory.Groupoid.InFunctors
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 

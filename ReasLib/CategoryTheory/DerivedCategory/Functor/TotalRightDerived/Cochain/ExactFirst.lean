@@ -10,7 +10,7 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.C
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
+public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 import Mathlib.Tactic.CrossRefAttribute

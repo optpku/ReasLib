@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
-public import ReasLib.Topology.Sheaves.Algebraic.DeRham
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

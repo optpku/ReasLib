@@ -9,9 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import ReasLib.CategoryTheory.Sites.WeaklyContractible
 public import ReasLib.CategoryTheory.Sites.MorphismProperty.Covering
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.WeaklyContractible
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Proetale.AffineWContractible
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Proetale.WContractible
 
 /-!
 # Singleton weakly contractible covers in the pro-étale topology

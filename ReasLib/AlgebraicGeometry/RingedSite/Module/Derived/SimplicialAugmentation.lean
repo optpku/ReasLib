@@ -9,7 +9,9 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.SimplicialLowerShriek
 public import ReasLib.CategoryTheory.Localization.FormalIso
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmentation
-public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.AlternatingFace
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.ExtraDegeneracy
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.LastExtraDegeneracy.Homotopy
+public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.UnderlyingHomotopyEquivalence
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

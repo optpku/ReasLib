@@ -11,7 +11,6 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.OpenImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Affine
 
 /-!

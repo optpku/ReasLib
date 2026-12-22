@@ -6,14 +6,26 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.SchemeMorphism.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Scheme.DualNumber.Ideal
+public import ReasLib.AlgebraicGeometry.FormalDeformation.Scheme
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Pushforward
+public import ReasLib.CategoryTheory.Fibered.InfinitesimalAutomorphisms
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.SchemeMorphism.Source
+public import ReasLib.AlgebraicGeometry.FormalDeformation.SchemeMorphism.Target
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.KernelComparison
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Associated.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.MapObstruction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
-public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 
 /-! # The infinitesimal exact sequence of a scheme morphism -/

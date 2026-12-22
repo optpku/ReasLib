@@ -8,7 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.SmallAffineComparison
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Small
+public import ReasLib.CategoryTheory.Sites.SpecialCocontinuous
 public import ReasLib.CategoryTheory.Category.ULift
 
 /-!

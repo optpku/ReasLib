@@ -7,7 +7,21 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.Derived.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Affine
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CardinalGeneration
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.RingedSpace
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
 
 /-!
 # Closed support on affine schemes

@@ -7,9 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.AbsoluteNoetherianApproximation
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.Proper
 
 /-!
 # Proper absolute Noetherian approximation

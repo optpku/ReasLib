@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OverSections
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Additive
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.Birational
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RationalMap.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Irreducible
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-!
 # Birational algebraic spaces

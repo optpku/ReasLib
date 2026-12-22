@@ -6,10 +6,61 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.CohomologyStabilization
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunctor
+public import ReasLib.CategoryTheory.Adjunction.RelativeCupProduct
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Functorial
+public import ReasLib.Algebra.Homology.CochainComplex.Nat.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.IdealPower.Graded
+public import ReasLib.Algebra.Module.IdealPower.Submodule
+public import ReasLib.CategoryTheory.Pro.Sequential.Isomorphism
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.CategoryTheory.Sites.Cohomology.Map
+public import ReasLib.Topology.Sheaf.Pushforward
+public import ReasLib.Topology.Sheaf.Subset.General
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
+public import ReasLib.Topology.Sheaf.Support.ClosedSubset.Supported
+public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
+public import ReasLib.RingTheory.Depth
+public import Mathlib.Order.WithBotTop
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Homology
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
@@ -34,7 +85,7 @@ universe u
 
 namespace AlgebraicGeometry.PuncturedSpectrum
 
-open Scheme Scheme.Modules Scheme.ModuleDerived.DerivedCompletion
+open Scheme Scheme.Modules
   RingedSpace.Module.Derived
 
 /-- Sections on a neighborhood of the pullback of `V(I)`, regarded as an `A`-module

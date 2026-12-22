@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Adjunction.SimplicialResolution.Construction
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Composition.Pointwise
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Composition.Whiskering
+public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.Construction
+public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.Algebra.Category.ModuleCat.Adjunctions
 
 /-!

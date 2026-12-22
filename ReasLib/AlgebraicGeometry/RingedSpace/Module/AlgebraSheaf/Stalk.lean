@@ -11,8 +11,10 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Sheafification
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Exterior
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetric
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Tensor
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Stalk.Tensor
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -7,9 +7,21 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.ResidueChange.Cofibered
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.RimSchlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Bundled
+public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.ResidueChange
+public import ReasLib.CategoryTheory.Fibered.CategoricalPullback.Fiber.Reverse
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Intrinsic
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Basic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Local
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Scheme
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.ResidueExtension
 
 /-!

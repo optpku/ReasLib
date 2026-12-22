@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Singleton.Pullback
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic
+public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Singleton.Over
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Covering
 public import ReasLib.CategoryTheory.Sites.MorphismProperty.Covering
 import Mathlib.Tactic.CrossRefAttribute

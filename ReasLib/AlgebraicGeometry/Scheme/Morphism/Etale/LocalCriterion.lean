@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Smooth
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.StandardEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.LocalCriterion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.LocalCriterion

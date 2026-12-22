@@ -9,7 +9,8 @@ module
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFpqc.Presentation
-public import ReasLib.Algebra.Category.Ring.Sheaf.FunctionAlgebra.Descent
+public import ReasLib.Algebra.Category.Ring.Sheaf.FunctionAlgebra
+public import Mathlib.CategoryTheory.Sites.SheafHom
 public import ReasLib.Algebra.Category.CommAlgCat.Descent.FiniteProduct
 public import ReasLib.Algebra.Category.CommAlgCat.Descent.FaithfullyFlat
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen

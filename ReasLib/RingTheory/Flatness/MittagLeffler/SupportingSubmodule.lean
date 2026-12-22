@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Free
 public import Mathlib.RingTheory.Flat.Basic
-public import ReasLib.RingTheory.Flatness.MittagLeffler.TensorProduct
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import ReasLib.RingTheory.Flatness.MittagLeffler.Properties
 
 @[expose] public section
 

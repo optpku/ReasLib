@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.HomFunctor.Restriction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fppf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 
 /-!
 # Descent of module morphisms along fppf coverings

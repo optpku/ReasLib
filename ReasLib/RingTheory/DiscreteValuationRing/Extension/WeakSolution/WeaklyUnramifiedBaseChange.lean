@@ -6,7 +6,32 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension.WeakSolution
+public import ReasLib.RingTheory.DiscreteValuationRing.Extension.BaseChange
+public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Ramification
+public import ReasLib.RingTheory.Smooth.Adic.Basic
+public import ReasLib.RingTheory.Topology.Adic.Continuity
+public import Mathlib.RingTheory.AdicCompletion.Topology
+public import ReasLib.RingTheory.RingHom.LiftingSquare
+public import ReasLib.RingTheory.RingHom.SmallExtension
+public import ReasLib.RingTheory.RingHom.SquareZero.Local
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.FieldTheory.GeometricRegularity
+public import ReasLib.RingTheory.LocalRing.ResidueField.ClosedFiber
+public import ReasLib.RingTheory.RingHom.Fiber.Quotient
+public import ReasLib.FieldTheory.Separable.Generated.Properties
+public import ReasLib.RingTheory.RegularLocalRing.Parameters
+public import Mathlib.Algebra.Algebra.ZMod
+public import ReasLib.FieldTheory.PurelyInseparable.OnePthRoot
+public import ReasLib.RingTheory.LocalRing.ResidueField.Cotangent.BaseChange
+public import ReasLib.RingTheory.LocalRing.ResidueField.Cotangent.JacobiZariski
+public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
+public import ReasLib.RingTheory.Smooth.Adic.PowerSeries
+public import ReasLib.RingTheory.Smooth.Adic.RatFuncPowerSeries
+import ReasLib.RingTheory.Henselian.StrictHenselian
+import ReasLib.RingTheory.RingHom.Local.Integral
+import ReasLib.RingTheory.Ideal.LocallyNilpotent
+import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.TotalRamification
 public import ReasLib.FieldTheory.TensorProduct.Branch
 import Mathlib.Tactic.CrossRefAttribute

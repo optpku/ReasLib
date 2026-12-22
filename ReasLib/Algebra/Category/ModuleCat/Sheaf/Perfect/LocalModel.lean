@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.StrictlyPerfect
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Additive
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 
 @[expose] public section
 

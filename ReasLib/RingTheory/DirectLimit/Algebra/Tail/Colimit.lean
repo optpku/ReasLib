@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.DirectLimit.Algebra.Tail.Core
-public import ReasLib.RingTheory.DirectLimit.Tail
+public import ReasLib.RingTheory.DirectLimit.Tail.Core
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

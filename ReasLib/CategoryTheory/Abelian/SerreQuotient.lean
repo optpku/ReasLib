@@ -7,9 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
-public import ReasLib.CategoryTheory.Functor.Exactness.Faithful
-public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

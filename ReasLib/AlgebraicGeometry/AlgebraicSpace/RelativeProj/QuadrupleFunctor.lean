@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Logic.Equiv.Sum
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Quasicoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OfRepresentable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.Quadruple
 
 /-!

@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Sheafification
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Functor
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
 
 /-!
 # Associated modules on small standard scheme sites

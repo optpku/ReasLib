@@ -7,9 +7,23 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Limits
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.Representability
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.FinitePresentation
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.TFAE
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.Algebra.Module.LocalizedModule.AtPrime
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.RingTheory.Support
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.RingTheory.Flatness.LocallyFree
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Conditions
 
 /-!
 # The flat locus of a scheme module

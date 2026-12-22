@@ -7,9 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.StrictTransform
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.AffineBaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.SectionsWithSupport.Pushforward
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
 /-!
 # Pushforward of strict transforms

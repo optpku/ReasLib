@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
-public import ReasLib.CategoryTheory.Inertia.Functoriality.NatTrans
+public import ReasLib.CategoryTheory.Inertia.Category
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+public import ReasLib.RingTheory.DividedPowers.Envelope
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 

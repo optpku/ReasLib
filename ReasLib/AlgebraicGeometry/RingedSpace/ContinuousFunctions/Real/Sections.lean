@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Support
-public import ReasLib.AlgebraicGeometry.RingedSpace.ContinuousFunctions.Real
+public import ReasLib.AlgebraicGeometry.RingedSpace.Definition
+public import Mathlib.Topology.Algebra.Ring.Real
+public import ReasLib.Topology.Sheaves.ContinuousFunctions.Algebra
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
 import Mathlib.Tactic.CrossRefAttribute
 

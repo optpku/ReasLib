@@ -9,7 +9,6 @@ module
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.Obstruction
-public import ReasLib.RingTheory.AdicCompletion.Polynomial.LinearApproximation
 public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType
 
 /-!

@@ -9,7 +9,11 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.Data.ZMod.Basic
 public import ReasLib.CategoryTheory.Action.Coinduction
-public import ReasLib.CategoryTheory.Sites.Action.Restriction
+public import Mathlib.CategoryTheory.Sites.LeftExact
+public import Mathlib.CategoryTheory.Sites.CoverPreserving
+public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
+public import ReasLib.CategoryTheory.Sites.Action.JointlySurjective
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 
 /-!
 # Counterexamples for action sites

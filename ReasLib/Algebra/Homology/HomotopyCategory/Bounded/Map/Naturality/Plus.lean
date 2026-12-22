@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map
-public import ReasLib.Algebra.Homology.HomotopyCategory.Naturality
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Naturality
 
 @[expose] public section

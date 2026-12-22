@@ -8,23 +8,34 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Sheafification
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientPresheaf.Desc
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents.Smooth
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientPresheaf
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.AlgebraicGeometry.AffineScheme.StandardMorphisms
+public import Mathlib.CategoryTheory.ObjectProperty.SiteLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSmooth
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSyntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleEquivalenceRelation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSurjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.KernelPair
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Normal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth.Flat
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.FiniteComponents
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.CodimensionZero
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteComponents
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

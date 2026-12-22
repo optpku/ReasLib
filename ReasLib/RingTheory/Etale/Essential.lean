@@ -8,7 +8,9 @@ module
 
 public import Mathlib.RingTheory.RingHom.Etale
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.EssentialFiniteness.RingHom
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import ReasLib.RingTheory.Algebra.TensorProduct.RightMap
+public import ReasLib.RingTheory.EssentialFiniteness.Basic
 
 /-!
 # Essentially etale algebras and ring homomorphisms

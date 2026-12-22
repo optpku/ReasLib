@@ -9,7 +9,6 @@ module
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Cohomology
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
-public import ReasLib.CategoryTheory.Preadditive.HomCongr
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Linear.Yoneda

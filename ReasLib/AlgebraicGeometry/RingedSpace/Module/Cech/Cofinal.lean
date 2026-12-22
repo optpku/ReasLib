@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Vanishing
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology
 public import ReasLib.CategoryTheory.Sites.Cech.Refinement
 public import ReasLib.Topology.Opens.Instances
 import Mathlib.Tactic.CrossRefAttribute

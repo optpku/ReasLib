@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
-public import ReasLib.RingTheory.AdicCompletion.Quotient.Ideal
+public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
+public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
+public import ReasLib.RingTheory.AdicCompletion.Congruence
 public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.Algebra.MvPolynomial.CommRing
 

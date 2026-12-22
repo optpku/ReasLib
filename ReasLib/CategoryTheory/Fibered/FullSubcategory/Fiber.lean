@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
+public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

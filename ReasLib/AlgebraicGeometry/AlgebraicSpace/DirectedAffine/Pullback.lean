@@ -7,9 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.DirectedAffine.Limit
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
+public import Mathlib.CategoryTheory.Limits.Types.Limits
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.DirectedAffine.Comparison
 
 /-!

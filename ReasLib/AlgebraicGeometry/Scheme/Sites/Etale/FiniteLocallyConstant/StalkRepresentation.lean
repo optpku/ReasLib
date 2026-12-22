@@ -12,7 +12,14 @@ public import Mathlib.CategoryTheory.Sites.Point.Basic
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite.UnderlyingModule
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant.YonedaComparison
-public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Fiber
+public import Mathlib.CategoryTheory.Limits.FintypeCat
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import ReasLib.CategoryTheory.Galois.Equivalence
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 
 /-!

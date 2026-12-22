@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.DividedPowers.Scheme
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 
 /-!

@@ -8,8 +8,10 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.AlgebraicGeometry.ResidueField
-public import ReasLib.AlgebraicGeometry.ChowGroup
-public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.GenericPoint
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.Topology.Specialization.Dimension
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import ReasLib.Algebra.KTheory.Milnor.DegreeOne
 public import ReasLib.AlgebraicGeometry.CycleGroup.Pointwise

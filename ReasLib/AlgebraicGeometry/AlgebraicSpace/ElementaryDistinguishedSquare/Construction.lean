@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Sites.LocallyInjective
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.Data.Quot
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ElementaryDistinguishedSquare.Relation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ElementaryDistinguishedSquare
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Sheafification
 
 /-!

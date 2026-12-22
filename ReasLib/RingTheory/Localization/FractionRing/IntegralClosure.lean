@@ -11,8 +11,11 @@ public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.KrullDimension.Relative.Noetherian
-public import ReasLib.RingTheory.LocalRing.ResidueField.FractionRing
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.RingTheory.QuotSMulTop
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.LocalProperties.Semilocal
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
 public import ReasLib.RingTheory.LocalRing.ResidueField.LiesOver
 
 /-!

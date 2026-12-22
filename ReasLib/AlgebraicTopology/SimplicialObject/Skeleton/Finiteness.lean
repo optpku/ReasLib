@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteInstances
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.Finite
+public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import ReasLib.AlgebraicTopology.SimplicialSet.Objwise
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Skeleton.Degreewise
 public import Mathlib.CategoryTheory.Limits.FintypeCat

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.Basic
-public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived
+public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
 public import ReasLib.CategoryTheory.InverseSystem.Milnor.Limit
 import Mathlib.Tactic.CrossRefAttribute
 

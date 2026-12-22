@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.CategoryTheory.Functor.OfSequence
-public import ReasLib.Algebra.Module.IdealPower.Functoriality
+public import ReasLib.Algebra.Module.IdealPower.Hom
 
 /-!
 # Module-category ideal-power Hom systems

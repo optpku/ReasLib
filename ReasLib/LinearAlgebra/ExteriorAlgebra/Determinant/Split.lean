@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.ShortExact
+public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Basic
+public import ReasLib.Algebra.Category.ModuleCat.ShortComplex
 public import ReasLib.LinearAlgebra.Determinant.Projective
 public import Mathlib.RingTheory.Finiteness.Prod
 public import Mathlib.RingTheory.TensorProduct.Finite

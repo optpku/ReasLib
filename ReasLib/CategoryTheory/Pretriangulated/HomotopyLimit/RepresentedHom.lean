@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived
+public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Abelian

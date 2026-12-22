@@ -8,9 +8,10 @@ module
 
 public import ReasLib.LinearAlgebra.ExteriorPower.AdicCompletion
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
-public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.PolynomialPoincare
-public import ReasLib.RingTheory.Kaehler.DeRham.Connection
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.BaseChange
+public import Mathlib.Algebra.Homology.QuasiIso
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import ReasLib.RingTheory.Kaehler.DeRham.Connection
 
 /-!
 # Adic completion of connection terms

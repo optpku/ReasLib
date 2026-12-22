@@ -8,7 +8,7 @@ module
 
 public import ReasLib.RingTheory.QuasiFinite.Localization
 public import ReasLib.RingTheory.RingHom.Fiber.Local
-public import ReasLib.RingTheory.QuasiFinite.Fiber.Dimension
+public import ReasLib.RingTheory.KrullDimension.Fiber.MinimalPrime
 import Mathlib.RingTheory.ZariskisMainTheorem
 import Mathlib.Tactic.CrossRefAttribute
 import ReasLib.RingTheory.KrullDimension.FiniteType.ZeroDimensional

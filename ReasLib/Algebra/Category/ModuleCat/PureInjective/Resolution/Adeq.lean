@@ -13,10 +13,10 @@ public import Mathlib.Algebra.Group.Shrink
 public import Mathlib.CategoryTheory.Abelian.Subcategory
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Comparison
 public import ReasLib.Algebra.Homology.Embedding.Functor
-public import ReasLib.CategoryTheory.Preadditive.HomCongr
-public import ReasLib.Algebra.Category.ModuleCat.PureExt
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Abelian
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Resolution.PureExt
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy.TensorExtension
 
 /-!
 # Augmentation of pure injective coresolutions

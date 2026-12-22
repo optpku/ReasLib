@@ -6,10 +6,20 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ProExtension
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Triangle
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem
 public import ReasLib.CategoryTheory.Pro.HomColimit
+import Mathlib.CategoryTheory.ObjectProperty.Extensions
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.Algebra.Homology.BifunctorShift
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
+public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
+public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
 /-!

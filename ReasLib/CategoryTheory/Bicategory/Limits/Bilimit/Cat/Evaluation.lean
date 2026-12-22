@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Limits.Bilimit.Cat.Basic
+public import Mathlib.CategoryTheory.Category.Cat.Terminal
+public import ReasLib.CategoryTheory.Bicategory.Coyoneda
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.AsSmall
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Constant.Basic
 
 /-!
 # Evaluation for the Cat-valued conical pseudolimit

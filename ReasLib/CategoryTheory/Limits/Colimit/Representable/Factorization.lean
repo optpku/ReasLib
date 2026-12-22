@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Limits.Colimit.Representable
+public import Mathlib.CategoryTheory.Limits.Types.Filtered
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

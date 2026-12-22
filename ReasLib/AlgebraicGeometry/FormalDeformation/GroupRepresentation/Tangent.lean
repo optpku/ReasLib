@@ -6,13 +6,21 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.GroupRepresentation.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.GroupRepresentation.RimSchlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.RimSchlessinger.Schlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.At
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Section
+public import ReasLib.CategoryTheory.Fibered.InfinitesimalAutomorphisms
+public import ReasLib.AlgebraicGeometry.FormalDeformation.GroupRepresentation
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import Mathlib.CategoryTheory.Elements
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 public import ReasLib.RepresentationTheory.Homological.GroupCohomology.Ext
-public import ReasLib.RepresentationTheory.Homological.GroupCohomology.FiniteDimensional
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.RepresentationTheory.Rep.Iso
 

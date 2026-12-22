@@ -11,7 +11,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsor
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Subcanonical
 public import ReasLib.CategoryTheory.Sites.Presheaf.Terminal
 
 /-!

@@ -6,7 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.FilteredDerivedTotal
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.TotalFunctoriality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Below
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cohomology
+public import ReasLib.CategoryTheory.Functor.FullyFaithful.Target
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Filtration
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.TotalHomology
 
 /-!

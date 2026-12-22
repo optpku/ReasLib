@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.System
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.Separation
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Refinement.Hom
 
 /-!

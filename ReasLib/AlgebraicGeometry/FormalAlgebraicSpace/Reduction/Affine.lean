@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Reduction.Thickening
+public import ReasLib.AlgebraicGeometry.Scheme.Reduction.Over
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Limits.Types.Colimits

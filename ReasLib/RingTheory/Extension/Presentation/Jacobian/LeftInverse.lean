@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.LeftInverse
+public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Basic
 public import ReasLib.RingTheory.Extension.Presentation.Jacobian
 
 /-!

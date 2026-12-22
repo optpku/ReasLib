@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Geometry.RingedSpace.Basic
-public import ReasLib.RingTheory.Sequence.QuasiRegular.Regularity
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import ReasLib.RingTheory.Sequence.Koszul.Family
+public import ReasLib.RingTheory.Sequence.QuasiRegular.Basic
 
 /-!
 # Regular finite families of sections on ringed spaces

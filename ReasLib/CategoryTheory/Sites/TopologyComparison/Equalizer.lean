@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
 public import ReasLib.CategoryTheory.Sites.Cohomology.Objectwise
-public import ReasLib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 import Mathlib.Tactic.CrossRefAttribute
 

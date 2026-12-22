@@ -8,7 +8,9 @@ module
 
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
-public import ReasLib.RingTheory.AdicCompletion.LocalMap
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

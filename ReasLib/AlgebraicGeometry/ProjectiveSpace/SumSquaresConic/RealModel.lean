@@ -11,12 +11,31 @@ public import Mathlib.RingTheory.LaurentSeries
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.SumSquaresConic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.SplitConic
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus
-public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.GenusZero
-public import ReasLib.AlgebraicGeometry.Scheme.Model.GoodReduction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 import Mathlib.Tactic.Ring
-import ReasLib.AlgebraicGeometry.ProjectiveSpace.Regular
-import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Smooth
-import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.DimensionOne
+import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
+import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+import ReasLib.AlgebraicGeometry.Scheme.Geometrically.PointwiseRegular
+import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal
+import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Regular
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Noetherian
+import ReasLib.CategoryTheory.Monoidal.Picard
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.DegreeOpenSections
+import ReasLib.Algebra.DirectSum.InternalGrading
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Reindex
+import Mathlib.CategoryTheory.GradedObject.Braiding
+import ReasLib.CategoryTheory.GradedObject.Monoid
+import Mathlib.CategoryTheory.RepresentedBy
+import Mathlib.AlgebraicGeometry.Sites.Representability
+import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
 
 /-!
 # Splitting a sum of squares over complex power series

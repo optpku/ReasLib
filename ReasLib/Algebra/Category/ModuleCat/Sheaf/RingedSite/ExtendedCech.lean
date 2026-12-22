@@ -8,7 +8,11 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient
 public import ReasLib.Algebra.Category.Ring.Sheaf.Localization
 public import ReasLib.AlgebraicTopology.Cech.OrderedIndex

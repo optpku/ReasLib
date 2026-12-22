@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 public import ReasLib.RingTheory.Localization.Away.PowerQuotient
 public import Mathlib.AlgebraicGeometry.Modules.Tilde

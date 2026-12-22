@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Descent.HomPresheaf.Basic
+public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
 
 /-!
 # Endpoint isomorphisms for canonical Hom-presheaves

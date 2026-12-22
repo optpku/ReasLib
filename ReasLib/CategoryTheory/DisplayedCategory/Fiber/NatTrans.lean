@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DisplayedCategory.Fiber.Functor
+public import ReasLib.CategoryTheory.DisplayedCategory.Fiber
 public import ReasLib.CategoryTheory.DisplayedCategory.NatTrans
 
 /-!

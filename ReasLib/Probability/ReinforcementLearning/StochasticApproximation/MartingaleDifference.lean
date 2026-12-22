@@ -11,7 +11,6 @@ import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.StepSiz
 import ReasLib.Probability.ReinforcementLearning.Probability.Martingale.Convergence
 import ReasLib.Probability.ReinforcementLearning.MeasureTheory.Function.ConditionalExpectation.Basic
 import ReasLib.Probability.ReinforcementLearning.MeasureTheory.Function.L1Space.Integrable
-import ReasLib.Probability.ReinforcementLearning.Order.Filter.Basic
 
 /-!
 Almost-sure convergence with martingale-difference noise.

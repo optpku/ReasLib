@@ -9,7 +9,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
-public import ReasLib.RingTheory.Ideal.PrimeContainment
 
 /-!
 # The union of two coordinate planes

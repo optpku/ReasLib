@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import ReasLib.Algebra.Module.Eilenberg
 public import ReasLib.Algebra.Module.StableFree
 public import ReasLib.Algebra.Module.CountablyGenerated.Basic
 import Mathlib.Tactic.CrossRefAttribute

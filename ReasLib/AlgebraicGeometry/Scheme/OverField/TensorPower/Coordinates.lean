@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.TensorPower
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 
 /-!
 # Coordinates on tensor powers

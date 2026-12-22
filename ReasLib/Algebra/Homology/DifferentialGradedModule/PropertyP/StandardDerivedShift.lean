@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.Algebra.Homology.DifferentialGradedModule.PropertyP.StandardDerived
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Shift.Category
 public import Mathlib.CategoryTheory.Shift.Localization
 
 /-! # Explicit shift comparisons for the actual property-P derived model

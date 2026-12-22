@@ -8,7 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.InfiniteOrderFibre.Presentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Functoriality
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Sheafification.Lift
 
 /-!
 # Semilinear integer-translation quotient spaces

@@ -6,10 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Localization.Away
-public import ReasLib.Algebra.Homology.DerivedCategory.Linear
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
+public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.Algebra.Module.LocalizedModule.Away
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
+public import Mathlib.Algebra.Homology.DerivedCategory.Linear
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import Mathlib.Algebra.Homology.ShortComplex.Linear
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

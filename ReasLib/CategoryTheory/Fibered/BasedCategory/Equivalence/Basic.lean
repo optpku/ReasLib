@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
-public import ReasLib.CategoryTheory.Fibered.BasedCategory.Whiskering
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
 public import Mathlib.CategoryTheory.Whiskering
 import Mathlib.Tactic.CrossRefAttribute
 

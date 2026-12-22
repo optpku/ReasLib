@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Topology.Sheaves.PUnit
 public import ReasLib.AlgebraicGeometry.RingedSpace.Definition
-public import ReasLib.Topology.Sheaf.Skyscraper
+public import ReasLib.Topology.Sheaves.Skyscraper
 
 /-!
 # Point ringed spaces

@@ -6,11 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.FiniteType
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Isomorphism
+public import Mathlib.AlgebraicGeometry.Scheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
 
 /-!
 # Fitting ideal sheaves of relative differentials

@@ -7,9 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Functors
-public import ReasLib.CategoryTheory.GradedObject.Homology
-public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
+public import Mathlib.Algebra.Homology.QuasiIso
 
 /-!
 # Filtered quasi-isomorphisms

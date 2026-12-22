@@ -10,8 +10,6 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Transport
 public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Basic
 public import ReasLib.CategoryTheory.MorphismProperty.Localization.Denominator.Final
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.LeftFractionColimit
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit
 
 /-!
 # Derived definedness on denominator categories

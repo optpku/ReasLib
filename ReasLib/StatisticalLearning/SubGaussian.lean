@@ -8,9 +8,11 @@ import ReasLib.Order.ConditionallyCompleteLattice.Finset
 import ReasLib.Probability.Concentration.Chernoff
 import ReasLib.Probability.Moments.MGF
 import ReasLib.Probability.Moments.SubGaussian
-import ReasLib.StatisticalLearning.MeasureInfrastructure
-import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import ReasLib.Analysis.Real.FiniteSum
+import ReasLib.MeasureTheory.Measure.FinsetSup
+import ReasLib.Probability.Concentration.ExpectedMaximum
+import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Topology.Order.OrderClosed
 
 /-!

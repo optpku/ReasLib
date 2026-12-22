@@ -6,9 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteLocallyFree
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.BaseChange
+public import Mathlib.Data.Setoid.Partition
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Spectral.ConstructibleTopology
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
 public import ReasLib.AlgebraicGeometry.Scheme.LocallyClosedReduction
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.LocallyQuasiFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.Stratification
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 

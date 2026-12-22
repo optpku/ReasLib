@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.AffineSpace.SquareMap
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.SquareMorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField
 public import ReasLib.Topology.KrullDimension.Local
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth

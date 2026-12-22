@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Module.Graded.Action
+public import Mathlib.Algebra.GradedMulAction
 
 /-!
 # Quotients of internally graded modules

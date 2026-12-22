@@ -6,9 +6,18 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Basic
-public import ReasLib.CategoryTheory.Fibered.CategoryOver.Equivalence
-import ReasLib.CategoryTheory.Fibered.FiberwiseEquivalence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Sites.Descent.HomPresheaf.StrongTrans
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Pseudofunctor
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

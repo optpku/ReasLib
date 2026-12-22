@@ -11,13 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AffineSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DerivedSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sheaf.AffineBasis
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection
-public import ReasLib.RingTheory.Kaehler.DeRham.Exterior
+public import ReasLib.RingTheory.Kaehler.DeRham
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 public import ReasLib.LinearAlgebra.ExteriorPower.FormWedge
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Properties
-public import ReasLib.CategoryTheory.Sites.ModuleSheafGrothendieck
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Topology.Sheaves.Functors
 

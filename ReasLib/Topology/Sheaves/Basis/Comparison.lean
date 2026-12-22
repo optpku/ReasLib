@@ -12,7 +12,7 @@ public import Mathlib.Topology.Sheaves.Sheaf
 public import Mathlib.Topology.Sheaves.Presheaf
 public import Mathlib.Topology.Sheaves.Stalks
 public import ReasLib.Topology.Sheaves.Basis.Neighborhoods
-public import ReasLib.Topology.Sheaves.Basis.SheafCondition
+public import ReasLib.Topology.Sheaves.Basis.Cover
 
 /-!
 # Comparison of sheaves on a basis with sheaves on the ambient space

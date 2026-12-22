@@ -14,8 +14,9 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Operations
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.Topology.Specialization.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily
 

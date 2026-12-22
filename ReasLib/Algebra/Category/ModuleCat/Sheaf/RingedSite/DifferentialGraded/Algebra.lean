@@ -8,7 +8,10 @@ module
 
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.Algebra.Homology.ComplexShapeSigns
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSiteTensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

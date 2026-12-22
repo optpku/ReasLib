@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.Grp.Basic
-public import ReasLib.CategoryTheory.Fibered.InGroupoids
-public import ReasLib.CategoryTheory.Groupoid.Abelian
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -24,7 +24,7 @@ public import Mathlib.Algebra.Category.Ring.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Stalk
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
 public import ReasLib.Topology.Sheaves.Basis.Comparison
-public import ReasLib.Topology.Sheaves.Basis.Algebraic.Restriction
+public import ReasLib.Topology.Sheaves.Basis.Algebraic.Basic
 public import ReasLib.Algebra.Category.Ring.Sheaf
 
 /-!

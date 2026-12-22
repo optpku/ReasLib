@@ -8,8 +8,10 @@ module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.EtaleCover
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Fppf
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 
 /-!
 # Local tests for monomorphisms of formal algebraic spaces

@@ -7,9 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Conormal
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Sections
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
 
 /-!
 # Differentials of a groupoid scheme

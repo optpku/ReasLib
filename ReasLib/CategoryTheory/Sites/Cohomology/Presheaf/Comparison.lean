@@ -8,7 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
 public import Mathlib.Algebra.Category.Grp.Ulift
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution
+public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.Sites.Sheafification.FreeAbelianYoneda

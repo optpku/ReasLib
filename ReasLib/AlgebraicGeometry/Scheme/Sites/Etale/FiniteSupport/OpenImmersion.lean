@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.CommSq
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Presheaf
+public import Mathlib.Algebra.Category.Grp.Colimits
+public import Mathlib.AlgebraicGeometry.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Admissible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.OpenImmersion
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous

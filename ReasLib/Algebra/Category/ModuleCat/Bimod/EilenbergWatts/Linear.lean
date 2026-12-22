@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.TensorProduct
-public import ReasLib.Algebra.Category.ModuleCat.Bimod.RelativeTensor.ModuleFunctor
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.RelativeTensor.Functor
 
 /-!

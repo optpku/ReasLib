@@ -8,7 +8,6 @@ module
 
 public import ReasLib.RingTheory.DividedPowers.Envelope.FiniteStage
 public import ReasLib.RingTheory.DividedPowers.AdicCompletion
-public import ReasLib.RingTheory.DividedPowers.Quotient
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-!

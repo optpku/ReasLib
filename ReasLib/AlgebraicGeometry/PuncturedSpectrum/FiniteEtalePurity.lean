@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
-public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.PrincipalQuotient
+public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Spec.IdealSubobject
+public import ReasLib.RingTheory.Ideal.Principal
+public import ReasLib.RingTheory.LocalRing.Quotient
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Purity
 public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
 public import ReasLib.RingTheory.Depth

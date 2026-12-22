@@ -9,7 +9,8 @@ module
 public import ReasLib.Algebra.Homology.HomotopyCategory.Injective.Resolution
 public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Map
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Functorial
-public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Adjunction
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

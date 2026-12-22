@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomDirectImage
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 
 /-!
 # The site projection for étale restriction along an open immersion

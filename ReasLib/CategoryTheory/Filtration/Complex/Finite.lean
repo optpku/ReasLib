@@ -10,7 +10,7 @@ public import ReasLib.CategoryTheory.Filtration.Complex.Definition
 public import ReasLib.CategoryTheory.Filtration.Finite
 public import ReasLib.CategoryTheory.Filtration.FinitePreadditive
 public import ReasLib.CategoryTheory.Filtration.Complex.Functors
-public import ReasLib.CategoryTheory.GradedObject.Homology
+public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import ReasLib.Algebra.Homology.HomotopyCategory.Acyclic
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift

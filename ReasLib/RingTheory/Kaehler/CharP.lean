@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Algebra.ZMod
 public import Mathlib.RingTheory.Kaehler.Polynomial
-public import ReasLib.Algebra.CharP.RingHom
 public import ReasLib.RingTheory.Polynomial.CharP
 public import Mathlib.Tactic.CrossRefAttribute
 

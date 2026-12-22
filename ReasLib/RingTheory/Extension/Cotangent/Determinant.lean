@@ -8,7 +8,9 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
-public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Local
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Basic
+public import ReasLib.RingTheory.Extension.Presentation.Localization
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex
 public import ReasLib.RingTheory.Extension.Presentation.Jacobian
 

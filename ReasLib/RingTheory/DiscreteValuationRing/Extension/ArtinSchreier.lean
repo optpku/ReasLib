@@ -8,7 +8,6 @@ module
 
 public import ReasLib.FieldTheory.ArtinSchreier
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension.IntegralClosure
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Residue
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.TotalRamification
 import Mathlib.Tactic.CrossRefAttribute

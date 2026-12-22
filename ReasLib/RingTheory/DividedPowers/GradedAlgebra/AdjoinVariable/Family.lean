@@ -10,7 +10,9 @@ public import Mathlib.CategoryTheory.Iso
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.Data.Finset.Basic
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Category
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Hom
+public import Mathlib.Data.Finset.NatAntidiagonal
+public import Mathlib.RingTheory.DividedPowers.Basic
 
 /-!
 # Adjoining an indexed family to a graded divided-power algebra

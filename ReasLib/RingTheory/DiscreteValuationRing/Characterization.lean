@@ -8,7 +8,6 @@ module
 
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import ReasLib.RingTheory.Valuation.Noetherian
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

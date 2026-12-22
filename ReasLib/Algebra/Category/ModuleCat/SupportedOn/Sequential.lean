@@ -8,9 +8,8 @@ module
 
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Derived
-public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.NonminimalPrimeSequence
+public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.NonminimalPrimes
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.PointTerms
-public import ReasLib.RingTheory.KrullDimension.Finite
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Topology.KrullDimension
 

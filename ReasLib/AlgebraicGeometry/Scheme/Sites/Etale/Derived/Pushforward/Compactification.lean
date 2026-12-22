@@ -7,9 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
+public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction

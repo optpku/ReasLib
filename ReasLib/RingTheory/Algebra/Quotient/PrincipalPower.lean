@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
-public import ReasLib.RingTheory.Algebra.Quotient.BaseIdeal
+public import Mathlib.RingTheory.Ideal.Over
+public import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped
 public import ReasLib.RingTheory.Ideal.Principal
 
 /-!

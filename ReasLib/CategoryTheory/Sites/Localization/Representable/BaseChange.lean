@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Localization.Representable
 public import ReasLib.CategoryTheory.Sites.Over
-public import ReasLib.CategoryTheory.Sites.Topos.Localized
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.Order
-public import ReasLib.CategoryTheory.Sites.TopologicalRing
+public import Mathlib.CategoryTheory.Sites.Sheaf
+public import Mathlib.Topology.Category.TopCommRingCat
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.StructureSheaf
 
 /-!

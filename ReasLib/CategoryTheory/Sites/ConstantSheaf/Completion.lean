@@ -8,7 +8,11 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Category.Ring.Limits
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Flat
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.IdealPower
 import Mathlib.Tactic.CrossRefAttribute

@@ -7,10 +7,20 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
-public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence.Flat
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.BaseChange.InternalHom
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.Composition
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Equivalence
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Pushout.Comparison
+public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Functoriality
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
+public import ReasLib.Algebra.Homology.DerivedCategory.InjectiveAmplitude
+public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Composition
 public import ReasLib.RingTheory.Algebra.TensorProduct.BaseChange

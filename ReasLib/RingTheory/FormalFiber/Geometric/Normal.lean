@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.FormalFiber.FieldProperty
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Basic
+public import ReasLib.RingTheory.FormalFiber.FieldProperty.Laws
 public import ReasLib.RingTheory.Normal.GeometricallyNormal
 import Mathlib.Tactic.CrossRefAttribute
 

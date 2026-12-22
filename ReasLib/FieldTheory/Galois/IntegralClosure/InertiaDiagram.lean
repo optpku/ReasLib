@@ -12,7 +12,9 @@ public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.UnramifiedExtension
 public import ReasLib.RingTheory.Ideal.Inertia
-public import ReasLib.RingTheory.Invariant.ResidueField
+public import Mathlib.RingTheory.Invariant.Galois
+public import ReasLib.Algebra.Group.Action.Stabilizer
+public import ReasLib.RingTheory.LocalRing.ResidueField.LiesOver
 public import ReasLib.Topology.Category.ProfiniteGrp.InertiaDiagram
 
 /-!
@@ -30,7 +32,7 @@ intermediate field.
 
 open scoped Pointwise
 open AlgebraicGeometry AlgebraicGeometry.Scheme.FunctionFieldExtension
-open CategoryTheory EtaleFundamentalGroup Ideal Ideal.ResidueField.Invariant InfiniteGalois
+open CategoryTheory EtaleFundamentalGroup Ideal InfiniteGalois
 open IsLocalRing
 
 universe u

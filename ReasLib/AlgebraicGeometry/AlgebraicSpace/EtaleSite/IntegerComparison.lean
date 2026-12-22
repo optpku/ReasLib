@@ -15,7 +15,7 @@ public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Coproduct
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerExtension
 

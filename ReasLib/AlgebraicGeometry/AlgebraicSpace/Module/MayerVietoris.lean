@@ -7,9 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ElementaryDistinguishedSquare
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.OpenImmersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
+public import Mathlib.Topology.Sets.Opens
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Glueing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.LowerShriek

@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Biproduct
-public import ReasLib.CategoryTheory.Filtration.Strict.Abelian
+public import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
+public import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
+public import ReasLib.CategoryTheory.Filtration.Strict.Abelian.Comparison
+public import ReasLib.CategoryTheory.Filtration.Strict.Abelian.Stage
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

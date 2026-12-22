@@ -7,8 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Linear
-public import ReasLib.CategoryTheory.Functor.Equivalence
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Enriched cochain homotopy over a linear base ring
@@ -33,7 +38,6 @@ open CategoryTheory
 open CochainComplex.HomComplex
 open DifferentialGradedCategory
 open scoped DifferentialGradedCategory
-open scoped CategoryTheory.CochainComplex.Enriched.Over
 
 namespace CategoryTheory.CochainComplex.Enriched.Over
 

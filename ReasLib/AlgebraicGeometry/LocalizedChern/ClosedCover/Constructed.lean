@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.LocalizedChern.ClosedCover
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward.Composition
+public import ReasLib.AlgebraicGeometry.BivariantClass.Vanishing
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.VectorBundle
 public import Mathlib.Algebra.Group.Subgroup.Basic
 
 /-!

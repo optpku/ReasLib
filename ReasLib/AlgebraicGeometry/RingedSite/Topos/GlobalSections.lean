@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Basic
-public import ReasLib.CategoryTheory.Sites.Topos.Sections
+public import Mathlib.Algebra.Category.Ring.Limits
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import Mathlib.Algebra.Category.ModuleCat.Limits
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.Module.Internal.ChangeOfRings
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
 /-!

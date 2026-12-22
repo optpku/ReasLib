@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.OfSequence.Colimit
+public import Mathlib.CategoryTheory.Functor.OfSequence
 public import ReasLib.CategoryTheory.Pro.HomColimit
 public import ReasLib.CategoryTheory.Pro.Sequential.Realization
 

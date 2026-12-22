@@ -9,8 +9,8 @@ module
 public import Mathlib.RingTheory.LocalRing.Quotient
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import ReasLib.RingTheory.AdicCompletion.AlgebraMap
-public import ReasLib.RingTheory.AdicCompletion.Cofinal
-public import ReasLib.RingTheory.AdicCompletion.LocalMap
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 
 /-!
 # Finite maps on maximal-ideal completions

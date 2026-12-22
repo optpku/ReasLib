@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomologicalComplex.Flat.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
 public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise
 public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FinitePresentation
 public import ReasLib.RingTheory.Finiteness.Projective

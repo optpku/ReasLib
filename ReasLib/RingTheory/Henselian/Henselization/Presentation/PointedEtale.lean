@@ -9,9 +9,7 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale.AtPrime
-public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale.Localization
 public import ReasLib.Algebra.Category.CommAlgCat.Over.Etale.Neighborhood
-public import ReasLib.Algebra.Category.CommAlgCat.Over.Target.Localization
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.RingHom.IndEtale.Henselian.ResiduePoint
 

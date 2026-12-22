@@ -6,21 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.StructureSheafPresentation
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
 
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ringed
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoids
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
 /-!

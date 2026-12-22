@@ -7,8 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
-public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.Localization
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
+public import Mathlib.RingTheory.Flat.Localization
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

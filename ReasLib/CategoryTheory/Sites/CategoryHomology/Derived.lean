@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
-public import ReasLib.CategoryTheory.Preadditive.Projective.Preserves
 public import ReasLib.CategoryTheory.Limits.ChangeOfIndex
 public import ReasLib.CategoryTheory.Sites.Presheaf.InverseImage
 import Mathlib.Tactic.CrossRefAttribute

@@ -7,9 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Conormal.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ScalarDescent
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
 
 /-!
 # Kernel comparisons for first-order thickenings

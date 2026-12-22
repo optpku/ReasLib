@@ -10,9 +10,14 @@ public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.CategoryTheory.DerivedCategory.Truncation.Cochain
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.CotangentComplex.HomologyZero
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.CotangentComplex.Transitivity
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.CotangentComplex.NaiveComparison
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.CotangentComplex
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent.Transitivity
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.Transitivity
 
 /-!
 # Low-degree Ext comparisons for ringed-space cotangent complexes

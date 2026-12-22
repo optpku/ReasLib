@@ -10,7 +10,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.RingTheory.Localization.Module
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
 public import ReasLib.RingTheory.Algebra.IsEpi.Localization.Basic
-public import ReasLib.RingTheory.Algebra.IsEpi.ModuleCat
+public import Mathlib.Algebra.Category.Ring.Epi
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

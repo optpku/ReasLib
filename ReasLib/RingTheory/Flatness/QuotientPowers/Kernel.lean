@@ -8,13 +8,11 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.RingTheory.Filtration
-public import ReasLib.Algebra.Module.LocalizedModule.Kernel
-public import ReasLib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import ReasLib.RingTheory.Flatness.IdealTensor
 public import ReasLib.RingTheory.Flatness.QuotientPowers
 public import ReasLib.RingTheory.Algebra.TensorProduct.Finite
-public import ReasLib.RingTheory.Ideal.Tensor.Map
-public import ReasLib.RingTheory.Ideal.KrullIntersection.Localization
+public import Mathlib.RingTheory.Support
 public import ReasLib.RingTheory.Localization.AtPrime.Module
 public import ReasLib.RingTheory.Localization.TensorProduct
 

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.InverseSystem.EventualIso
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

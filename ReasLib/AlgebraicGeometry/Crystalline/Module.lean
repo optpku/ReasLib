@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Crystalline.Site
+public import ReasLib.AlgebraicGeometry.Crystalline.Object
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
@@ -24,7 +27,6 @@ morphisms to be isomorphisms.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.Scheme.Crystalline
 
 namespace CrystallineModuleSheaf
 

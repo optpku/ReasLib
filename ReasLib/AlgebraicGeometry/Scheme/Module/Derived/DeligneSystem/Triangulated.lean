@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ProExtension
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem
+public import ReasLib.CategoryTheory.Pro.HomColimit
 
 /-!
 # Distinguished triangles of Deligne systems

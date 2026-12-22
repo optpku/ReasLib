@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Derived.TorDimension
+public import Mathlib.CategoryTheory.Sites.Over
+public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.FlatRepresentative
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 

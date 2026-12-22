@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.FinitePresentation
 
 /-!
 # Space-level quotient points of a quasi-coherent module

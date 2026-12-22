@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal.MorphismProperty
+public import Mathlib.AlgebraicGeometry.Geometrically.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 
 /-!

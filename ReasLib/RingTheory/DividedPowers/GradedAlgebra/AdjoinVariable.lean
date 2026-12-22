@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra
+public import Mathlib.Data.Finset.NatAntidiagonal
+public import Mathlib.RingTheory.DividedPowers.Basic
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Tactic.CrossRefAttribute

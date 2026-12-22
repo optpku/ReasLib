@@ -7,9 +7,26 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Conormal.Splitting
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Quasicoherent
+public import Mathlib.AlgebraicGeometry.Scheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Retraction
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
+import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricAlgebra.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetric
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import Mathlib.LinearAlgebra.Basis.VectorSpace

@@ -12,7 +12,6 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import ReasLib.RingTheory.Ideal.Inertia
-public import ReasLib.RingTheory.LocalRing.Integral
 public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 public import ReasLib.RingTheory.Polynomial.Local
 

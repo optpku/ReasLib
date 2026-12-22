@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-public import ReasLib.Algebra.Module.Graded.Hilbert.Rank
+public import ReasLib.Algebra.Module.Graded.Hilbert
+public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Rank
+public import ReasLib.LinearAlgebra.Dimension.FractionRing
 public import ReasLib.Algebra.Module.Graded.LocallyFinite
 public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.RingTheory.GradedAlgebra.Quotient

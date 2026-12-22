@@ -6,8 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Calculus
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Right
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Functor.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Functor.Right
+public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Denominator
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Naturality.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Naturality.Right
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.FullSubcategory
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.Tactic.CrossRefAttribute
 

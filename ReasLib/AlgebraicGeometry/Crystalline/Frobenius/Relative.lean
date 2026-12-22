@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Relative
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import ReasLib.Algebra.CharP.Frobenius
+public import ReasLib.AlgebraicGeometry.Scheme.Characteristic.Prime
 public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 

@@ -6,12 +6,19 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Transport
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Effective
+public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.Scheme.Seminormal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism.WeakNormalization.Normal
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
 
 /-!
 # Locally finite type schemes over a fixed base

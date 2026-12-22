@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.Shifted
 public import ReasLib.CategoryTheory.Homology.ShortComplex.Cycles
-public import ReasLib.CategoryTheory.ShortComplex.PreservesHomology
 public import Mathlib.CategoryTheory.Abelian.Exact
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Images
 public import Mathlib.Tactic.CrossRefAttribute

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.BaseChange.Comparison.At
+public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.At
+public import ReasLib.CategoryTheory.Monoidal.Closed.PullbackComparison.Natural
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.CategoryTheory.Monoidal.Functor.TensorComparison
 import Mathlib.Tactic.CrossRefAttribute

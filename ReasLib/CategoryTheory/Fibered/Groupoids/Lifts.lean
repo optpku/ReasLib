@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.CommSq
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Fiber
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.CategoryTheory.Fibered.UnderLift
 
 /-!

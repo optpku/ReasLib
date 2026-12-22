@@ -9,8 +9,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.Algebra.Category.FGModuleCat.FiniteProducts
-public import ReasLib.Algebra.Category.CommAlgCat.Over.SquareZero.FiniteProducts
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import ReasLib.Algebra.Category.CommAlgCat.Over.SquareZero
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 
 /-!
 # Finitely generated square-zero extensions in `S`-Alg/`R`

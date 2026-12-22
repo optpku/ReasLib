@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit.Comparison
+public import Mathlib.CategoryTheory.Localization.HomEquiv
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit.Basic
 
 /-!
 # Representatives in the abstract right-fraction Hom-colimit

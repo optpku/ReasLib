@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Galois.Equivalence
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
-public import ReasLib.CategoryTheory.Action.Finite.Exact
+public import ReasLib.CategoryTheory.Action.Finite.Forget
 public import ReasLib.CategoryTheory.Galois.Equivalence
 public import ReasLib.CategoryTheory.Galois.InducedHom
 

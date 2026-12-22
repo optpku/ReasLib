@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.PuncturedAffineSpace
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
+public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
 public import Mathlib.Topology.Sets.Closeds
 import Mathlib.Tactic.CrossRefAttribute
 

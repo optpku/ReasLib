@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
 
 /-!

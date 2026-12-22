@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Fiber
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
 public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic

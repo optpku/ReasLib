@@ -6,8 +6,28 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LambdaEndpointAssembly
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactRootsPullback
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteDualStalkComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactLeftComposition
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCompactSupportBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.DegreeOpenSections
+public import ReasLib.Algebra.DirectSum.InternalGrading
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Reindex
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import Mathlib.CategoryTheory.RepresentedBy
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import Mathlib.AlgebraicGeometry.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.LocallyOfFiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ClosedPoint
 
 /-!
 # Geometric base change for the source of curve duality

@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.InducedCategory
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 
 /-!
 # Groupoids of points of a restricted groupoid

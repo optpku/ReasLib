@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.EtaleBaseChange.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Isomorphism
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.EtaleBaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 

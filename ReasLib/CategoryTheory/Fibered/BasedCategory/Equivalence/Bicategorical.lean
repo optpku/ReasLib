@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Equivalence
+import ReasLib.CategoryTheory.Bicategory.Equivalence.Calculus.Equality
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.OnHom
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.ObjectProperty
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Morphism.Transport
-public import ReasLib.CategoryTheory.Pretriangulated.TriangleMorphism.Uniqueness
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 public import Mathlib.Tactic.CrossRefAttribute

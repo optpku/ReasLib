@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution
-public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Equivalence
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Trivialization
 
 /-!
 # Split square-zero solution of the identity ringed-space diagram

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.ExtendNat.Homology
+public import Mathlib.Algebra.Homology.CochainComplexPlus
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
 public import ReasLib.CategoryTheory.Sites.Cech.Sheaf
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 import Mathlib.Tactic.CrossRefAttribute

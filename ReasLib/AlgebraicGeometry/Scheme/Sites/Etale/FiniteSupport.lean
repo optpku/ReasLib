@@ -12,7 +12,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.GroupTheory.FreeAbelianGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsSupportedIn
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 public import ReasLib.Topology.LocallyClosed.Subsets
 
 /-!

@@ -6,10 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import Mathlib.Algebra.Homology.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 public import Mathlib.Tactic.CrossRefAttribute
 

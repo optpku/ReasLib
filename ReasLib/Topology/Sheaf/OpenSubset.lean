@@ -7,8 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Topology.Opens.Inclusion
-public import ReasLib.Topology.Sheaf.Pullback
-public import ReasLib.Topology.Sheaves.OpenSubset.Restriction
+public import ReasLib.Topology.Sheaves.Pullback.Composition
+public import Mathlib.Algebra.Category.Grp.Colimits
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Category.Grp.Limits
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
+public import ReasLib.Topology.Opens.Subspace
 
 /-!
 # Restriction of sheaves to open subspaces

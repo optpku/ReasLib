@@ -12,9 +12,13 @@ public import ReasLib.RingTheory.Depth
 public import ReasLib.RingTheory.Gorenstein.Local
 public import ReasLib.RingTheory.Normal.Ring
 public import ReasLib.RingTheory.Etale.LocalProperty
-public import ReasLib.RingTheory.Etale.Noetherian
-public import ReasLib.RingTheory.KrullDimension.Etale
-public import ReasLib.RingTheory.Etale.RegularLocal
+import Mathlib.RingTheory.Finiteness.Descent
+public import Mathlib.RingTheory.Ideal.Height
+public import Mathlib.RingTheory.QuasiFinite.Basic
+public import ReasLib.RingTheory.KrullDimension.Fiber
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+import ReasLib.RingTheory.Etale.Neighborhood.LocalConsequences
+import ReasLib.RingTheory.RegularLocalRing.Fiber
 
 /-!
 # Local-ring properties invariant at étale primes

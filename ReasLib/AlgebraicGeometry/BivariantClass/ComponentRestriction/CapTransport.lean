@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.ComponentRestriction
-public import ReasLib.AlgebraicGeometry.ChowGroup.FlatPullback.Identity
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
 /-!
 # Transport across equal gradings for component restrictions

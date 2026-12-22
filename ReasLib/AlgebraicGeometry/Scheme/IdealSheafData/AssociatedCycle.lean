@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.CycleGroup
-public import ReasLib.AlgebraicGeometry.Noetherian.IrreducibleComponents
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.GenericPointLength
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.RingTheory.Length
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
+public import ReasLib.Topology.Specialization.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DeltaDimension
 
 /-!

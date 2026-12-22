@@ -14,10 +14,33 @@ public import Mathlib.Topology.Clopen
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
-public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Pseudofunctor
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoidsOver.Hom.Equivalence
-public import ReasLib.AlgebraicGeometry.FiniteHilbertStack.Lci
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyOfType
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.AlgebraicGeometry.FiniteHilbertStack.Basic
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Slice.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Bicategory.HomotopyCategory.Category
+import ReasLib.CategoryTheory.Zigzag.Groupoid
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
 
 /-!
 # Countable coproduct of LCI Hilbert stacks
@@ -34,7 +57,6 @@ by gluing the images of `lciForgetToY` along that clopen cover.
 open CategoryTheory AlgebraicGeometry Functor
 
 open FiberedCategoryOver.Groupoids
-open StackOver.Groupoids.Hom
 open scoped Bicategory
 
 noncomputable section

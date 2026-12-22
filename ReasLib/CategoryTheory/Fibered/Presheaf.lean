@@ -6,16 +6,17 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Cleavage.Pseudofunctor
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Coherence
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Presheaves on fibers of a fibered category
 
-This file owns the coefficient-independent restriction and reindexing operations for presheaves
-on the total category of a fibered category.  The optional bundled projective-preservation
-interface lives in `ReasLib.CategoryTheory.Fibered.Presheaf.Projective`.
+`restrict` restricts a presheaf on the total category to a fiber.
+`restrictMap` gives the corresponding restriction of natural transformations.
 -/
 
 @[expose] public section

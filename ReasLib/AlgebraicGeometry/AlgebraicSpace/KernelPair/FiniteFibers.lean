@@ -9,7 +9,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.KernelPair
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 
 /-!
 # Finite fibres of étale morphisms with quasi-compact kernel-pair projections

@@ -11,7 +11,11 @@ public import Mathlib.Algebra.Homology.Single
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.DegreeZero
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.Opposite
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.TensorProduct
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Opposite
 
 /-!
 # Ordinary Bimodules as Differential Graded Bimodules

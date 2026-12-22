@@ -6,9 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupScheme.Connected
-public import ReasLib.AlgebraicGeometry.GroupScheme.GeometricallyIrreducible
+public import ReasLib.AlgebraicGeometry.Group.ResidueField
 public import ReasLib.AlgebraicGeometry.GroupScheme.QuasiCompact
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.CategoryTheory.Monoidal.Grp.Factorization
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import ReasLib.AlgebraicGeometry.GroupScheme.Subgroup.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.ConnectedComponent
 

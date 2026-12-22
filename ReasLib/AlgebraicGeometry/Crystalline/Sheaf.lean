@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Crystalline.Thickening
+public import ReasLib.AlgebraicGeometry.Crystalline.Object
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import Mathlib.Topology.Sheaves.Functors
 
 /-!
@@ -23,7 +26,6 @@ conditions.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite
-open AlgebraicGeometry.Scheme.Crystalline
 
 universe u v
 

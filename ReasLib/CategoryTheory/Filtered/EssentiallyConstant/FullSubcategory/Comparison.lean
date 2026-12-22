@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory
+public import Mathlib.CategoryTheory.ObjectProperty.Retract
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Transport
 public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Limits.Comparison
 
 /-!

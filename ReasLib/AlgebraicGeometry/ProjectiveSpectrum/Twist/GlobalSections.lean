@@ -6,9 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Multiplication
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Basic
 public import Mathlib.Algebra.DirectSum.Internal
 
 /-!

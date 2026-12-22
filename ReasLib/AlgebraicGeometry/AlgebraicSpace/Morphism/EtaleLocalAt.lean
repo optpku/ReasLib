@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
-public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Germ
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 
 /-!
 # Étale scheme squares through a point of a morphism of algebraic spaces
@@ -40,7 +43,5 @@ end existsEtaleSquareAt
 namespace forallEtaleSquareAt
 
 end forallEtaleSquareAt
-
-open Scheme.Germ.MorphismProperty
 
 end AlgebraicGeometry.AlgebraicSpace

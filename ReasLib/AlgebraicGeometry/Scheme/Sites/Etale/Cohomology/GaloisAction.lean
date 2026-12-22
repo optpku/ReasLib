@@ -19,7 +19,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.DirectImage.BaseChange
 public import ReasLib.CategoryTheory.Sites.Cohomology.SectionsComparison
 public import ReasLib.CategoryTheory.Sites.Cohomology.Map
-public import ReasLib.CategoryTheory.Sites.Point.Initial
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import Mathlib.CategoryTheory.Sites.Point.Presheaf
 
 /-!
 # Galois action on geometric étale cohomology and higher-direct-image stalks

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
+public import Mathlib.AlgebraicGeometry.Scheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.LocalCriterion
 import Mathlib.Tactic.CrossRefAttribute
 

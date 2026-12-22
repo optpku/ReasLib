@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.Lipschitz
-public import ReasLib.Analysis.Convex.Subdifferential.Bounded
+public import ReasLib.Analysis.Convex.Lipschitz
+public import ReasLib.Analysis.Convex.SubdifferentialBounded
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 

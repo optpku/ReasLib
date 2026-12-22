@@ -14,7 +14,7 @@ public import ReasLib.CategoryTheory.Sites.Topos.Composition
 public import ReasLib.CategoryTheory.Sites.Topos.TwoMorphism
 public import ReasLib.CategoryTheory.Sites.Simplicial.Augmentation
 public import ReasLib.CategoryTheory.Sites.Simplicial.SheafComparison
-public import ReasLib.CategoryTheory.Sites.Simplicial.Stage
+public import Mathlib.Algebra.Category.Grp.Basic
 
 /-!
 # Augmentation morphisms of topoi, covariant case

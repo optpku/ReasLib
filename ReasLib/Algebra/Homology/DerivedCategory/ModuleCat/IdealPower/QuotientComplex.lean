@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Quotient
-public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Change
 public import ReasLib.Algebra.Homology.HomologicalComplex.ModIdeal.Tensor
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.Algebra.Category.CommRingCat.IdealPower

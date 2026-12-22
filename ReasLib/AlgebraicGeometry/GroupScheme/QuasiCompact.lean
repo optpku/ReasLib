@@ -6,9 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupScheme.GeometricallyIrreducible
+public import ReasLib.AlgebraicGeometry.GroupScheme.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Topology
 public import ReasLib.AlgebraicGeometry.GroupScheme.Topology
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Jacobson
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
+public import ReasLib.RingTheory.LocalProperty
+public import Mathlib.RingTheory.MvPolynomial
+public import ReasLib.RingTheory.LocalRing.ResidueField.MaximalIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.RationalPoint
 public import ReasLib.FieldTheory.IsAlgClosed.Cardinality
 public import ReasLib.Topology.Jacobson.Surjective

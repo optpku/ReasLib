@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-public import ReasLib.Algebra.Module.DescentDatum
+public import ReasLib.LinearAlgebra.TensorProduct.RightModule
 
 /-!
 # The canonical module descent datum

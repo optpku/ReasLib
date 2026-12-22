@@ -6,10 +6,32 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle.Presentation
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.TensorPower
-public import Mathlib.CategoryTheory.Subobject.FactorThru
+public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.Map
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Symmetric.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Construction
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.Algebra.Homology.Embedding.Extend
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
+public import Mathlib.CategoryTheory.Subobject.FactorThru
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
 
 /-!

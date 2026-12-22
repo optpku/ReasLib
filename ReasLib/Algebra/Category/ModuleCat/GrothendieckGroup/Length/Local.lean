@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Length
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Basic
+public import Mathlib.RingTheory.Length
 
 /-!
 # Length over an Artinian local ring

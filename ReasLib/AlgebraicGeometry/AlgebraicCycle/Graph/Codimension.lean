@@ -7,9 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Graph
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Graph
 public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Support
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.Topology.KrullDimension.PureCodimension
 

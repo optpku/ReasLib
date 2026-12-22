@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact.Descent
+public import Mathlib.CategoryTheory.MorphismProperty.Descent
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
 /-!

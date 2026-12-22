@@ -10,7 +10,7 @@ public import Mathlib.Topology.Irreducible
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.GeometricallyIrreducible
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponents
 

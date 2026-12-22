@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.PowerSeries.Exp
-public import ReasLib.AlgebraicGeometry.ChernClass.Total
+public import ReasLib.AlgebraicGeometry.ChernClass.Theory
 
 /-!
 # The formal exponential for the Chern character

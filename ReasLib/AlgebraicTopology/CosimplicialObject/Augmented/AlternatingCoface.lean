@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
-public import ReasLib.CategoryTheory.NatTrans.Arrow
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.Algebra.Homology.Augment
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex

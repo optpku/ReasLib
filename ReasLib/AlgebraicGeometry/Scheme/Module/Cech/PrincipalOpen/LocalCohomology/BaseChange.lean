@@ -6,11 +6,22 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.Sheafification
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.Derived.BaseChange.InverseImage
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.LocalCohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.Derived
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Composition
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
+public import ReasLib.Algebra.Homology.CochainComplex.Nat.Derived
+public import ReasLib.Algebra.Homology.Embedding.Functor
+public import ReasLib.CategoryTheory.DerivedCategory.Ext.TStructure
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Structure
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Quotient
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 
 @[expose] public section
 
@@ -23,7 +34,6 @@ corresponding derived object with support, including the upper cohomology and cl
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace
 open SheafOfModules.ClosedSubset
-open AlgebraicGeometry.RingedSpace.ModuleDerived.Cohomology
 
 noncomputable section
 

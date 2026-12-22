@@ -8,7 +8,10 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Abelian
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Complement
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.RightDerived

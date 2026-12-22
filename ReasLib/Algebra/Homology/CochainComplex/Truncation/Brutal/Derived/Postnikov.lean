@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.Truncation.Brutal.Trunc.Step
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Morphism
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Morphism.Triangle
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Morphism.Transport
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Morphism.Finite.System
 public import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.CategoryTheory.Center.NegOnePow

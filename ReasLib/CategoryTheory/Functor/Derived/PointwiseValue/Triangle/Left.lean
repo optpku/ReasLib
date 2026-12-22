@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Triangle.Construction
-public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Shift.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Shift.Right
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Shift.Left
+public import Mathlib.CategoryTheory.Triangulated.Basic
+public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Left
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Shift
 public import ReasLib.CategoryTheory.ObjectProperty.Triangle
 
 @[expose] public section

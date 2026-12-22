@@ -25,7 +25,8 @@ public import Mathlib.Algebra.Homology.TotalComplexShift
 public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.CategoryTheory.Shift.Localization
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
-public import ReasLib.RingTheory.CotangentComplex.Atiyah.DerivedExtension
+public import ReasLib.RingTheory.CotangentComplex.Atiyah.PrincipalParts
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CellReplacement.Functorial
 
 /-!
 # The distinguished triangle of first principal parts in `D(B)`

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.PNat.Basic
 public import ReasLib.Algebra.Module.IdealPower.Predicate
-public import ReasLib.Algebra.Module.Submodule.DirectedColimit
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
 
 /-!
 # Directed systems of ideal-power annihilator stages

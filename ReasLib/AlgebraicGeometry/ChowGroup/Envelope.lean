@@ -7,10 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward.Composition
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Envelope
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Over
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Over
 
 /-!
 # Chow groups and envelopes

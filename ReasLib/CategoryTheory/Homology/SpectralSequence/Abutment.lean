@@ -10,7 +10,6 @@ public import ReasLib.CategoryTheory.Filtration.Exhaustive
 public import ReasLib.CategoryTheory.Filtration.GradedPiece
 public import ReasLib.CategoryTheory.Filtration.Complete
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.Bounded
-public import ReasLib.CategoryTheory.Homology.SpectralSequence.LimitStages
 
 /-!
 # Abutments of first-quadrant cohomological spectral sequences

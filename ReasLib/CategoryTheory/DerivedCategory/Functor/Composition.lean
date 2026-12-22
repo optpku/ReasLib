@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
-public import ReasLib.CategoryTheory.Functor.Derived.Composition
+public import ReasLib.CategoryTheory.Functor.Derived.Composition.Left
+public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Data.Int.ConditionallyCompleteOrder
 public import Mathlib.Tactic.CrossRefAttribute

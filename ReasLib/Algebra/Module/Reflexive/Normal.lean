@@ -8,7 +8,7 @@ module
 
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 public import ReasLib.Algebra.Module.Reflexive.GenericFiber
-public import ReasLib.RingTheory.Normal.Serre
+public import ReasLib.RingTheory.Normal.Ring
 
 /-!
 # Reflexive modules over normal domains

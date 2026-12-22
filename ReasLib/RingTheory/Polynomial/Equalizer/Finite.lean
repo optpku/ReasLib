@@ -12,7 +12,6 @@ import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.RingTheory.FiniteType.ArtinTate
 
 /-!
 # Finite polynomial evaluation equalizers

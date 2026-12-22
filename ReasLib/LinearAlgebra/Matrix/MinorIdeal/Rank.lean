@@ -9,7 +9,6 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Basic
-public import ReasLib.LinearAlgebra.ExteriorPower.Zero
 
 /-!
 # Rank minor ideals of coordinate linear maps

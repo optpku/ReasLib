@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeSpectrum.Descent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeSpectrum.ChartCartesian
 
 /-!
 # Concrete composition in the relative-spectrum descent relation
@@ -20,7 +19,6 @@ the represented kernel-pair lift supplies the composition map.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder
 
 noncomputable section
 

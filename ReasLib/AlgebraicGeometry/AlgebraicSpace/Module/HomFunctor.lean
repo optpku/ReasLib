@@ -8,8 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.BaseChange.Map
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeOver
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Equality
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 
 /-!
 # The Hom functor of quasi-coherent modules on an algebraic space

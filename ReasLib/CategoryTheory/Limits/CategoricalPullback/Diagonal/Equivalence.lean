@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Diagonal.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Diagonal.ComparisonConstruction
 
 /-!
 # Explicit equivalence for the diagonal comparison

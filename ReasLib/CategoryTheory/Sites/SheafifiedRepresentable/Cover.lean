@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Hom
-public import ReasLib.CategoryTheory.Sites.Cover.Basic
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products

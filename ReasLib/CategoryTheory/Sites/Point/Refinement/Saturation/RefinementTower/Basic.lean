@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Refinement.Category
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Refinement.Hom
 public import Mathlib.CategoryTheory.Functor.OfSequence
 
 /-!

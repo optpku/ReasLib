@@ -14,9 +14,10 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
-public import ReasLib.Algebra.Module.PrincipalParts.RingHom.BaseChange
+public import ReasLib.Algebra.Module.PrincipalParts.BaseChange
+public import ReasLib.Algebra.Module.PrincipalParts.RingHom
 public import ReasLib.Algebra.Module.PrincipalParts.RingHom.FirstOrder
-public import ReasLib.RingTheory.CotangentComplex.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
 
 /-!
 # First principal parts of a module on the polynomial site

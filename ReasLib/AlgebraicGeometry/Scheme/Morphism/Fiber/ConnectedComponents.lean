@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.Connected.CardComponents
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Connected.IsSepClosed
+public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 
 /-!

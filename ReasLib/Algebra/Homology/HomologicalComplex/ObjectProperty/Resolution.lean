@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Map
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Map
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Monotonicity
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Monotonicity
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Tactic.CrossRefAttribute
 

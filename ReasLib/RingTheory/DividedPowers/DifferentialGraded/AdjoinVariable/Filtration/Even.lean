@@ -11,7 +11,8 @@ public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
 public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import ReasLib.CategoryTheory.Filtration.GradedPiece.Comparison
 public import ReasLib.CategoryTheory.Filtration.ZeroObject
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Model.Even
+public import
+  ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Predifferential.Even
 
 /-!
 # The exponent filtration on an even divided-power cell

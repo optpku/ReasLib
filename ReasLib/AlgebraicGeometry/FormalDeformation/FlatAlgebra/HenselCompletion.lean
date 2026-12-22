@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Henselization
+public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.Henselian.Pair.Category
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.AdicCompletion
 public import ReasLib.RingTheory.Henselian.Pair.Completion
 public import Mathlib.RingTheory.AdicCompletion.LocalRing

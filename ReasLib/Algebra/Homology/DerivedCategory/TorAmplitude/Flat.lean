@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.FlatResolution
-public import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 import Mathlib.Tactic.CrossRefAttribute
 

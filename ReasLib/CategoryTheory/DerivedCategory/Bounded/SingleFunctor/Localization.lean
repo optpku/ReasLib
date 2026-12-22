@@ -6,8 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor
-public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Comparison
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded
+public import Mathlib.CategoryTheory.Shift.SingleFunctorsLift
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Cochain
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Tactic.CrossRefAttribute
 

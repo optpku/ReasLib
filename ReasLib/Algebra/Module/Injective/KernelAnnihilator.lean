@@ -11,7 +11,11 @@ public import Mathlib.Algebra.Module.Injective
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Injective
+public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
+public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import ReasLib.Algebra.Module.Injective.Hull
 public import ReasLib.RingTheory.LocalRing.ResidueField.Surjective
 

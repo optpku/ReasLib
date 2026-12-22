@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.PullbackAdjunction.Surjective
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.PullbackAdjunction
+public import ReasLib.RingTheory.Pullback.Surjective
 public import ReasLib.Algebra.Category.ModuleCat.FiniteProjective
 import Mathlib.Tactic.CrossRefAttribute
 

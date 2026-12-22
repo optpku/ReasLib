@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Family
-public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Pullback
+public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Coproduct
 
 /-!

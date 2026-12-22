@@ -8,13 +8,13 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation.FiniteType
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoids
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.Groupoids
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.Over
 
 /-!

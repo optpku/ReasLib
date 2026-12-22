@@ -6,9 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.Naturality
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.Functoriality
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ThreeByThree
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ExteriorPower
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.ExteriorPower
 public import Mathlib.CategoryTheory.Core
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 

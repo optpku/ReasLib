@@ -14,7 +14,9 @@ public import ReasLib.RingTheory.Henselian.StrictHenselian
 public import ReasLib.RingTheory.RingHom.IndEtale.Basic
 public import ReasLib.Topology.WLocal
 public import ReasLib.Algebra.WLocalHull.AlongClosed
-public import ReasLib.Algebra.IndEtaleEnvelope.Iteration
+public import Mathlib.CategoryTheory.Functor.OfSequence
+public import ReasLib.Algebra.IndEtaleEnvelope.Envelope
+public import ReasLib.RingTheory.Etale.Retraction
 
 /-!
 # W-local faithfully flat ind-étale covers

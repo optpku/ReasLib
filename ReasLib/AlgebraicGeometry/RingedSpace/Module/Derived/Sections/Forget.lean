@@ -6,10 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived.Underlying
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Basic
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.TStructure
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Tactic.CrossRefAttribute
 

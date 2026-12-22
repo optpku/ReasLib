@@ -9,8 +9,10 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.Compact
-public import ReasLib.CategoryTheory.Presentation.Finite.WeakSerre
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Flat.Localization
+public import ReasLib.CategoryTheory.Sites.QuasiCompact
+public import ReasLib.CategoryTheory.Preadditive.CompactObject
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import ReasLib.CategoryTheory.Sites.QuasiCompact.Basis.Presentation
 import Mathlib.Tactic.CrossRefAttribute
 

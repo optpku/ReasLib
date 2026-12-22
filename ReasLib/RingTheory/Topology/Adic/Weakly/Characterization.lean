@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Order.Filter.CountablyGenerated
-public import ReasLib.RingTheory.Topology.Adic.Weakly.Taut
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import ReasLib.Topology.Algebra.Ring.Taut
 
 /-!
 # Taut pre-adic presentations and weak pre-adicity

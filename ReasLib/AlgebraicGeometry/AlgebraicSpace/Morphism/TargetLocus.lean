@@ -7,26 +7,20 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
+public import Mathlib.AlgebraicGeometry.Restrict
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.InverseImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocalAtTarget.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.OpenImmersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Flat
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Monomorphism
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Openness
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.UniversallyOpen
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic.Stability
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic.UniversallyOpen
 
 /-!
 # Target loci of morphism properties of algebraic spaces

@@ -13,15 +13,21 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 public import ReasLib.CategoryTheory.Iso.Explicit
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.SymmetricPower
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Adjunction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

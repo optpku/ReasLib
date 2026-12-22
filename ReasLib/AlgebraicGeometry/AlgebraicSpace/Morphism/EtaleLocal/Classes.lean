@@ -12,7 +12,8 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Perfect
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocalCompleteIntersection
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified

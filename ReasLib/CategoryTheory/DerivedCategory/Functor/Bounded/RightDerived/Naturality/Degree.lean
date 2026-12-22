@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Degree.Naturality
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality.Iso
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

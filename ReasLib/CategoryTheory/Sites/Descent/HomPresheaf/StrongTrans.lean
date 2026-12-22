@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
-public import ReasLib.CategoryTheory.Sites.Descent.HomPresheaf.Endpoint.Functoriality
+public import ReasLib.CategoryTheory.Sites.Descent.HomPresheaf.Endpoint.Conjugation
 
 /-!
 # Strong-transformation action on canonical Hom-presheaves

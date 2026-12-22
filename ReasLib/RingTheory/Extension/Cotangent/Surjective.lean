@@ -9,7 +9,6 @@ module
 public import Mathlib.RingTheory.Extension.ExtendScalars
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Canonical
-public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Concentration
 
 /-!
 # Cotangent Homology of Surjective Algebra Maps

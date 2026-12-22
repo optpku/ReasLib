@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre.Lattice
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import Mathlib.CategoryTheory.NatIso
 
 /-!

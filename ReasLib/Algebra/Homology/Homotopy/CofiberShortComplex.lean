@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import ReasLib.CategoryTheory.Homology.DegreewiseSplit.Chain
-public import ReasLib.CategoryTheory.Homology.DegreewiseSplit.ShortExact
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

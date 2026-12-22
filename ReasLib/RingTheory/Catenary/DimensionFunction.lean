@@ -10,7 +10,9 @@ public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Catenary.Basic
-public import ReasLib.Topology.Specialization.Dimension.Catenary
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.Topology.Noetherian.Basic
+public import ReasLib.Topology.Specialization.Dimension
 
 @[expose] public section
 

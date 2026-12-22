@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Topology.LocallyConstant.Basic
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.StalkwiseFree
 
 /-!
 # Fibers and fiber ranks of module sheaves

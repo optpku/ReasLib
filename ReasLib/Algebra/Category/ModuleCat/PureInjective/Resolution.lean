@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Copresentation
+public import ReasLib.Algebra.Category.ModuleCat.CharacterModule.Evaluation
+public import ReasLib.Algebra.Category.ModuleCat.Pure
 public import ReasLib.Algebra.Homology.CochainComplex.UniversallyExactCoresolution
 
 /-!

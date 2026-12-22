@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.RingHom.Etale
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import ReasLib.RingTheory.RingHom.FaithfullyFlat.Approximation
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
 /-!
 # Coefficient models and faithfully flat descent of finite presentation

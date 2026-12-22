@@ -10,7 +10,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CellReplacement
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
 public import ReasLib.Algebra.Homology.CochainComplex.KFlat
 
 /-!

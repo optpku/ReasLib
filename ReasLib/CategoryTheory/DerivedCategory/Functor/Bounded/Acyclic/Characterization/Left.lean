@@ -6,8 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Comparison
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.LeftDerived.Properties
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Basic
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Localization
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Homology
+public import ReasLib.CategoryTheory.Functor.Derived.AcyclicClass.BoundedAbove
+public import ReasLib.CategoryTheory.Functor.Derived.AcyclicClass.BoundedBelow
+public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
+public import Mathlib.CategoryTheory.Abelian.LeftDerived
 
 /-!
 # Vanishing characterizations of left-acyclic objects

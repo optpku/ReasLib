@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Linear
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Compact
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
+public import ReasLib.CategoryTheory.Preadditive.CompactObject
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.RLinearEquivalence
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Orthogonal
 public import ReasLib.CategoryTheory.Pretriangulated.Tilting

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.IrreducibleCloseds.Soberification.Functoriality
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

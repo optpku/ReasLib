@@ -9,7 +9,6 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Product.Finite
 public import ReasLib.Algebra.Category.ModuleCat.Product.FiniteProjective
 public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Basic
-public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup.Property.Functor
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Tactic.CrossRefAttribute
 

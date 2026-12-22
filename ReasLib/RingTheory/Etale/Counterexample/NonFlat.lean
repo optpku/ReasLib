@@ -9,8 +9,8 @@ module
 public import Mathlib.RingTheory.HahnSeries.Summable
 public import Mathlib.RingTheory.HahnSeries.Valuation
 public import Mathlib.RingTheory.Valuation.ValuationRing
-public import ReasLib.RingTheory.Ideal.Quotient.FormallyEtale
-public import ReasLib.RingTheory.LocalRing.ResidueField.NonFlat
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.RingHom.Flat
 
 /-!
 # A Hahn series valuation ring for the nonflat étale example

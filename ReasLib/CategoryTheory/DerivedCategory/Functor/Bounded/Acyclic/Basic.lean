@@ -6,10 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Above.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
 public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
-public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise
+public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedAbove
+public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedBelow
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

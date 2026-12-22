@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Field.Basic
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Proper
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.IdealClosure
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic

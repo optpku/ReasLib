@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.NoetherianSpace
-public import ReasLib.Topology.IrreducibleComponents.Equiv
 
 /-!
 # Neighbourhoods from Irreducible Components

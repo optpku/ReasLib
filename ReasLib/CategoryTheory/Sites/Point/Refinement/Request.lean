@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Family.CoverLifting
-public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.EssentiallySmall.Fiber
+public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.EssentiallySmall
 
 /-!
 # Finite-cover requests along refinements

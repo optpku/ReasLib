@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Ideal.Quotient.Pow
-public import ReasLib.RingTheory.Ideal.Derivation.Pow
+import Mathlib.RingTheory.Derivation.Basic
 public import ReasLib.RingTheory.Kaehler.Quotient
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -9,8 +9,9 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Composition
-public import ReasLib.CategoryTheory.Filtration.Derived.BoundedFunctor.RightDerived
-public import ReasLib.CategoryTheory.Filtration.Derived.LeftExact
+public import ReasLib.CategoryTheory.Filtration.Derived.BoundedFunctor
+public import ReasLib.CategoryTheory.Filtration.LeftExact
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Functor
 public import ReasLib.CategoryTheory.Filtration.GradedPiece.Comparison
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 

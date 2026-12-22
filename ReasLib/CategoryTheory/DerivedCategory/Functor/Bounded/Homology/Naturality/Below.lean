@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Functor.Naturality.Plus
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Functor
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Naturality
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Below
 

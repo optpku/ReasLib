@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Derived
+public import Mathlib.Algebra.Homology.CochainComplexPlus
+public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech
+public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import ReasLib.CategoryTheory.Sites.Cech.Precomp
 public import ReasLib.CategoryTheory.Sites.Cech.Refinement
 public import ReasLib.Topology.Opens.Instances

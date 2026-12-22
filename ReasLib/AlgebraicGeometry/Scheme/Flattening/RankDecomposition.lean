@@ -6,7 +6,20 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Flattening.InDimensions
+public import Mathlib.CategoryTheory.Comma.Over.Basic
+public import Mathlib.CategoryTheory.Subfunctor.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import Mathlib.AlgebraicGeometry.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ClosedPoint
+public import ReasLib.Topology.Specialization.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Flattening.FreeAtGenericPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import Mathlib.Topology.LocallyConstant.Basic

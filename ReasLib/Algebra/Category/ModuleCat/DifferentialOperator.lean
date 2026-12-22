@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
 public import ReasLib.Algebra.Module.DifferentialOperator.Basic
-public import ReasLib.CategoryTheory.Linear.Opposite
+public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.Tactic.CrossRefAttribute
 

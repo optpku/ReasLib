@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import ReasLib.CategoryTheory.Adjunction.Exactness
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import ReasLib.CategoryTheory.Monoidal.Duality.Comparison
 import Mathlib.Tactic.CrossRefAttribute
 

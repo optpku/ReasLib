@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.Functor
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.Object
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

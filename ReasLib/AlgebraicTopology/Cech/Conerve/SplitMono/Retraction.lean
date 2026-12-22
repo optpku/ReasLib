@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.Cech.Conerve.Coprojection
-public import ReasLib.AlgebraicTopology.Cech.Conerve.Opposite.Iso
 public import Mathlib.AlgebraicTopology.CechNerve
 public import ReasLib.AlgebraicTopology.Cech.Nerve.SplitEpi.Section
 public import Mathlib.Tactic.CrossRefAttribute

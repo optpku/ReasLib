@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Scheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
 
 /-!
 # Locally principal closed subschemes

@@ -6,12 +6,18 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Triangulated
-public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Shift.Left
-public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Shift.Right
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Total
-public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.CategoryTheory.Localization.Triangulated
+public import Mathlib.CategoryTheory.Triangulated.Subcategory
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Transport
+public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Domain
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Shift.Right
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Shift.Left
+public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Left
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Shift
+public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Right
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Total.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Total.Right
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

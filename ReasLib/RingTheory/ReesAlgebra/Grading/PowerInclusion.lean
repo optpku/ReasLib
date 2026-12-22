@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
-public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension.IdealPowerLift
+public import ReasLib.Algebra.Module.IdealPower.Hom
+public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import ReasLib.RingTheory.MvPolynomial.StandardGrading
 public import ReasLib.RingTheory.ReesAlgebra.Presentation
 

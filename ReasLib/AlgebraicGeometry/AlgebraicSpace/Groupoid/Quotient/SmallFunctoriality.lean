@@ -6,11 +6,22 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Small
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Composition
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.FunctorPoints
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
 public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
-public import ReasLib.CategoryTheory.Fibered.InGroupoids.Cartesian
-public import ReasLib.CategoryTheory.Fibered.Stack.Stackification
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalConditions
+public import ReasLib.CategoryTheory.Sites.TypeSheafification
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Stackification.HomSize
 
 /-!
 # Functoriality of small groupoid quotient stacks

@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Grothendieck.AugmentationTopos
-public import ReasLib.CategoryTheory.Sites.Grothendieck.SimplicialTotalMorphism
 public import ReasLib.CategoryTheory.Sites.Grothendieck.SimplicialCompatibility
 
 /-!

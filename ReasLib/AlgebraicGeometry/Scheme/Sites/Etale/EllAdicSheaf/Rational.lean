@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Abelian
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Limits
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
 
 /-!

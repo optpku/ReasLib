@@ -11,7 +11,8 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.FieldTheory.IsPerfectClosure
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.RingTheory.PowerSeries.Inverse
-public import ReasLib.FieldTheory.GeometricRegularity.Smooth
+public import ReasLib.FieldTheory.GeometricRegularity
+public import Mathlib.RingTheory.Smooth.Locus
 public import ReasLib.RingTheory.Smooth.Adic.Basic
 import Mathlib.Tactic.CrossRefAttribute
 

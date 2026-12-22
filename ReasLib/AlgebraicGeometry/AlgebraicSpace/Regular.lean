@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Normal
-public import ReasLib.AlgebraicGeometry.Scheme.Normal.Regular
-public import ReasLib.AlgebraicGeometry.Scheme.Regular.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.SerreCondition
 
 /-!
 # Regular algebraic spaces

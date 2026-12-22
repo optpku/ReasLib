@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.Embedding.Extend
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Functoriality
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.ExtraDegeneracy
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
@@ -30,7 +35,7 @@ extension of the cotangent complex of `B` over `A`.
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open HomologicalComplex Opposite AlgebraicTopology ComplexShape
 open CochainComplex CochainComplex.HomComplex
-open CommRingCat.Under.FreeAlgebra CommRingCat.Under.CotangentComplex
+open CommRingCat.Under.FreeAlgebra
 open scoped Simplicial CategoryTheory.IteratedEndofunctor
 
 noncomputable section

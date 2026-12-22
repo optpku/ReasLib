@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Definition
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Existence
 
 /-!
 # The category of Cartan--Eilenberg resolutions

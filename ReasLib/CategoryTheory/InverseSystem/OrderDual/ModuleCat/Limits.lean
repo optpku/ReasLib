@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.InverseSystem.OrderDual.Limits
+public import Mathlib.CategoryTheory.Limits.HasLimits
+public import ReasLib.CategoryTheory.InverseSystem.Preorder
 public import ReasLib.CategoryTheory.InverseSystem.OrderDual.ModuleCat
 
 /-!

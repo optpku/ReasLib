@@ -9,7 +9,12 @@ module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Over
+public import Mathlib.CategoryTheory.Comma.Over.Basic
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.AdicCompletion
 
 /-!

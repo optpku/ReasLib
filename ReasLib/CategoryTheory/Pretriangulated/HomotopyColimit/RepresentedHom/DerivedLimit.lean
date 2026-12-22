@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived
+public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Cone
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Equiv
 import Mathlib.Tactic.CrossRefAttribute

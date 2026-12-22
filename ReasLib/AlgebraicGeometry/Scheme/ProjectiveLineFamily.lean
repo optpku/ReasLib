@@ -7,8 +7,24 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Divisor
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.MorphismProperties
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DeltaDimension
 
 /-!

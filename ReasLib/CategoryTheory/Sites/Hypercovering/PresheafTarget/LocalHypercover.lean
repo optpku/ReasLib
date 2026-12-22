@@ -8,7 +8,13 @@ module
 
 public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Presheaf
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct
-public import ReasLib.CategoryTheory.Sites.Simplicial.Augmented.LocalHypercover
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Over
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import ReasLib.CategoryTheory.Sites.Presheaf.LocallySurjective
+public import ReasLib.CategoryTheory.Sites.Simplicial.Augmented
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -6,8 +6,24 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.TorsorProjection
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf
+public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.EtaleBaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerModules
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FreeQuotient.Torsor
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution.ExactMap
 
 /-!
 # Abelian étale cohomology of algebraic spaces and restriction

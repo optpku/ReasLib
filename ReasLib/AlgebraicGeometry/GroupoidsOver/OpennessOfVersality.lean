@@ -7,10 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.SliceBaseChange
-public import ReasLib.CategoryTheory.Fibered.InGroupoids.Composition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Comparison
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt.Smooth
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 
 /-!
 # Openness of versality

@@ -6,15 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Equivalence
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.SmallCarrierUniverseLift
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
+public import Mathlib.Algebra.Category.ModuleCat.Ulift
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.DerivedAdeq.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.HigherDirectImage
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Characterization
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.GabrielPopescu
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.UniverseLift
 
 /-!
 # Pullback of sections over an étale object

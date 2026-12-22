@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Stabilizer
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
 
 /-!
 # The stabilizer diagram of a groupoid in algebraic spaces

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Hom
 public import ReasLib.Algebra.Homology.ComplexShape
-public import ReasLib.Algebra.Homology.HomologicalComplex.Acyclic.Homology
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequence

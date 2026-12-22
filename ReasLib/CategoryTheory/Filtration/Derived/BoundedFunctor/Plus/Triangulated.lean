@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Derived.BoundedFunctor
-public import ReasLib.CategoryTheory.Filtration.Derived.BoundedLocalization.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 import Mathlib.Tactic.CrossRefAttribute
 

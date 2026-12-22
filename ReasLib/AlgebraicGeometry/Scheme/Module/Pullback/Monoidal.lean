@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

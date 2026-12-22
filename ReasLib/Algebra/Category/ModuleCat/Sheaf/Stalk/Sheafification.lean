@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Topology.Sheaves.Sheafify
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sheafification
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Skyscraper
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Skyscraper
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

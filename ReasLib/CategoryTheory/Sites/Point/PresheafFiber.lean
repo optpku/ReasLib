@@ -7,8 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Point.OfIsCofiltered
-public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.EssentiallySmall.Cofiltered
-public import ReasLib.CategoryTheory.Sites.Point.Reindexing.PresheafFiber
+public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.EssentiallySmall
+public import ReasLib.CategoryTheory.Sites.Point.EssentiallySmallFiber.PresheafFiber
 
 /-!
 # Stagewise cocones for inverse-system presheaf fibers

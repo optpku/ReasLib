@@ -11,8 +11,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Algebra
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.CanonicalAlgebra
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.GradedPullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.GradedAlgebra
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 
 /-!

@@ -8,7 +8,10 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.CategoryTheory.Sites.Sheafification.FreeAbelianYoneda.Weak
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map

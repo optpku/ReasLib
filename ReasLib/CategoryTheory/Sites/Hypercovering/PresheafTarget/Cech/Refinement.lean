@@ -8,7 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Presheaf.Cech
-public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Refinement
+public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyCategory
+public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Category
+public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Terminal
 public import ReasLib.CategoryTheory.Sites.Sheafification.FreeAbelian
 
 /-!

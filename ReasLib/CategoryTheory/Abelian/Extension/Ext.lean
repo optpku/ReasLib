@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Abelian.Extension.BaerSum
+public import ReasLib.CategoryTheory.Abelian.Extension.Isomorphism
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 
 @[expose] public section

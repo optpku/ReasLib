@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
-public import ReasLib.CategoryTheory.Functor.OfSequence.Colimit
+public import Mathlib.CategoryTheory.Functor.OfSequence
 
 /-!
 # The skeleton tower of a simplicial object

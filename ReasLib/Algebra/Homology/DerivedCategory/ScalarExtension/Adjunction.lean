@@ -9,8 +9,8 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Cochain
 
 @[expose] public section
 

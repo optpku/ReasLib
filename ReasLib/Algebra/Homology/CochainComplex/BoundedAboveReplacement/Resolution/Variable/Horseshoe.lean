@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable
-public import ReasLib.Algebra.Homology.HomologicalComplex.ShortExact.QuasiIso
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

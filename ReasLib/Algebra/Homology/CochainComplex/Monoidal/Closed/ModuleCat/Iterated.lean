@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.Monoidal
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed.ModuleCat.Source
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed.ModuleCat
+public import ReasLib.CategoryTheory.Monoidal.Closed.Source
 public import ReasLib.RingTheory.Finiteness.Projective
 
 /-!

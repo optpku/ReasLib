@@ -10,7 +10,10 @@ public import Mathlib.RingTheory.Smooth.Basic
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Basic
 public import ReasLib.RingTheory.RingHom.Syntomic.Basic
-public import ReasLib.RingTheory.Smooth.Retraction
+public import Mathlib.RingTheory.RingHom.Smooth
+public import ReasLib.RingTheory.Algebra.Retraction.Localization
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
+public import ReasLib.RingTheory.Extension.Cotangent.FreeGenerators
 
 /-!
 # Relative complete-intersection retractions

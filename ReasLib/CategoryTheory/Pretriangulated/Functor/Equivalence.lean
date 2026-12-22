@@ -6,11 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Adjunction.ZeroKernel
+public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
+public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
+public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.FullyFaithful
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Orthogonal
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Functor
-public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Equivalence Criteria from Compact Generators

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Twist
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Map.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Presentation
 
 /-!
 # Affine restrictions of maps between relative projective spectra

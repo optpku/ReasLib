@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.Restrict
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import Mathlib.Algebra.Homology.Additive
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose

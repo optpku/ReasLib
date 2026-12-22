@@ -13,7 +13,7 @@ public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
 public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Grothendieck
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 

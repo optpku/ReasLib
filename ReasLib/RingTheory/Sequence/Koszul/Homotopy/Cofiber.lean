@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import ReasLib.Algebra.Homology.Embedding.UpNat
-public import ReasLib.Algebra.Homology.Homotopy.CofiberScalarMul
+public import Mathlib.Algebra.Homology.HomotopyCofiber
+public import ReasLib.CategoryTheory.Homology.ChainShift
 public import ReasLib.RingTheory.Sequence.Koszul.Family
 public import ReasLib.RingTheory.Sequence.Koszul.Map
 import Mathlib.Tactic.CrossRefAttribute

@@ -16,9 +16,9 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Topology.Homeomorph.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
-public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Galois
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisFiber
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.UnramifiedExtension
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import ReasLib.CategoryTheory.Galois.Functoriality
 
 /-!
 # Geometric generic points for the unramified comparison

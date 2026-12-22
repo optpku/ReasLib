@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.LinearAlgebra.Complex.Module
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Connected
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product.Counterexample
 
 /-!

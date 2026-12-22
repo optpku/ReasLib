@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.Sets.Closeds
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineTypes
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.Colimit
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.QuotientDiagram
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.PowerStages
 public import ReasLib.RingTheory.AdicCompletion.Topology
 

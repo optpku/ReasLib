@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Total
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.MapTotal.Axis
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.MapTotal
 public import Mathlib.Data.Int.Interval
 
 /-!

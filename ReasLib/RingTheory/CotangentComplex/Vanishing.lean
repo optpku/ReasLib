@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Defs
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.RingHom.IndEtale.WeaklyEtale
+public import ReasLib.RingTheory.Etale.Weakly.Colimit
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 public import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication
 

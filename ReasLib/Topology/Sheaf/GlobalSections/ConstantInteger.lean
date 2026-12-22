@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
-public import ReasLib.Topology.Sheaf.GlobalSections
+public import Mathlib.Topology.Sheaves.Sheaf
 public import ReasLib.Topology.Opens.Instances
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 

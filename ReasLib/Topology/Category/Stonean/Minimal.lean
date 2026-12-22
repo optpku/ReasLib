@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Topology.Category.Stonean.Lift
-public import ReasLib.Topology.ExtremallyDisconnected.Maps
 public import ReasLib.Topology.Maps.Minimal
 
 /-!

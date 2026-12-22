@@ -8,8 +8,12 @@ module
 
 public import Mathlib.RingTheory.FiniteType
 public import ReasLib.RingTheory.Topology.WeaklyAdmissible
-public import ReasLib.RingTheory.Topology.TopologicalNilradical.Quotient
-public import ReasLib.RingTheory.Topology.LocalMorphismProperty
+public import Mathlib.Topology.Algebra.Ring.Ideal
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import ReasLib.RingTheory.Topology.CountablyIndexed
+public import ReasLib.RingTheory.Topology.LocalizeSquare
+public import ReasLib.RingTheory.Topology.WeakIdealCompletion.Map
+public import ReasLib.RingTheory.Topology.Adic.Weakly
 
 /-!
 # Finite type on reductions of weakly admissible rings

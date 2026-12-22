@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Field.Basic
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.Algebra.Module.Graded.Hilbert
-public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Rank.Domain
+public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Rank
+public import ReasLib.LinearAlgebra.Dimension.FractionRing
 
 /-!
 # Weighted polynomial grading and Hilbert function of type (2, 3)

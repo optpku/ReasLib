@@ -15,7 +15,12 @@ public import ReasLib.CategoryTheory.Fibered.CategoricalPullback.Cleavage
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
 public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Property
 public import ReasLib.CategoryTheory.Fibered.VerticalMorphism
-public import ReasLib.CategoryTheory.Limits.FiniteNonempty
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Products
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
+public import Mathlib.Data.List.TFAE
+import Mathlib.CategoryTheory.Adjunction.Limits
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
 
 /-!
 # Pushforward of fibered categories

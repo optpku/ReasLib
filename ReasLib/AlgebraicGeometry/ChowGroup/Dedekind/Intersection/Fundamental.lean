@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.BivariantClass.Dedekind.Fundamental
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.DedekindDomain.Basic
 public import ReasLib.AlgebraicGeometry.ChowGroup.Dedekind.Intersection
 
 /-!

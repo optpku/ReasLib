@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Predifferential
+public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Derivation
 public import ReasLib.LinearAlgebra.BilinearMap
 public import ReasLib.LinearAlgebra.QuotientByIdeal.QuotientRing
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Scalar

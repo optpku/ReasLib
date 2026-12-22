@@ -9,14 +9,22 @@ module
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Predicate
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Map
+public import
+  ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
 public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded
 public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedAbove
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Above.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive
 public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
-public import ReasLib.CategoryTheory.ObjectProperty.Cover
 
 @[expose] public section
 

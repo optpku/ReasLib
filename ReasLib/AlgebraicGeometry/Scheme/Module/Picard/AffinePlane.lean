@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.UniqueFactorization
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import ReasLib.CategoryTheory.Monoidal.Picard
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.AffinePresentation
 
 /-!

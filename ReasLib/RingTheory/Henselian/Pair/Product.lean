@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Henselian.Pair.Basic
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.Henselian.Pair.Category
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

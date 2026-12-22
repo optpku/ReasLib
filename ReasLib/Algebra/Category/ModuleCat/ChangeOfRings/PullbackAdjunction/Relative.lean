@@ -6,9 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.PullbackAdjunction.Finite
+public import Mathlib.RingTheory.Finiteness.Defs
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.PullbackAdjunction.Flat
-public import ReasLib.Algebra.Module.FinitePresentation.RestrictScalars
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import ReasLib.RingTheory.Pullback.BaseChange
 public import Mathlib.RingTheory.RingHom.Flat
 import Mathlib.Tactic.CrossRefAttribute

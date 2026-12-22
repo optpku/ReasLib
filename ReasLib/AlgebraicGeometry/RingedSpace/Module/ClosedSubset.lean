@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Subset
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.Restrict
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.Topology.Sheaves.Ring.Pullback

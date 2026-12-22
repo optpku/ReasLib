@@ -14,7 +14,6 @@ public import ReasLib.Topology.Presheaf.Cech.Basic
 public import ReasLib.Topology.Presheaf.Cech.Coordinates
 public import ReasLib.Topology.Sheaf.Cohomology.Cech.ColimitComparison
 public import ReasLib.Topology.Sheaf.Cohomology.Cech.LowDegree
-public import ReasLib.Topology.Sheaf.Cohomology.Cech.Compact
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

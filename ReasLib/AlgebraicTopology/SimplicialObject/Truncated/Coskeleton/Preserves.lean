@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Existence
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteConnected
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Adjunction
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Degreewise
 public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves

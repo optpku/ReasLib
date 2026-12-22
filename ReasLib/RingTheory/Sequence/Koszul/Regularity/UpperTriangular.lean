@@ -9,8 +9,13 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-public import ReasLib.RingTheory.MvPolynomial.LinearForm
-public import ReasLib.RingTheory.Sequence.Koszul.Regularity
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Cech.Torsion
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import ReasLib.RingTheory.Sequence.Koszul.Family
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

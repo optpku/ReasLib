@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Localization.Basic
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 public import Mathlib.CategoryTheory.Elements

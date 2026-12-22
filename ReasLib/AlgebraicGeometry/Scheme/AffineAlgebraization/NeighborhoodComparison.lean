@@ -7,13 +7,19 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Sections
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.PowerQuotient.Module
-public import ReasLib.Algebra.Homology.LocalCohomology.Surjectivity
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import Mathlib.Algebra.Homology.LocalCohomology
+public import ReasLib.RingTheory.Ideal.MinimalPrime.TopDimension
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
-public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
 /-!

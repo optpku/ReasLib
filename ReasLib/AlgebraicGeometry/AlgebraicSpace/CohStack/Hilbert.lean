@@ -7,9 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.TensorPower
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Perfect.Invertible
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Numerical.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Numerical.TensorPower
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Euler
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Algebraic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
 public import ReasLib.RingTheory.Polynomial.IntegerValued
 
 /-!

@@ -5,17 +5,38 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricFiniteModel
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.IntrinsicDualInjectiveResolution
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricProjectiveChain
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.OpenHomCochainComparison
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommArithmeticDualStalk
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommIntrinsicDualTransport
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteThreeTermModel
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGroupAlgebraModule
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteProjectiveComplexReplacement
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldGeometricAdjunction
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualDirectImageSections
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomComplex
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.OpenHomRestrictionComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomDerivedTranspose
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.BoundedInjectiveSectionsMap
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldHomNormalizedTrace
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualNormalizedRootsTrace
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldTraceStalkResolution
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricScalarRestriction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactDerivedCochainTransport
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCharacterEndpoint
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCharacterPairing
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldLocalHomCharacter
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomSingleTarget
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualInvariants
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommAssociatedSections
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CurveHomSign
+public import
+  ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualCharacterComparison
 
 /-!
 # Derived Hom and character pairings for geometric curves

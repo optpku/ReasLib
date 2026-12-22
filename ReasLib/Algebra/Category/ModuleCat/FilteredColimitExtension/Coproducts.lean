@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation.RightExact
-public import ReasLib.Algebra.Category.ModuleCat.FilteredColimitExtension.RightExact
+public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
+public import Mathlib.CategoryTheory.Preadditive.SingleObj
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.CategoryTheory.Limits.ExactFunctor

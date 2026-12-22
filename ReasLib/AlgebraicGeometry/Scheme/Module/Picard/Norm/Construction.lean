@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Norm.FiniteLocallyFree
-public import ReasLib.RingTheory.Norm.PolynomialLaw
+public import ReasLib.RingTheory.Norm.Projective
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.FiniteEvaluation
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 

@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.GenericPoints
 public import ReasLib.FieldTheory.Separable.Generated

@@ -7,7 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.NoetherNormalization
-public import ReasLib.RingTheory.KrullDimension.FiniteType.Local
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.Ideal.Height
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import ReasLib.RingTheory.LocalRing.ResidueField.Transcendence
+public import ReasLib.Topology.KrullDimension.Equidimensional
+public import ReasLib.Topology.KrullDimension.Local
 
 @[expose] public section
 

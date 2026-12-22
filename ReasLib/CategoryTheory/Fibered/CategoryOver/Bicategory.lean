@@ -8,7 +8,7 @@ module
 
 -- `CategoryTheory.Bicategory.LocallyInduced.Lift` is public because the exported owner is the
 -- `Bicategory.LocallyInducedBicategory` and its hom property.
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Lift
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
 public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Property
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.ObjectProperty

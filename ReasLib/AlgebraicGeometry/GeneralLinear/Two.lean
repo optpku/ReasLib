@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.GeneralLinear.FirstRow
 public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace.AffinePlane
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Surjective
 
 /-!
 # The general linear scheme of rank two

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Leray
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution.ExactMap
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
 /-!

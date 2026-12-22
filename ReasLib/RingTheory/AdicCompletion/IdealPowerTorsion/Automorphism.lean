@@ -7,8 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.AdicCompletion.IdealPowerTorsion.Action
-public import ReasLib.Algebra.Module.Injective.MaximalIdeal
-public import ReasLib.Algebra.Module.MatlisDuality.Completion
+public import ReasLib.Algebra.Module.IdealPower.Directed
+public import ReasLib.Algebra.Module.Injective.KernelAnnihilator
+public import ReasLib.RingTheory.LocalRing.Quotient
+public import ReasLib.Algebra.Module.Reflexive.Relative
 
 /-!
 # Completion units acting on ideal-power torsion

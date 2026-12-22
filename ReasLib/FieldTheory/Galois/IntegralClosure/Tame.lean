@@ -11,13 +11,12 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.FieldTheory.Galois.IntegralClosure
-public import ReasLib.FieldTheory.Galois.IntegralClosure.ResidueField
+public import Mathlib.RingTheory.Invariant.Profinite
+public import ReasLib.FieldTheory.Galois.KrullTopology
+public import ReasLib.Algebra.Group.Action.Stabilizer
+public import ReasLib.RingTheory.LocalRing.ResidueField.LiesOver
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import ReasLib.RingTheory.LocalRing.Integral
-public import ReasLib.RingTheory.Ideal.Cotangent.Inertia.ResidueField
-public import ReasLib.RingTheory.Invariant.ResidueField.RootsOfUnity
-public import ReasLib.RingTheory.RootsOfUnity.Power
+public import ReasLib.RingTheory.Ideal.Cotangent.Inertia
 
 @[expose] public section
 

@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Etale.Weakly.MaximalSubalgebra.Functoriality
+public import Mathlib.Algebra.Category.CommAlgCat.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Pi
+public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
+public import ReasLib.RingTheory.Etale.Weakly.MaximalSubalgebra
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

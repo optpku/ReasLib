@@ -6,11 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ExteriorPower
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.ExteriorPower
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Restriction
 public import ReasLib.RingTheory.Completion.CoefficientRing
 public import ReasLib.RingTheory.LocalRing.Quotient
-public import ReasLib.RingTheory.LocalRing.ResidueField.Quotient
+public import ReasLib.RingTheory.LocalRing.ResidueField.Map
+public import ReasLib.RingTheory.RingHom.Local.Quotient
 
 /-!
 # Coefficient-field comparisons for finite-length determinants

@@ -7,9 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GScheme
-public import ReasLib.AlgebraicGeometry.Scheme.J2.Locality
+public import ReasLib.AlgebraicGeometry.Scheme.J2
+public import ReasLib.RingTheory.Regular.JRing
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Locality
+public import ReasLib.RingTheory.Catenary.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 public import ReasLib.RingTheory.Excellent
 
 /-!

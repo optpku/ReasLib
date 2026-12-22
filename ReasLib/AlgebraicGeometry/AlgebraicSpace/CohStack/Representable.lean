@@ -8,14 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Category.ULift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
-public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Calculus.Composition
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
-public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.ULift
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Basic
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 
 /-!
 # Algebraic-space representations of lifted groupoid fibrations

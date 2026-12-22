@@ -7,8 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import Mathlib.CategoryTheory.Localization.Resolution
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.FullSubcategory
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

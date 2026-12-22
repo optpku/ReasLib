@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Injective
+public import ReasLib.Algebra.Category.ModuleCat.Injective.Baer.Transfinite
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Adjunction
+public import ReasLib.CategoryTheory.Action.ModuleCat.Cofree.Adjunction
+public import Mathlib.CategoryTheory.Action.Limits
+public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.CategoryTheory.Adjunction.Limits

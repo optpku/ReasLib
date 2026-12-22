@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Descent.Fpqc
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Basic
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
 public import Mathlib.CategoryTheory.Category.Cat.Terminal

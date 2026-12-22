@@ -7,9 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.PlaneCurve.Normalization
-public import ReasLib.AlgebraicGeometry.Scheme.Module.MeromorphicSection.GenericStalk
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.FiniteType
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Meromorphic
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ClassGroup
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.OrderOfVanishing.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials.Stalk
 
 /-!

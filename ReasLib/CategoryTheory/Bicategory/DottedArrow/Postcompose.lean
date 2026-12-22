@@ -9,7 +9,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Construction
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.PseudoCone.Bilimit
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Postcompose
 
 /-!

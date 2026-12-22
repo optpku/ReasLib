@@ -7,8 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
-public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Etale
-public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Surjective
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.GroupScheme.MulBy
+public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Dimension
+public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Cube
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
+public import ReasLib.AlgebraicGeometry.GroupScheme.RationalPoints
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsion
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsion.Additive
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PointsOver

@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.TensorProduct
-public import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Derived
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.ExtendScalars

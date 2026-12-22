@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.Opposite
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Left
+public import ReasLib.Algebra.Category.ModuleCat.Transport
 
 /-!
 # Left Modules and Right Modules over the Opposite DGA

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.RamificationInertia.Basic
-public import ReasLib.RingTheory.Etale.Weakly.IndEtale
+public import Mathlib.RingTheory.Etale.Weakly
+public import ReasLib.RingTheory.RingHom.IndEtale.Basic
 public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 import Mathlib.Tactic.CrossRefAttribute
 

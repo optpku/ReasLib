@@ -11,8 +11,12 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Module.CountablyGenerated.Basic
-public import ReasLib.RingTheory.Flatness.MittagLeffler.CountablyGenerated
-public import ReasLib.RingTheory.Flatness.MittagLeffler.DirectSum
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import ReasLib.CategoryTheory.Functor.TailFactorization
+public import ReasLib.CategoryTheory.Limits.Presentation
+public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
+public import ReasLib.CategoryTheory.Functor.TailFactorization.Presentation
+public import ReasLib.RingTheory.Flatness.MittagLeffler.TailFactorization
 
 @[expose] public section
 

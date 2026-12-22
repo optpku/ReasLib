@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.ExactKernel
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 
 /-!
 # Triple fiber products for Fourier–Mukai kernels

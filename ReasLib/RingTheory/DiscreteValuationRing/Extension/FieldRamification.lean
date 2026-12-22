@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Basic
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension.IntegralClosure
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.RamificationInertia.Ramification

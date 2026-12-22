@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.SupportDim
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Mathlib.RingTheory.KrullDimension.Module
+public import ReasLib.RingTheory.Ideal.HilbertSamuel.Degree
 public import ReasLib.RingTheory.RegularLocalRing.Parameters
 
 @[expose] public section

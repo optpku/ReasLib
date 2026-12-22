@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Sites.QuasiCompact
 public import ReasLib.CategoryTheory.Limits.Coproduct.Reindex
-public import ReasLib.CategoryTheory.Sites.Sheaf.Types.Colimits
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.Topology.Sheaves.LocallySurjective

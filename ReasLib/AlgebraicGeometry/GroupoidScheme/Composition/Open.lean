@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.Restrict
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.FieldPoints
+public import ReasLib.FieldTheory.IsAlgClosed.Cardinality
+public import ReasLib.FieldTheory.Normal.Embeddings
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Field
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.RationalPoint
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Translation
 
 /-!

@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkGaloisAction
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.ResidueGalois
 public import Mathlib.CategoryTheory.Action.Continuous
-public import ReasLib.CategoryTheory.Action.Continuous
 public import Mathlib.FieldTheory.Galois.Profinite
 
 /-!

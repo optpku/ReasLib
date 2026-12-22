@@ -11,7 +11,6 @@ public import Mathlib.Data.PNat.Basic
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.RingTheory.Valuation.RationalExponentSeries
-public import ReasLib.RingTheory.AdicCompletion.Cofinal
 
 /-!
 # Finite-support nonnegative rational-exponent polynomials

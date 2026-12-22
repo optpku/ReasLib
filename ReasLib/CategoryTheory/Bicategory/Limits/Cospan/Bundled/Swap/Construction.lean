@@ -6,9 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Coherence
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Swap.Transform
 import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
 
 /-!
 # Swapping bundled bicategorical cospans

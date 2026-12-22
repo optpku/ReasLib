@@ -6,10 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Category
-
 public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Sequence.Naturality
-public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Sequence.Model.Computation
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

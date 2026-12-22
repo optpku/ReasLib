@@ -9,9 +9,11 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.Topology.Connected.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ConstructibleModule
+public import ReasLib.AlgebraicGeometry.Scheme.LocallyClosedReduction
+public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
+public import ReasLib.Topology.Stratification.Partition
+public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ModulePullback
 public import ReasLib.CategoryTheory.Sites.LocallyIsomorphic
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.IdealPower
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Constant.AdicCompletion
 
 /-!

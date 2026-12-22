@@ -6,10 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Modification
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Map.Coherence.Construction
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Map.Modification
 import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
 
 /-!
 # Mapping bundled bicategorical cospans

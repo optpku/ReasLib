@@ -21,7 +21,9 @@ public import Mathlib.RingTheory.PicardGroup
 public import ReasLib.AlgebraicGeometry.QuasiSection.Morphism
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.FieldTheory.PrimeField.PowerCriterion
-public import ReasLib.RingTheory.Excellent.Dedekind
+public import ReasLib.RingTheory.Excellent
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import ReasLib.RingTheory.Normal.Nagata
 
 /-!
 # Ring conditions for quasi-sections over Dedekind bases

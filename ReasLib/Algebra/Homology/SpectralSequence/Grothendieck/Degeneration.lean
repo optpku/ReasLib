@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.SpectralSequence.Grothendieck.Basic
-public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence.Degeneration
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

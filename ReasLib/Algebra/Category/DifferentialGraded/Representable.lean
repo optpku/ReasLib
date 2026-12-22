@@ -8,7 +8,7 @@ module
 
 public import ReasLib.Algebra.Category.DifferentialGraded.Closed
 public import ReasLib.Algebra.Category.DifferentialGraded.Endomorphism
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Module
+public import ReasLib.Algebra.Category.ModuleCat.Transport
 
 /-!
 # Representable Modules in a Differential Graded Category

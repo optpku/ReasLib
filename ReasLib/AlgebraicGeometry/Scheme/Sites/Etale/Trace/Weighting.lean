@@ -7,9 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Trace.Integer
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Properties
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.ProjectionFormula
+public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImageStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.PresheafPushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Stalk
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Module
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 public import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings

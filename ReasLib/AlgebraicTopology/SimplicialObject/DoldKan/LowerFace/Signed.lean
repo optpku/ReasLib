@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.LowerFace
-public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale.Equivalence
+public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import Mathlib.CategoryTheory.Center.NegOnePow
 public import Mathlib.Tactic.CrossRefAttribute

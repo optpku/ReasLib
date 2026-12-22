@@ -7,10 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Pretriangulated.Extension.Interval
-public import ReasLib.CategoryTheory.Pretriangulated.Extension.Coproduct
 public import ReasLib.CategoryTheory.Pretriangulated.Extension.Stage
-public import ReasLib.CategoryTheory.Pretriangulated.Extension.Functor
-public import ReasLib.CategoryTheory.Pretriangulated.Extension.Supremum
 
 /-!
 # Additive Extension Constructions

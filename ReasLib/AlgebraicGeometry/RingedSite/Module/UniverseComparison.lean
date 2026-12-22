@@ -8,8 +8,10 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.UniverseLift
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.CoefficientEquivalence
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.LocallyQuasiCoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.CategoryTheory.Fibered.Presheaf.Sheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.SmallEtale
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 
 /-!
 # Comparison of coefficient presentations on a ringed site

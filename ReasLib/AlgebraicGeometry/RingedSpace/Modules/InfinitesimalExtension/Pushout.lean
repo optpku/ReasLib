@@ -15,9 +15,19 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Sheaves.Functors
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.UnderlyingSheaf
-public import ReasLib.AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening
 
 /-!
 # Pushouts of infinitesimal extensions along morphisms of first-order thickenings
@@ -35,7 +45,6 @@ open CategoryTheory.ConcreteCategory CategoryTheory.Presheaf CategoryTheory.Pres
 open Opposite TopologicalSpace
 open AlgebraicGeometry.RingedSpace
 open AlgebraicGeometry.RingedSpace.Hom
-open AlgebraicGeometry.RingedSpace.Modules
 open SheafOfModules.RingedSite
 open scoped AlgebraicGeometry
 

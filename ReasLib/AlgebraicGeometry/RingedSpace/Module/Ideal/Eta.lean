@@ -7,10 +7,19 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Torsion
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Ideal.Action.HomologicalComplex
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

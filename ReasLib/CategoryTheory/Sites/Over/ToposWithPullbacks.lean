@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Sites.Over.Topos
-import ReasLib.CategoryTheory.Limits.Over.FiniteLimits
+import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 
 /-!
 # Sheaf functors on slice sites with specified pullbacks

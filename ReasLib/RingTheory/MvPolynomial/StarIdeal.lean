@@ -12,7 +12,13 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.KrullDimension
 public import ReasLib.RingTheory.Ideal.Quotient.PrimeSpectrum
-public import ReasLib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import ReasLib.RingTheory.LocalRing.ResidueField.Transcendence
+public import ReasLib.Topology.KrullDimension.Equidimensional
+public import ReasLib.Topology.KrullDimension.Local
 
 /-!
 # The ideal of a coordinate hyperplane and axis

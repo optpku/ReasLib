@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Pretopology
-public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover.AffineFamily
+public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover.AffineOpen
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Basic.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Basic.Small
 
 /-!
 # Standard covers on the small affine Zariski site

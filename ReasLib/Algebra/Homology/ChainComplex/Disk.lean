@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Homology.ChainComplex.TwoTerm
-public import ReasLib.CategoryTheory.NatTrans.Arrow
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

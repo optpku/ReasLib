@@ -7,9 +7,31 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.CategoryTheory.Fibered.Stack.Hom.Precomposition.Lift.Coherence
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Comparison.MapHom.Choice.Pushforward
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Comparison.MapHom.HomComparison
+import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import Mathlib.CategoryTheory.Limits.Preserves.Finite
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import Mathlib.CategoryTheory.FiberedCategory.Fibered
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Comparison
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Fibered.Pushforward
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Unit.Naturality.Map
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Pseudofunctor.Construction
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
+public import Mathlib.CategoryTheory.Sites.Descent.Precoverage
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
 
 /-!
 # Choice coherence for the direct inverse-image morphism construction

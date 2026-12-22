@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 
 /-!

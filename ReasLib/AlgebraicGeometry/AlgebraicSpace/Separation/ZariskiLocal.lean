@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import Mathlib.AlgebraicGeometry.Limits
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.AffineEtaleZariskiCover
 public import Mathlib.Data.List.TFAE
 
