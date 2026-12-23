@@ -19,17 +19,19 @@ A theorem proved in one area of mathematics can become a fundamental tool in ano
 
 ReasLib brings together formalizations from textbooks, research papers, and independent Lean projects. We organize related results by mathematical subject and adapt existing proofs to use shared definitions, so that results developed independently can build on one another.
 
-A researcher may know exactly what a theorem should say without knowing where it was proved or what it is called in Lean. With [ReasAtlas](https://atlas.reaslab.io/search.html?source=reaslib), you can search for a theorem by describing the hypotheses you have and the conclusion you need. You can then read the statement, check the assumptions, and pass the Lean name and import path to a proof agent. The following table compares how ReasLib, Mathlib, and Tau Ceti are built and how users can search and explore each library.
+A researcher may know exactly what a theorem should say without knowing where it was proved or what it is called in Lean. With [ReasAtlas](https://atlas.reaslab.io/search.html?source=reaslib), you can search for a theorem by describing the hypotheses you have and the conclusion you need. You can then read the statement, check the assumptions, and pass the Lean name and import path to a proof agent.
 
-| Feature | [Mathlib](https://mathlib.org/) | [Tau Ceti](https://taucetiproject.org/) | **ReasLib** |
-| :--- | :---: | :---: | :---: |
-| Modules organized by subject | ✅ | ✅ | ✅ |
-| Natural-language theorem search | ✅ through [LeanSearch](https://leansearch.net/) | ❌ | ✅ through [ReasAtlas](https://atlas.reaslab.io/search.html?source=reaslib) |
-| Informal and formal statements in search results | ✅ | ❌ | ✅ |
-| Browse a knowledge graph of related results | ❌ | ❌ | ✅ through [ReasAtlas](https://atlas.reaslab.io/knowledge-graph.html) |
-| **Main source of formalizations** | Community contributions reviewed by maintainers | AI agents following human-curated roadmaps | **Proofs and definitions integrated from independent Lean projects** |
+The table compares how four Lean libraries are built and how readers can find and explore results in each one.
 
+| Feature | [Mathlib](https://mathlib.org/) | [Tau Ceti](https://taucetiproject.org/) | [PaperLib](https://github.com/google-deepmind/formal-papers) | **ReasLib** |
+| :--- | :---: | :---: | :---: | :---: |
+| Modules organized by subject | ✅ | ✅ | ✅ | ✅ |
+| Natural-language theorem search | ✅ through [LeanSearch](https://leansearch.net/) | ❌ | ❌ | ✅ through [ReasAtlas](https://atlas.reaslab.io/search.html?source=reaslib) |
+| Informal and formal statements in search results | ✅ | ❌ | ❌ | ✅ |
+| Browse a knowledge graph of related results | ❌ | ❌ | ❌ | ✅ through [ReasAtlas](https://atlas.reaslab.io/knowledge-graph.html) |
+| **Main source of formalizations** | Community contributions reviewed by maintainers | AI agents following human-curated roadmaps | AI-generated theory for research papers | **Proofs and definitions integrated from independent Lean projects** |
 
+Google DeepMind’s [Formal Papers](https://google-deepmind.github.io/formal-papers/) project keeps reusable definitions and theorems in PaperLib. Each paper has its own Lean package that imports the modules it needs. You can [search PaperLib by subject or module name](https://google-deepmind.github.io/formal-papers/#/paperlib), compare the original statements with their Lean versions on individual paper pages, and [see which papers use a module](https://google-deepmind.github.io/formal-papers/#/atlas).
 
 ## Library at a glance
 
