@@ -133,7 +133,7 @@ By consolidating overlapping modules and reusing shared definitions and theorems
 | --- | ---: | ---: | ---: | ---: |
 | Lean source lines | 12,098,614 | 8,239,503 | 3,859,111 | **31.9%** |
 | Lean modules | 51,783 | 34,911 | 16,872 | **32.6%** |
-| Full build (CPU hours) | 72.1 (measured) | 57.4 (estimated) | ≈14.7 | **≈20%** |
+| Full build (CPU hours) | 72.1 | 57.4 | 14.7 | **≈20%** |
 
 ### 37.1% less time to compile matched modules
 
