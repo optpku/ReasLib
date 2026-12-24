@@ -1,4 +1,10 @@
-# ReasLib
+<h1 align="center">ReasLib</h1>
+
+<p align="center">
+  <a href="https://atlas.reaslab.io/reaslib/index.html"><img src="https://img.shields.io/badge/ReasLib-Website-0969da" alt="ReasLib website"></a>
+  &nbsp;
+  <a href="https://atlas.reaslab.io/search.html?source=reaslib"><img src="https://img.shields.io/badge/ReasAtlas-Search-087f72" alt="Search ReasLib on ReasAtlas"></a>
+</p>
 
 ReasLib is a shared Lean 4 library for **mathematicians and AI agents**. Built on Mathlib, it organizes formalizations from textbooks, research papers, and independent Lean projects by mathematical subject.
 
